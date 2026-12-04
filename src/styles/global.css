@@ -133,6 +133,15 @@ h1, h2, h3, h4 {
   color: #7A4A23;
 }
 
+.hero .badge--copper,
+.section--ink .badge--copper,
+.panel--ink .badge--copper,
+.panel--forest .badge--copper {
+  background: rgba(201, 138, 88, 0.28);
+  border-color: var(--copper);
+  color: #FAF6EE;
+}
+
 .badge--forest {
   background: var(--forest);
   border-color: var(--forest);
