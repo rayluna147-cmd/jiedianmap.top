@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllKeywords, getMethodology, getSerpStudies } from '@/utils/data';
+
+const serpStudies = getSerpStudies();
+const methodology = getMethodology();
+const keywords = getAllKeywords();
+const researchArticles = (await getCollection('articles', ({ data }) => !data.draft)).filter((a) =>
+  ['研究报告', '机场推荐', '线路知识', 'IP知识'].includes(a.data.category)
+);
+
+const clusterMap = new Map<string, number>();
+for (const kw of keywords) {
+  clusterMap.set(kw.cluster, (clusterMap.get(kw.cluster) || 0) + 1);
+}
+
+const breadcrumbs = [{ label: '研究与评测', href: '/research/' }];
+---
+
+<BaseLayout
+  title="研究报告与独立评测中心 — A-E 证据分级与搜索引擎观察"
+  description="节点地图研究与评测中心：公开 A–E 五级证据标准、Bing/Google 真实搜索结果观察样本、260+ SEO 关键词主题架构与价格性价比研究。"
+  canonicalPath="/research/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">RESEARCH &amp; EVIDENCE LAB // 研究与评测</div>
+      <h1>研究报告、证据分级与行业观察</h1>
+      <p class="lead">
+        拒绝把服务商广告词包装成“实测结果”。本页面公开节点地图的全部评测方法论、真实搜索引擎信息缺口观察以及关键词主题研究结构。
+      </p>
+    </div>
+  </section>
+
+  <!-- Evidence Grading -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="eyebrow">EVIDENCE SYSTEM // A–E 五级证据标准</div>
+      <h2 class="section-head__title" style="margin-bottom:20px;">每条结论均须标明来源级别</h2>
+      <div class="grade-grid">
+        {methodology.evidence_grades.map((g) => (
+          <div class="panel">
+            <span class="badge badge--forest mono">GRADE {g.grade}</span>
+            <h3>{g.label}</h3>
+            <p>{g.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERP Studies -->
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">SERP OBSERVATION // Bing 与 Google 搜索样本研究（{serpStudies.length} 组）</div>
+      <h2 class="section-head__title" style="margin-bottom:20px;">真实搜索结果观察与内容缺口分析</h2>
+      <div class="serp-grid">
+        {serpStudies.map((s) => (
+          <article class="panel">
+            <div class="top">
+              <span class="mono muted-sm">{s.study_id} · {s.research_date}</span>
+              <span class="badge badge--copper">{s.engines_observed.join(' / ')}</span>
+            </div>
+            <h3>检索词：{s.query}</h3>
+            <ul>
+              {s.observed_competitor_patterns.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="gap-box"><strong>内容差异化缺口：</strong>{s.content_gap_opportunity}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Keyword Matrix Summary -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="eyebrow">SEO KEYWORD ARCHITECTURE // 共 {keywords.length} 条真实意图词</div>
+      <h2 class="section-head__title" style="margin-bottom:18px;">内容主题集群覆盖分布</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>主题集群</th><th>收录词条数</th><th>映射原则</th></tr>
+          </thead>
+          <tbody>
+            {Array.from(clusterMap.entries()).map(([cluster, count]) => (
+              <tr>
+                <td><strong>{cluster}</strong></td>
+                <td class="mono">{count} 条</td>
+                <td>同一搜索意图归口至单一高质量主页面，避免重复页内耗</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Articles -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-head__title" style="margin-bottom:18px;">精选深度研究与支柱报告</h2>
+      <div class="art-grid">
+        {researchArticles.map((a) => (
+          <article class="panel panel--interactive">
+            <span class="badge badge--forest">{a.data.category}</span>
+            <h3 style="margin:10px 0 8px;"><a href={`/articles/${a.data.slug}/`}>{a.data.title}</a></h3>
+            <p style="font-size:14px;color:var(--graphite);margin:0;">{a.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .grade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .grade-grid h3 { margin: 10px 0 6px; font-size: 17px; }
+  .grade-grid p { margin: 0; font-size: 13.5px; color: var(--graphite); }
+  .serp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .serp-grid h3 { font-size: 18px; margin: 0 0 10px; }
+  .serp-grid ul { margin: 0 0 12px; padding-left: 1.2em; font-size: 14px; color: var(--graphite); }
+  .gap-box { padding: 10px 12px; background: var(--paper-alt); border-left: 3px solid var(--copper); font-size: 13.5px; }
+  .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .muted-sm { font-size: 12px; color: var(--graphite); }
+</style>

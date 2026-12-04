@@ -1,0 +1,16 @@
+---
+import PlatformClientHub from '@/components/PlatformClientHub.astro';
+---
+<PlatformClientHub
+  platform="linux"
+  title="2026 Linux 机场客户端与内核配置指南 — Mihomo / sing-box / Xray"
+  heading="Linux 机场客户端完整专题"
+  description="面向 Ubuntu、Debian、Arch 桌面用户与无界面服务器/软路由的 Linux 代理客户端与内核指南，涵盖 Clash Verge Rev、Mihomo、sing-box 与 Xray-core。"
+  lead="Linux 平台分为两类典型场景：桌面发行版可直接安装 Clash Verge Rev（.deb / .rpm / AppImage）或 Hiddify；无界面服务器与软路由则优先通过 systemd 直接运行 Mihomo、sing-box 或 Xray-core。"
+  pillarArticleSlug="linux-airport-clients-guide"
+  checklist={[
+    '确认 CPU 架构（x86_64 / amd64 或 aarch64 / arm64）再拉取对应二进制包。',
+    '开启 TUN 模式时确保内核进程具备 CAP_NET_ADMIN 权限，并正确配置系统 DNS（避免与 systemd-resolved 53 端口冲突）。',
+    '无界面环境建议搭配 Metacubexd 或 Yacd 等 Web 面板通过内网端口安全管理策略组。',
+  ]}
+/>

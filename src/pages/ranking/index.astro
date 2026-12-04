@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllBrands } from '@/utils/data';
+
+const brands = getAllBrands();
+const breadcrumbs = [{ label: '机场排行榜', href: '/ranking/' }];
+---
+
+<BaseLayout
+  title="2026 机场排行榜 — 商业合作与独立实测分离的动态榜单"
+  description="节点地图机场排行榜动态读取全站品牌数据库，明确区分商业推荐优先级、公开价格排序与编辑部独立实测状态，绝不编造虚假评分。"
+  canonicalPath="/ranking/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">DYNAMIC RANKING MATRIX // 机场排行榜</div>
+      <h1>2026 机场排行榜（动态数据库驱动）</h1>
+      <p class="lead">
+        榜单条目数量完全跟随数据库动态扩展，当前共索引 <strong class="mono">{brands.length}</strong> 个品牌档案。我们严格遵守<strong>商业披露与实测分离原则</strong>：在未完成独立晚高峰实测前，绝不生成虚假的“9.8 分”或主观第一名排序。
+      </p>
+
+      <div class="policy-grid">
+        <div class="panel">
+          <span class="badge badge--copper">维度 A</span>
+          <h3>商业合作与推荐位</h3>
+          <p>明确标注合作关系与推荐顺位，与客观技术评分严格隔离。</p>
+        </div>
+        <div class="panel">
+          <span class="badge badge--forest">维度 B</span>
+          <h3>公开价格与每 GB 成本</h3>
+          <p>基于官方公开套餐与倍率公式客观计算，支持历史价格追溯。</p>
+        </div>
+        <div class="panel">
+          <span class="badge badge--jade">维度 C</span>
+          <h3>独立实测稳定性</h3>
+          <p>仅在记录明确测试日期、运营商、设备与工具后才进入实测排名。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>推荐顺位</th>
+              <th>品牌档案</th>
+              <th>定位方向</th>
+              <th>线路资料</th>
+              <th>协议支持</th>
+              <th>商业状态</th>
+              <th>评测状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td class="mono"><strong>#{String(b.recommendation_priority).padStart(2, '0')}</strong></td>
+                <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
+                <td>{b.positioning}</td>
+                <td>{b.routes.join(' / ')}</td>
+                <td>{b.protocols.join(' / ')}</td>
+                <td><span class="badge">{b.commercial_status === 'pending_verification' ? '待确认' : b.commercial_status}</span></td>
+                <td><span class="badge badge--warn">{b.review_status === 'pending_import' ? '待导入资料' : b.review_status}</span></td>
+                <td><a href={`/brands/${b.brand_slug}/`} class="card-link">档案详情 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 14px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .policy-grid h3 { margin: 10px 0 6px; font-size: 18px; }
+  .policy-grid p { margin: 0; font-size: 14px; color: var(--graphite); }
+  .card-link { font-weight: 700; white-space: nowrap; }
+  @media (max-width: 820px) { .policy-grid { grid-template-columns: 1fr; } }
+</style>

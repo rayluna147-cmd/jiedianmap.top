@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllProtocols } from '@/utils/data';
+
+const protocols = getAllProtocols();
+const breadcrumbs = [{ label: '代理协议百科', href: '/protocols/' }];
+---
+
+<BaseLayout
+  title="代理协议百科 — SS、SSR、V2Ray、Trojan、VLESS、Hysteria2 与 AnyTLS"
+  description="节点地图代理协议百科：清晰区分代理协议、代理内核（Mihomo/sing-box/Xray）与客户端生态，全面解析各类 TCP/UDP 代理协议原理与适用场景。"
+  canonicalPath="/protocols/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PROTOCOL TAXONOMY // 协议百科总览</div>
+      <h1>代理协议百科：厘清协议、内核与客户端三层架构</h1>
+      <p class="lead">
+        新手最常犯的概念错误是把 <strong>Clash Verge Rev（客户端）</strong>、<strong>sing-box / Mihomo（底层内核）</strong> 与 <strong>Trojan / VLESS / Hysteria2 / AnyTLS（传输协议）</strong> 混为一谈。本百科将三层职责彻底解耦，帮助你按真实网络环境做出正确选择。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <a href="/protocols/compare/" class="btn btn--primary">打开协议横向对比工具</a>
+        <a href="/articles/proxy-protocols-encyclopedia/" class="btn btn--outline">阅读万字协议百科全书</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="proto-grid">
+        {protocols.map((p) => (
+          <article class="panel panel--interactive proto-card">
+            <div class="top">
+              <span class="mono transport">{p.transport}</span>
+              <span class:list={['badge', p.maintenance_status === 'legacy' ? 'badge--warn' : 'badge--jade']}>
+                {p.maintenance_status === 'legacy' ? '历史淘汰' : p.maintenance_status === 'emerging' ? '前沿演进' : '主流活跃'}
+              </span>
+            </div>
+            <h2><a href={`/protocols/${p.slug}/`}>{p.name}</a></h2>
+            <p>{p.summary}</p>
+            <div class="meta mono">兼容内核：{p.compatible_cores.join(' / ')}</div>
+            <a href={`/protocols/${p.slug}/`} class="card-link">查看协议原理与兼容列表 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .proto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .transport { font-size: 11.5px; color: var(--copper-dark); }
+  .proto-card h2 { font-size: 20px; margin: 0 0 8px; }
+  .proto-card p { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .meta { font-size: 12px; color: var(--forest); padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 12px; }
+  .card-link { font-weight: 700; font-size: 14px; }
+</style>

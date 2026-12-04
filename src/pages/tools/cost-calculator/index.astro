@@ -1,0 +1,192 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { label: '价格与选型工具', href: '/tools/' },
+  { label: '每 GB 成本与流量计算器' },
+];
+---
+
+<BaseLayout
+  title="机场每 GB 真实成本与月度流量计算器 — 识别倍率陷阱"
+  description="免费在线计算机场套餐每 GB 真实单价（结合节点倍率与付费周期），并根据日常浏览、1080P/4K 流媒体与 AI 编程时长估算每月实际所需流量。"
+  canonicalPath="/tools/cost-calculator/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">COST &amp; TRAFFIC CALCULATOR // 每 GB 真实成本</div>
+      <h1>每 GB 成本与流量需求计算器</h1>
+      <p class="lead">
+        许多套餐表面单价极低，但常用主力节点却标注 <code>2x</code> 甚至 <code>3x</code> 流量倍率，导致有效流量折半甚至缩水三分之二。使用下方计算器还原真实每 GB 成本。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container calc-grid">
+      <!-- Calculator 1: Per-GB Cost -->
+      <div class="panel">
+        <div class="eyebrow">01 // PER-GB REAL COST</div>
+        <h2>套餐每 GB 真实单价测算</h2>
+        <div class="form-grid">
+          <label>
+            <span>套餐价格（元 / 周期）</span>
+            <input type="number" id="c-price" value="25" min="1" step="0.5" />
+          </label>
+          <label>
+            <span>付费周期（月数，按量包填 1）</span>
+            <input type="number" id="c-months" value="1" min="1" max="36" step="1" />
+          </label>
+          <label>
+            <span>标称流量配额（GB / 周期）</span>
+            <input type="number" id="c-gb" value="200" min="1" step="10" />
+          </label>
+          <label>
+            <span>常用节点平均倍率（如 1 / 1.5 / 2）</span>
+            <input type="number" id="c-mult" value="1" min="0.1" max="10" step="0.1" />
+          </label>
+        </div>
+
+        <div class="result-panel panel--ink" id="cost-output">
+          <div class="res-row">
+            <span>等效月均花费</span>
+            <strong class="mono" id="r-monthly">¥25.00 / 月</strong>
+          </div>
+          <div class="res-row">
+            <span>折算倍率后有效可用流量</span>
+            <strong class="mono" id="r-effective-gb">200.0 GB</strong>
+          </div>
+          <div class="res-row res-row--highlight">
+            <span>每 GB 真实有效成本</span>
+            <strong class="mono" id="r-per-gb">¥0.125 / GB</strong>
+          </div>
+          <div class="res-note" id="r-verdict">提示：单价合理区间，建议结合晚高峰线路类型综合评估。</div>
+        </div>
+      </div>
+
+      <!-- Calculator 2: Monthly Traffic Estimator -->
+      <div class="panel">
+        <div class="eyebrow">02 // MONTHLY TRAFFIC ESTIMATOR</div>
+        <h2>月度真实流量需求估算</h2>
+        <div class="form-grid">
+          <label>
+            <span>每日网页检索 / AI 编程 / 办公（小时）</span>
+            <input type="number" id="t-web" value="3" min="0" max="24" step="0.5" />
+          </label>
+          <label>
+            <span>每日 1080P 流媒体观看（小时）</span>
+            <input type="number" id="t-1080" value="1" min="0" max="24" step="0.5" />
+          </label>
+          <label>
+            <span>每日 4K 超清流媒体观看（小时）</span>
+            <input type="number" id="t-4k" value="0.5" min="0" max="24" step="0.5" />
+          </label>
+          <label>
+            <span>每月大文件 / 镜像 / 游戏更新（GB）</span>
+            <input type="number" id="t-dl" value="20" min="0" max="2000" step="5" />
+          </label>
+        </div>
+
+        <div class="result-panel panel--forest">
+          <div class="res-row">
+            <span>预估每月基础消耗</span>
+            <strong class="mono" id="t-raw">215 GB / 月</strong>
+          </div>
+          <div class="res-row res-row--highlight">
+            <span>建议选购标称套餐档位（含 25% 冗余）</span>
+            <strong class="mono" id="t-rec">≥ 300 GB / 月</strong>
+          </div>
+          <div class="res-note" style="color:rgba(243,240,231,0.8);">
+            估算基准：常规网页/AI 约 0.15 GB/h，1080P 视频约 2.5 GB/h，4K 视频约 7.0 GB/h。若常用高倍率节点需按倍率乘算。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const priceEl = document.getElementById('c-price') as HTMLInputElement;
+  const monthsEl = document.getElementById('c-months') as HTMLInputElement;
+  const gbEl = document.getElementById('c-gb') as HTMLInputElement;
+  const multEl = document.getElementById('c-mult') as HTMLInputElement;
+
+  const rMonthly = document.getElementById('r-monthly')!;
+  const rEffGb = document.getElementById('r-effective-gb')!;
+  const rPerGb = document.getElementById('r-per-gb')!;
+  const rVerdict = document.getElementById('r-verdict')!;
+
+  function calcCost() {
+    const price = Math.max(0, parseFloat(priceEl.value) || 0);
+    const months = Math.max(1, parseFloat(monthsEl.value) || 1);
+    const gb = Math.max(1, parseFloat(gbEl.value) || 1);
+    const mult = Math.max(0.1, parseFloat(multEl.value) || 1);
+
+    const monthly = price / months;
+    const effGb = gb / mult;
+    const perGb = price / effGb;
+
+    rMonthly.textContent = `¥${monthly.toFixed(2)} / 月`;
+    rEffGb.textContent = `${effGb.toFixed(1)} GB`;
+    rPerGb.textContent = `¥${perGb.toFixed(3)} / GB`;
+
+    if (perGb < 0.06) {
+      rVerdict.textContent = '评估：极低单价区间，请务必核查是否为纯直连或存在晚高峰超售/高倍率限制。';
+    } else if (perGb <= 0.22) {
+      rVerdict.textContent = '评估：主流 BGP 中转与均衡型机场常见合理单价区间。';
+    } else {
+      rVerdict.textContent = '评估：偏高单价区间，通常仅在高质量 IEPL/IPLC 专线或低共享纯净落地场景下具备合理性。';
+    }
+  }
+
+  [priceEl, monthsEl, gbEl, multEl].forEach((el) => el.addEventListener('input', calcCost));
+  calcCost();
+
+  const tWeb = document.getElementById('t-web') as HTMLInputElement;
+  const t1080 = document.getElementById('t-1080') as HTMLInputElement;
+  const t4k = document.getElementById('t-4k') as HTMLInputElement;
+  const tDl = document.getElementById('t-dl') as HTMLInputElement;
+  const tRaw = document.getElementById('t-raw')!;
+  const tRec = document.getElementById('t-rec')!;
+
+  function calcTraffic() {
+    const web = Math.max(0, parseFloat(tWeb.value) || 0);
+    const hd = Math.max(0, parseFloat(t1080.value) || 0);
+    const uhd = Math.max(0, parseFloat(t4k.value) || 0);
+    const dl = Math.max(0, parseFloat(tDl.value) || 0);
+
+    const monthlyGb = (web * 0.15 + hd * 2.5 + uhd * 7.0) * 30 + dl;
+    const recommended = Math.ceil((monthlyGb * 1.25) / 50) * 50;
+
+    tRaw.textContent = `${Math.round(monthlyGb)} GB / 月`;
+    tRec.textContent = `≥ ${Math.max(50, recommended)} GB / 月`;
+  }
+
+  [tWeb, t1080, t4k, tDl].forEach((el) => el.addEventListener('input', calcTraffic));
+  calcTraffic();
+</script>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  h2 { font-size: 20px; margin-bottom: 16px; }
+  .form-grid { display: grid; gap: 14px; margin-bottom: 20px; }
+  .form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--forest); }
+  .form-grid input {
+    padding: 10px 12px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--paper);
+    font-size: 15px;
+    font-family: var(--font-mono);
+  }
+  .result-panel { padding: 20px; border-radius: 6px; display: grid; gap: 12px; }
+  .res-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-bottom: 1px solid rgba(134,175,160,0.22); padding-bottom: 10px; }
+  .res-row--highlight strong { color: var(--copper); font-size: 22px; }
+  .res-note { font-size: 13px; color: rgba(243,240,231,0.78); }
+  @media (max-width: 880px) { .calc-grid { grid-template-columns: 1fr; } }
+</style>

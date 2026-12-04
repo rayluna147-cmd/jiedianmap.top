@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => new Date(b.data.updatedDate).getTime() - new Date(a.data.updatedDate).getTime()
+);
+
+const breadcrumbs = [{ label: '教程中心', href: '/guides/' }];
+
+const quickFixes = [
+  { q: '导入订阅失败或提示 SSL Error？', a: '检查本地网络是否污染了机场订阅域名，尝试切换手机热点或向机场获取备用订阅地址，并核查系统时间是否准确。' },
+  { q: '节点延迟很低但网页打不开？', a: '核查客户端是否已真正开启「系统代理」或「TUN 模式」；检查是否同时开启了两个代理软件导致端口冲突；排查浏览器代理插件（如 SwitchyOmega）是否接管。' },
+  { q: '开启代理后国内微信、淘宝变慢？', a: '将客户端路由模式从「全局（Global / Proxy）」切回「规则（Rule / 配置）」模式，确保国内直连规则生效。' },
+  { q: '手机锁屏后代理自动断开？', a: 'Android 需在电池优化中将该客户端设为「无限制」并锁定后台；iOS 需在 Shadowrocket 等软件中开启按需连接（On Demand）。' },
+];
+---
+
+<BaseLayout
+  title="教程中心 — 新手指南、全平台客户端配置与常见故障排查"
+  description="节点地图教程中心：汇集机场新手入门、Windows/Mac/Linux/Android/iOS 客户端配置教程、Clash 订阅管理与高频网络故障排查手册。"
+  canonicalPath="/guides/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact" id="beginner">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">TUTORIALS &amp; GUIDES // 教程中心</div>
+      <h1>教程中心：从零配置到故障排查</h1>
+      <p class="lead">
+        按系统与主题组织的深度实操文档。无论你是第一次接触机场订阅的新手，还是需要配置 Linux TUN 与 sing-box 规则集的进阶用户，都能在这里找到清晰路径。
+      </p>
+
+      <div class="quick-paths">
+        <a href="/clients/windows/" class="panel panel--interactive qp"><strong>Windows 配置</strong><span>Clash Verge Rev / V2RayN</span></a>
+        <a href="/clients/macos/" class="panel panel--interactive qp"><strong>macOS 配置</strong><span>Apple Silicon / Intel</span></a>
+        <a href="/clients/ios/" class="panel panel--interactive qp"><strong>iPhone / iOS 配置</strong><span>Shadowrocket / Stash</span></a>
+        <a href="/clients/android/" class="panel panel--interactive qp"><strong>Android 配置</strong><span>v2rayNG / Hiddify</span></a>
+        <a href="/clients/linux/" class="panel panel--interactive qp"><strong>Linux 配置</strong><span>Mihomo / sing-box</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section-head__title" style="margin-bottom:20px;">全部深度支柱文章与实操指南（{articles.length} 篇）</h2>
+      <div class="art-grid">
+        {articles.map((art) => (
+          <article class="panel panel--interactive art-card">
+            <div class="meta">
+              <span class="badge badge--forest">{art.data.category}</span>
+              <span class="mono muted-sm">{art.data.updatedDate}</span>
+            </div>
+            <h3><a href={`/articles/${art.data.slug}/`}>{art.data.title}</a></h3>
+            <p>{art.data.description}</p>
+            <div class="tags">
+              {art.data.tags.slice(0, 4).map((t) => <span class="badge">{t}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="troubleshooting">
+    <div class="container">
+      <div class="eyebrow">TROUBLESHOOTING // 高频故障速查</div>
+      <h2 class="section-head__title" style="margin-bottom:20px;">常见订阅与连接故障快速排查</h2>
+      <div class="fix-grid">
+        {quickFixes.map((f) => (
+          <div class="panel">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .quick-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 22px; }
+  .qp { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
+  .qp strong { color: var(--forest); font-size: 16px; }
+  .qp span { font-size: 12.5px; color: var(--graphite); font-family: var(--font-mono); }
+  .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .art-card h3 { font-size: 19px; margin: 0 0 8px; }
+  .art-card p { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .muted-sm { font-size: 12px; color: var(--graphite); }
+  .fix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .fix-grid h3 { font-size: 17px; color: var(--forest); margin: 0 0 8px; }
+  .fix-grid p { margin: 0; font-size: 14.5px; color: var(--graphite); }
+  @media (max-width: 768px) { .fix-grid { grid-template-columns: 1fr; } }
+</style>

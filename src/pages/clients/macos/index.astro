@@ -1,0 +1,16 @@
+---
+import PlatformClientHub from '@/components/PlatformClientHub.astro';
+---
+<PlatformClientHub
+  platform="macos"
+  title="2026 Mac 机场客户端推荐与配置指南 — macOS Clash / Stash / sing-box"
+  heading="macOS / Mac 机场客户端完整专题"
+  description="面向 Apple Silicon (M1–M4) 与 Intel Mac 用户的机场客户端百科：涵盖 Clash Verge Rev、Stash、sing-box (SFM) 与终端代理配置。"
+  lead="macOS 用户在下载安装包时首要核对芯片架构（aarch64 对应 M 系列芯片，x64 对应 Intel 芯片），并可根据习惯在开源免费（Clash Verge Rev / sing-box）与商业精致体验（Stash）之间做出平衡。"
+  pillarArticleSlug="macos-airport-clients-guide"
+  checklist={[
+    'M1/M2/M3/M4 芯片务必下载 arm64 / aarch64 版本，避免通过 Rosetta 转译造成额外能耗。',
+    '首次运行开源 DMG 如提示“无法验证开发者”，请在系统设置→隐私与安全性中手动放行或执行合规校验。',
+    '开发者在 Terminal / iTerm2 中执行 git、curl、npm 时，建议开启 TUN 模式或导出 HTTP_PROXY/ALL_PROXY 环境变量。',
+  ]}
+/>

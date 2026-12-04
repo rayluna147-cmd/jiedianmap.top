@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllBrands } from '@/utils/data';
+
+const brands = getAllBrands();
+const breadcrumbs = [{ label: '机场品牌数据库', href: '/brands/' }];
+---
+
+<BaseLayout
+  title="机场品牌数据库 — 可无限扩展的机场档案、套餐与评测中心"
+  description="节点地图动态机场品牌数据库：收录机场品牌档案、套餐价格、线路类型、协议支持、独立评测记录与历史价格变化，支持模糊搜索与横向对比。"
+  canonicalPath="/brands/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">BRAND ARCHIVE // 共 {brands.length} 个已注册品牌</div>
+      <h1>机场品牌数据库</h1>
+      <p class="lead">
+        本数据库采用统一 JSON 数据源驱动，不设品牌数量上限。运营者只需在 <code>data/brands/</code> 目录下补充或新增品牌 JSON 文件，构建时将自动生成对应的独立品牌档案页、更新排行榜与套餐对比工具。
+      </p>
+
+      <div class="search-row">
+        <input
+          type="search"
+          id="brands-fuzzy-input"
+          class="fuzzy-input"
+          placeholder="模糊搜索品牌名称、线路（BGP/IEPL/中转）、协议（Trojan/VLESS/Hysteria2）..."
+          aria-label="搜索机场品牌"
+        />
+        <a href="/tools/compare/" class="btn btn--primary">前往品牌套餐对比工具</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="brands-grid" id="brands-list">
+        {brands.map((b) => (
+          <article
+            class="panel panel--interactive brand-item"
+            data-hay={`${b.brand_name} ${b.brand_id} ${b.positioning} ${b.routes.join(' ')} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
+          >
+            <div class="top-row">
+              <span class="mono muted-sm">{b.brand_id}</span>
+              <span class="badge badge--warn">{b.review_status === 'pending_import' ? '待导入真实资料' : b.review_status}</span>
+            </div>
+            <h2><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h2>
+            <p class="pos">{b.positioning}</p>
+            <p class="desc">{b.description}</p>
+            <div class="kv">
+              <span><strong>线路：</strong>{b.routes.join(' / ')}</span>
+              <span><strong>协议：</strong>{b.protocols.join(' / ')}</span>
+              <span><strong>最近核验：</strong><span class="mono">{b.last_verified}</span></span>
+            </div>
+            <div class="actions">
+              <a href={`/brands/${b.brand_slug}/`} class="card-link">查看完整品牌档案 →</a>
+              <a href="/tools/compare/" class="muted-link">套餐对比</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('brands-fuzzy-input') as HTMLInputElement | null;
+  const items = document.querySelectorAll<HTMLElement>('#brands-list .brand-item');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    items.forEach((el) => {
+      el.style.display = !q || (el.dataset.hay || '').includes(q) ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .search-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .fuzzy-input {
+    flex: 1;
+    min-width: 260px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: 14.5px;
+  }
+  .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .brand-item h2 { font-size: 20px; margin: 0 0 6px; }
+  .pos { font-size: 13.5px; color: var(--copper-dark); font-weight: 600; margin: 0 0 8px; }
+  .desc { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .kv { display: grid; gap: 5px; font-size: 13.5px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .actions { display: flex; justify-content: space-between; align-items: center; }
+  .card-link { font-weight: 700; font-size: 14px; }
+  .muted-link { font-size: 13px; color: var(--graphite); }
+  .muted-sm { font-size: 12px; color: var(--graphite); }
+</style>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllClients } from '@/utils/data';
+
+const clients = getAllClients();
+const breadcrumbs = [
+  { label: '价格与选型工具', href: '/tools/' },
+  { label: '客户端查询器' },
+];
+---
+
+<BaseLayout
+  title="全平台代理客户端查询器 — 按操作系统与协议筛选兼容软件"
+  description="输入你的设备系统（Windows/macOS/Linux/Android/iOS）与所需代理协议（VLESS/Hysteria2/AnyTLS/Trojan/SS），一键筛选活跃维护的代理客户端。"
+  canonicalPath="/tools/client-finder/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">CLIENT FINDER // 客户端查询器</div>
+      <h1>全平台代理客户端查询器</h1>
+      <p class="lead">选择操作系统、所需协议与维护状态，即时定位最匹配且活跃维护的代理软件。</p>
+
+      <div class="finder-bar panel">
+        <label>
+          <span>操作系统</span>
+          <select id="cf-os">
+            <option value="">全部平台</option>
+            <option value="windows">Windows</option>
+            <option value="macos">macOS</option>
+            <option value="linux">Linux</option>
+            <option value="android">Android</option>
+            <option value="ios">iOS / iPhone</option>
+          </select>
+        </label>
+        <label>
+          <span>目标协议</span>
+          <select id="cf-proto">
+            <option value="">全部协议</option>
+            <option value="vless">VLESS / Reality</option>
+            <option value="hysteria2">Hysteria2</option>
+            <option value="anytls">AnyTLS</option>
+            <option value="trojan">Trojan</option>
+            <option value="shadowsocks">Shadowsocks</option>
+            <option value="vmess">VMess</option>
+          </select>
+        </label>
+        <label>
+          <span>维护状态</span>
+          <select id="cf-status">
+            <option value="active_only" selected>仅看活跃维护（推荐）</option>
+            <option value="all">包含已停更历史档案</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cf-grid" id="cf-grid">
+        {clients.map((c) => (
+          <article
+            class="panel panel--interactive cf-card"
+            data-os={c.platforms.join(' ')}
+            data-proto={c.supported_protocols.join(' ').toLowerCase()}
+            data-status={c.maintenance_status}
+          >
+            <div class="top">
+              <span class="mono muted-sm">{c.platforms.join(' / ')}</span>
+              <span class:list={['badge', c.maintenance_status === 'archived' ? 'badge--warn' : 'badge--forest']}>
+                {c.maintenance_status === 'archived' ? '已停更' : c.maintenance_status === 'commercial_active' ? '商业活跃' : '开源活跃'}
+              </span>
+            </div>
+            <h2><a href={`/clients/${c.slug}/`}>{c.name}</a></h2>
+            <p>{c.summary}</p>
+            <div class="mono meta">内核：{c.core}<br />格式：{c.config_formats.join(' / ')}</div>
+            <a href={`/clients/${c.slug}/`} class="card-link">查看安装与配置教程 →</a>
+          </article>
+        ))}
+      </div>
+      <p id="cf-empty" hidden style="text-align:center;padding:28px;color:var(--graphite);">当前条件下没有匹配的客户端。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const osEl = document.getElementById('cf-os') as HTMLSelectElement;
+  const protoEl = document.getElementById('cf-proto') as HTMLSelectElement;
+  const stEl = document.getElementById('cf-status') as HTMLSelectElement;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#cf-grid .cf-card'));
+  const emptyEl = document.getElementById('cf-empty')!;
+
+  function filterClients() {
+    const os = osEl.value;
+    const proto = protoEl.value;
+    const st = stEl.value;
+    let count = 0;
+
+    cards.forEach((card) => {
+      const okOs = !os || (card.dataset.os || '').includes(os);
+      const okProto = !proto || (card.dataset.proto || '').includes(proto);
+      const okSt = st === 'all' || card.dataset.status !== 'archived';
+      const show = okOs && okProto && okSt;
+      card.style.display = show ? '' : 'none';
+      if (show) count++;
+    });
+
+    emptyEl.hidden = count > 0;
+  }
+
+  [osEl, protoEl, stEl].forEach((el) => el.addEventListener('change', filterClients));
+  filterClients();
+</script>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 780px; }
+  .finder-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .finder-bar label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--forest); }
+  .finder-bar select { padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--paper); font-size: 14px; }
+  .cf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cf-card h2 { font-size: 19px; margin: 0 0 8px; }
+  .cf-card p { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .meta { font-size: 12px; color: var(--forest); padding: 10px 0; border-top: 1px solid var(--border); margin-bottom: 10px; }
+  .card-link { font-weight: 700; font-size: 14px; }
+  .muted-sm { font-size: 11.5px; color: var(--graphite); }
+  @media (max-width: 768px) { .finder-bar { grid-template-columns: 1fr; } }
+</style>

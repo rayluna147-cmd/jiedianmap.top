@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllIpTypes } from '@/utils/data';
+
+const ipTypes = getAllIpTypes();
+const breadcrumbs = [{ label: 'IP 类型百科', href: '/ip/' }];
+---
+
+<BaseLayout
+  title="机场 IP 类型百科 — 原生 IP、家宽 IP、住宅 IP 与数据中心 IP 区别"
+  description="节点地图 IP 属性知识库：系统辨析原生 IP、广播 IP、家宽 IP、静态/动态住宅 IP 与商业机房 IP 的本质差异、ASN 归属与风控识别机制。"
+  canonicalPath="/ip/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">IP ATTRIBUTION ATLAS // IP 类型总览</div>
+      <h1>机场 IP 类型百科：原生、家宽、住宅与数据中心 IP</h1>
+      <p class="lead">
+        理解落地 IP 必须同时看两个正交维度：<strong>地理注册一致性（原生 vs 广播）</strong>与<strong>自治系统运营商属性（ISP 宽带 vs Hosting 机房）</strong>。不要被将两者混为一谈的营销文案误导。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <a href="/articles/airport-ip-types-encyclopedia/" class="btn btn--primary">阅读万字 IP 类型百科全书</a>
+        <a href="/routes/" class="btn btn--outline">切换至网络线路百科</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="ip-grid">
+        {ipTypes.map((ip) => (
+          <article class="panel panel--interactive ip-card">
+            <div class="top">
+              <span class="mono en">{ip.en_name}</span>
+              <span class="badge badge--jade">{ip.typical_asn_type}</span>
+            </div>
+            <h2><a href={`/ip/${ip.slug}/`}>{ip.name}</a></h2>
+            <p>{ip.summary}</p>
+            <div class="meta"><strong>风控风险画像：</strong>{ip.risk_profile}</div>
+            <a href={`/ip/${ip.slug}/`} class="card-link">查看详细定义、误区与核验工具 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .ip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .en { font-size: 12px; color: var(--copper-dark); }
+  .ip-card h2 { font-size: 21px; margin: 0 0 8px; }
+  .ip-card p { font-size: 14.5px; color: var(--graphite); margin: 0 0 12px; }
+  .meta { font-size: 13.5px; padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 12px; }
+  .card-link { font-weight: 700; font-size: 14px; }
+</style>

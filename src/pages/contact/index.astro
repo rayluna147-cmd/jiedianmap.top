@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/config/site';
+
+const breadcrumbs = [{ label: '联系我们与内容纠错' }];
+---
+
+<BaseLayout
+  title="联系我们、内容纠错与商业合作说明"
+  description="向节点地图编辑部反馈技术纠错、提交品牌资料更新或咨询商业合作披露规范。"
+  canonicalPath="/contact/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">CONTACT &amp; CORRECTION // 联系与纠错</div>
+      <h1>联系节点地图编辑部</h1>
+      <p>编辑部联络邮箱：<code class="mono">{SITE.email}</code></p>
+
+      <h2 id="correction">1. 内容纠错与数据更新</h2>
+      <p>
+        网络线路、客户端版本与机场套餐价格变动频繁。如果您发现某款客户端的官方来源变更、某项协议兼容性描述过时，或某个品牌套餐价格已调整，请发邮件注明<strong>页面 URL</strong>、<strong>具体条目</strong>与<strong>可核验的公开来源链接（Grade A/B）</strong>，我们核实后将同步更新并标注最新核验日期。
+      </p>
+
+      <h2 id="cooperation">2. 商业合作与透明披露说明</h2>
+      <p>
+        节点地图接受符合基本透明度要求的品牌资料提交与商业合作，但合作方必须接受以下硬性底线：
+      </p>
+      <ul>
+        <li>商业合作位必须在页面显著标明 <code>commercial_status</code>（商业披露），绝不伪装成纯客观独立测评第一名。</li>
+        <li>不接受要求伪造测速截图、虚构晚高峰数据或隐瞒高倍率条款的合作需求。</li>
+        <li>若服务商发生大面积服务中断或严重跑路风险，编辑部保留立即下架推荐并更新风险警示的权利。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

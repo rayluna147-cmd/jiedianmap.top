@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getClientsByPlatform } from '@/utils/data';
+
+interface Props {
+  platform: 'windows' | 'macos' | 'linux' | 'android' | 'ios';
+  title: string;
+  heading: string;
+  description: string;
+  lead: string;
+  pillarArticleSlug: string;
+  checklist: string[];
+}
+
+const { platform, title, heading, description, lead, pillarArticleSlug, checklist } = Astro.props;
+const clients = getClientsByPlatform(platform);
+const breadcrumbs = [
+  { label: '客户端百科', href: '/clients/' },
+  { label: heading },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/clients/${platform}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PLATFORM HUB // {platform.toUpperCase()}</div>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <a href={`/articles/${pillarArticleSlug}/`} class="btn btn--primary">阅读完整配置长文指南</a>
+        <a href="/tools/client-finder/" class="btn btn--outline">按协议筛选客户端</a>
+        <a href="/recommend/" class="btn btn--outline">查看兼容机场推荐</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section-head__title" style="margin-bottom:20px;">
+        {platform.toUpperCase()} 平台推荐客户端与内核（{clients.length} 款）
+      </h2>
+      <div class="c-grid">
+        {clients.map((c) => (
+          <article class="panel panel--interactive c-card">
+            <div class="top">
+              <span class="badge badge--jade">{c.entity_type}</span>
+              <span class:list={['badge', c.maintenance_status === 'archived' ? 'badge--warn' : 'badge--forest']}>
+                {c.maintenance_status === 'archived' ? '已停更（勿新装）' : c.maintenance_status === 'commercial_active' ? '商业活跃' : '开源活跃'}
+              </span>
+            </div>
+            <h3><a href={`/clients/${c.slug}/`}>{c.name}</a></h3>
+            <p>{c.summary}</p>
+            <div class="mono meta">内核：{c.core} · 格式：{c.config_formats[0]}</div>
+            <a href={`/clients/${c.slug}/`} class="card-link">查看安装与订阅教程 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="panel panel--ink">
+        <h2>{platform.toUpperCase()} 平台配置与避坑清单</h2>
+        <ol>
+          {checklist.map((item) => <li>{item}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .c-card h3 { font-size: 19px; margin: 0 0 8px; }
+  .c-card p { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .meta { font-size: 12px; color: var(--forest); padding: 10px 0; border-top: 1px solid var(--border); margin-bottom: 10px; }
+  .card-link { font-weight: 700; font-size: 14px; }
+  ol { margin: 0; padding-left: 1.3em; font-size: 15px; color: rgba(243,240,231,0.88); }
+  li { margin-bottom: 8px; }
+</style>

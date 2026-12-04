@@ -1,0 +1,173 @@
+[
+  {
+    "id": "ip-native",
+    "slug": "native",
+    "name": "原生 IP",
+    "en_name": "Native IP",
+    "category": "ip",
+    "summary": "IP 地址在区域互联网注册机构（RIR）的注册国家/地区，与其当前实际物理机房所在国家/地区完全一致的 IP。",
+    "definition": "原生 IP（Native IP）是指 IP 段的 WHOIS 注册归属国家与该 IP 实际部署并广播的机房物理位置保持一致。与之相对的是“广播 IP（Broadcast / Announced IP）”，即把 A 国注册的 IP 段通过 BGP 广播到 B 国机房使用。",
+    "mechanism": "当用户访问流媒体或区域限定服务时，目标平台会交叉查询 RIR 注册库（如 ARIN、RIPE、APNIC）以及商业地理定位库（如 MaxMind、IPinfo）。原生 IP 在多套数据库中指向同一国家，因此不易触发区域识别偏差。",
+    "related_terms": ["广播 IP", "RIR 注册地", "WHOIS 归属", "流媒体解锁", "本地版权库"],
+    "pros": [
+      "在地域版权敏感平台（如 Netflix、Disney+、当地电视台与游戏区服）中更易被准确识别为当地访问",
+      "地理定位库一致性高，减少网页默认语言错乱或货币显示漂移",
+      "在同等机房带宽条件下，通常比广播 IP 具有更高的区域业务可用性"
+    ],
+    "limitations": [
+      "原生 IP 仍然大多属于数据中心（Hosting/Datacenter）属性，并不等同于住宅或家庭宽带 IP",
+      "如果一个原生 IP 被机场成千上万用户高并发共享，依然可能因滥用记录触发人机验证或风控",
+      "部分服务商通过 DNS 解锁替代真实原生 IP，仅对特定流媒体有效，对其他业务并无原生属性"
+    ],
+    "misconceptions": [
+      "把“原生 IP”等同于“住宅 IP / 家宽 IP”：原生强调的是地理注册与部署一致，而住宅强调的是 ASN 运营商属性为宽带服务商而非机房",
+      "认为只要能看 Netflix 就一定是原生 IP：很多机场采用 DNS 分流解锁，落地本身仍是普通广播机房 IP"
+    ],
+    "use_cases": [
+      "流媒体区域内容库解锁（如日区动漫、美区/港区/台区剧集）",
+      "需要稳定区域定价或本地化内容的常规访问场景"
+    ],
+    "verification_methods": [
+      "查询 IP 的 RIR WHOIS 注册国家（country 字段）与实际机房物理位置是否一致",
+      "对比 MaxMind GeoIP2、IPinfo、ipdata 等多家 IP 数据库的国家与 ASN 分类",
+      "区分真实原生落地与 DNS 解锁（观察目标域名实际出口 IP 与本机出口 IP 是否一致）"
+    ],
+    "risk_profile": "中等（仍受共享人数与数据中心属性影响）",
+    "typical_asn_type": "多数为 Hosting / Datacenter（少数为 ISP）",
+    "related_article_slug": "airport-ip-types-encyclopedia",
+    "faq": [
+      {
+        "q": "原生 IP 一定能解锁 ChatGPT 或 Claude 吗？",
+        "a": "不一定。AI 平台不仅检查国家归属，更关注该 IP 是否属于高滥用数据中心段以及共享并发行为。即便某个美国 IP 是原生的，若其所在机房段风控评分过高，依然可能被拦截。"
+      }
+    ]
+  },
+  {
+    "id": "ip-home-broadband",
+    "slug": "home-broadband",
+    "name": "家宽 IP",
+    "en_name": "Home Broadband / ISP IP",
+    "category": "ip",
+    "summary": "由当地电信或宽带运营商分配给真实家庭宽带接入线路的 IP 地址，ASN 类型通常标记为 ISP，具备较高的常规风控信任度。",
+    "definition": "家宽 IP（家庭宽带 IP）指由各国消费者级宽带运营商（例如美国 Comcast/AT&T、日本 NTT/KDDI、香港 HKT/HKBN、台湾 HiNet 等）通过 FTTH、Cable 或 DSL 接入分配给普通家庭用户的真实宽带 IP。",
+    "mechanism": "此类 IP 所属的自治系统（ASN）在主流风控数据库中被标记为 ISP（Internet Service Provider）而非 Hosting（托管机房），因此目标网站的反爬虫与风控引擎默认将其视为普通自然人终端。",
+    "related_terms": ["双 ISP", "动态家宽", "静态家宽", "HKT / HiNet / NTT", "Consumer ISP"],
+    "pros": [
+      "在 IP 信誉库中属于自然消费者宽带属性，极少因“机房 IP”标签被一刀切拦截",
+      "对 AI 平台、严格风控网站与本地化服务的兼容性普遍优于普通商业机房 IP",
+      "部分动态家宽可更换 IP，降低单一 IP 长期累积风控标记的风险"
+    ],
+    "limitations": [
+      "真实家庭宽带的上行带宽有限、SLA 保障远低于数据中心，难以承载大规模并发共享",
+      "消费级机场所谓“家宽节点”往往也是多人共享，一旦同节点存在批量注册或爬虫行为，家宽 IP 同样会被污染",
+      "真实独享家宽成本远高于普通机场套餐，且往往伴随较高的延迟或路由绕行"
+    ],
+    "misconceptions": [
+      "把“商宽/机房托管 ISP 段”完全混同于居民区动态家宽：许多所谓静态住宅/家宽实为运营商分配给机房的 ISP 段（常称静态住宅/双 ISP）",
+      "以为机场十几元套餐里能买到“独享真家宽”：成本结构决定了低价共享机场不可能提供独享家庭宽带"
+    ],
+    "use_cases": [
+      "对 IP 属性要求较高的 AI 账号日常稳定交互与海外服务访问",
+      "需要降低 Cloudflare 人机验证频率的深度浏览与办公场景",
+      "跨境电商店铺或社媒管理（注意：此类业务应使用独享方案而非共享机场）"
+    ],
+    "verification_methods": [
+      "通过 IPinfo / IPQS / Scamalytics 等工具核查 ASN 类型（usage_type / company type）是否为 ISP 而非 Hosting",
+      "检查 rDNS（反向域名解析）是否符合当地宽带运营商命名特征",
+      "观察是否存在“双 ISP”属性（即 IP 归属组织与路由广播组织均为 ISP 类型）"
+    ],
+    "risk_profile": "较低（若为独享则极低；若为机场万人共享则风险显著上升）",
+    "typical_asn_type": "ISP（Consumer Broadband）",
+    "related_article_slug": "airport-ip-types-encyclopedia",
+    "faq": [
+      {
+        "q": "家宽 IP 和住宅 IP 是同一个概念吗？",
+        "a": "在中文网络语境中两者高度重合：‘家宽’偏重物理接入形态（家庭宽带），‘住宅 IP’是英文 Residential IP 的直译。但在代理市场中，部分‘静态住宅 IP’实际是机房托管的 ISP IP 段，并非装在真实居民家里的宽带。"
+      }
+    ]
+  },
+  {
+    "id": "ip-residential",
+    "slug": "residential",
+    "name": "住宅 IP",
+    "en_name": "Residential IP",
+    "category": "ip",
+    "summary": "在风控与 IP 分类体系中被识别为终端居民网络（ISP）的 IP 地址，涵盖真实动态住宅与机房托管静态住宅（ISP Proxy）两类。",
+    "definition": "住宅 IP（Residential IP）是指被互联网路由注册机构及主流威胁情报数据库归类为面向个人/住宅用户分配的 IP 地址。在商业代理生态中，通常细分为动态住宅代理与静态住宅（ISP）代理。",
+    "mechanism": "网站风控系统（如 Cloudflare、Akamai、各大型电商与社媒平台）通过 ASN 分类、黑名单历史、TLS 指纹与行为特征综合打分。住宅 IP 在 ASN 分类维度天然处于高信任池，能够大幅减少“机房流量”误判。",
+    "related_terms": ["静态住宅 ISP", "动态住宅池", "双 ISP", "纯净度评分", "独享住宅"],
+    "pros": [
+      "风控引擎天然信任度高，访问严格地域与账号体系平台时阻力显著降低",
+      "静态住宅（机房托管 ISP 段）兼顾了较快带宽与 ISP 标签，适合需要固定 IP 的场景",
+      "显著减少搜索引擎与内容平台的频繁验证码弹窗"
+    ],
+    "limitations": [
+      "按流量或按独享 IP 计费，单位成本远高于普通机场订阅",
+      "共享型住宅节点若混入自动化脚本流量，IP 欺诈分值会迅速恶化",
+      "部分劣质动态住宅池来源于不透明的终端 P2P 转发，存在隐私与合规隐患"
+    ],
+    "misconceptions": [
+      "以为换了住宅 IP 就万无一失：浏览器指纹、时区语言、WebRTC 泄露与账号行为异常同样会触发风控",
+      "以为机场标注“住宅节点”就适合做高价值跨境店铺：共享机场节点无法保证独享与环境隔离"
+    ],
+    "use_cases": [
+      "高风控海外账号注册、AI 平台长期稳定登录、海外金融/电商辅助访问",
+      "需要独立 IP 环境隔离的跨境业务（强烈建议独享静态住宅而非共享机场）"
+    ],
+    "verification_methods": [
+      "使用 IPinfo / Ping0 / IPdata 核验 ASN 类型、公司类型与路由类型",
+      "检查多个反欺诈/黑名单数据库中的历史滥用记录（Abuse Score）",
+      "核查服务商说明：区分‘机房静态住宅（ISP）’与‘终端动态住宅’"
+    ],
+    "risk_profile": "低（独享纯净场景）至中（多人共享场景）",
+    "typical_asn_type": "ISP / Residential",
+    "related_article_slug": "airport-ip-types-encyclopedia",
+    "faq": [
+      {
+        "q": "普通个人日常上网需要专门购买住宅 IP 吗？",
+        "a": "大多数日常查资料、看视频、使用常规海外网站的用户并不需要高价独享住宅 IP；优质中转/专线机场的干净机房落地或配合部分 ISP 落地节点已经足够。"
+      }
+    ]
+  },
+  {
+    "id": "ip-datacenter",
+    "slug": "datacenter",
+    "name": "数据中心 IP",
+    "en_name": "Datacenter / Hosting IP",
+    "category": "ip",
+    "summary": "由云计算厂商与商业机房（如 AWS、GCP、Azure、Vultr、DigitalOcean 等）分配的服务器 IP，带宽大、成本低，是绝大多数机场节点的底层形态。",
+    "definition": "数据中心 IP（Datacenter IP / Hosting IP）是指隶属于商业云计算服务商、主机托管商或数据中心运营商 ASN 的公网 IP 地址，主要服务于网站托管、API 服务与代理转发。",
+    "mechanism": "数据中心配备高规格冗余电力、大口径骨干网带宽与标准 SLA，因此能够支撑机场节点数百上千用户的并发流量；但在 IP 数据库中，其 ASN 类型明确标记为 Hosting / Business。",
+    "related_terms": ["机房 IP", "Hosting ASN", "云厂商 IP", "万人骑 IP", "CF 盾验证码"],
+    "pros": [
+      "带宽资源极其充沛，吞吐高、稳定性与在线率远超普通家庭宽带",
+      "单位流量与服务器成本低，使消费级机场能够提供高性价比的大流量套餐",
+      "全球机房分布广泛，便于部署多地区负载均衡与容灾节点"
+    ],
+    "limitations": [
+      "在风控数据库中直接标记为 Hosting，极易在流媒体、部分 AI 站点和电商平台触发验证码或访问拒绝",
+      "在低价大流量机场中，单个机房 IP 常被大量用户共享，容易因少数用户滥用而被连坐拉黑"
+    ],
+    "misconceptions": [
+      "以为数据中心 IP 一定很差：低共享度、维护良好的冷门商业机房原生 IP 同样可以流畅访问绝大多数网站与流媒体",
+      "忽视链式代理的价值：许多用户采用‘机场高速中转（数据中心）+ 独享住宅 IP 落地’的链式组合，兼顾速度与纯净度"
+    ],
+    "use_cases": [
+      "高速下载、4K/8K 视频流传输、大流量科研数据与代码仓库同步",
+      "绝大多数日常网页浏览与信息检索需求"
+    ],
+    "verification_methods": [
+      "通过 WHOIS 或 IPinfo 查看 ASN 组织名称（如 Amazon、Cloudflare、DigitalOcean、Choopa 等云厂商）",
+      "访问常见检测页观察是否频繁出现 Cloudflare Turnstile / Google 搜索验证码"
+    ],
+    "risk_profile": "中高（视共享人数与所在 ASN 声誉而定）",
+    "typical_asn_type": "Hosting / Datacenter",
+    "related_article_slug": "airport-ip-types-encyclopedia",
+    "faq": [
+      {
+        "q": "为什么机场几乎都以数据中心 IP 为主？",
+        "a": "因为只有商业数据中心才能提供 G 口/10G 口级别的大带宽与 99.9% 级别的在线率，支撑数百名用户同时观看高清视频；普通家庭宽带无法承受这种并发带宽。"
+      }
+    ]
+  }
+]

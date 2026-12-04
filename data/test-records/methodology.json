@@ -1,0 +1,38 @@
+{
+  "evidence_grades": [
+    {
+      "grade": "A",
+      "label": "官方公开资料",
+      "description": "来自服务商官网定价页、官方文档、GitHub 官方仓库 Releases、RIR/IETF/Bing 官方技术文档等一手公开信息。"
+    },
+    {
+      "grade": "B",
+      "label": "第三方公开资料",
+      "description": "来自独立技术社区、开源 Wiki、公开路由追踪库或权威 IP 归属数据库的交叉公开记录。"
+    },
+    {
+      "grade": "C",
+      "label": "编辑部独立实测",
+      "description": "由节点地图编辑部在记录明确时间、地区、运营商、设备、客户端与工具的前提下完成的独立网络测试。未执行的项目严格标记为待测试，绝不伪造。"
+    },
+    {
+      "grade": "D",
+      "label": "结构化用户反馈",
+      "description": "经核实来源的长期用户使用经验汇总，仅作辅助参考，不替代实测。"
+    },
+    {
+      "grade": "E",
+      "label": "编辑部综合分析",
+      "description": "基于公开参数、成本结构与网络工程原理做出的选型建议与风险提示。"
+    }
+  ],
+  "bing_seo_checklist": [
+    "全站唯一且干净的 Canonical URL（统一尾部斜杠与 HTTPS 主域名 jiedianmap.top）",
+    "所有核心内链采用原生 HTML <a href> 标签，不依赖 JS 触发跳转",
+    "核心答案与结构化总结置于页面首屏靠前位置，便于 Bing 与 Copilot 准确提取",
+    "部署标准 XML Sitemap (/sitemap-index.xml)、HTML 网站地图 (/sitemap/) 与 RSS (/rss.xml)",
+    "集成 IndexNow 验证文件与自动化提交脚本，内容新增/修改/删除后主动通知",
+    "严格区分 Preview（强制 noindex）与 Production 环境，避免测试域名造成重复索引",
+    "所有结构化数据（JSON-LD）严格与页面可见正文一致，绝不虚构星级评分或虚假评价"
+  ]
+}

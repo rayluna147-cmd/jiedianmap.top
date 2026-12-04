@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllProtocols } from '@/utils/data';
+import type { ProtocolEntry } from '@/schemas/types';
+
+export function getStaticPaths() {
+  return getAllProtocols().map((protocol) => ({
+    params: { slug: protocol.slug },
+    props: { protocol },
+  }));
+}
+
+interface Props {
+  protocol: ProtocolEntry;
+}
+
+const { protocol } = Astro.props;
+const allProtocols = getAllProtocols();
+const breadcrumbs = [
+  { label: '代理协议百科', href: '/protocols/' },
+  { label: protocol.name },
+];
+
+const faqSchema = protocol.faq.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: protocol.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={`${protocol.name} 协议原理、优缺点与兼容客户端详解`}
+  description={`${protocol.summary} 全面解读 ${protocol.full_name} 的传输层机制、加密方式与主流内核支持情况。`}
+  canonicalPath={`/protocols/${protocol.slug}/`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PROTOCOL SPEC // {protocol.full_name}</div>
+      <h1>{protocol.name} 完整百科</h1>
+      <p class="lead">{protocol.summary}</p>
+      <div class="pills">
+        <span class="badge badge--forest mono">传输层：{protocol.transport}</span>
+        <span class="badge badge--copper">加密机制：{protocol.encryption}</span>
+        <span class="badge badge--jade">层级：{protocol.entity_layer === 'core_and_format' ? '通用内核与配置生态' : '代理传输协议'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container layout-2col">
+      <div class="main-stack">
+        <div class="panel">
+          <h2>1. 技术机制与工作原理</h2>
+          <p>{protocol.mechanism}</p>
+        </div>
+
+        <div class="panel two-box">
+          <div>
+            <h2>2. 优势</h2>
+            <ul>{protocol.pros.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div>
+            <h2>3. 局限与注意事项</h2>
+            <ul>{protocol.limitations.map((l) => <li>{l}</li>)}</ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>4. 兼容内核与主流客户端</h2>
+          <p><strong>兼容底层内核：</strong>{protocol.compatible_cores.join(' / ')}</p>
+          <p><strong>主流图形客户端：</strong>{protocol.compatible_clients.join(' / ')}</p>
+        </div>
+
+        <div class="panel">
+          <h2>5. 典型适用场景与常见误区</h2>
+          <h3>适用场景</h3>
+          <ul>{protocol.use_cases.map((u) => <li>{u}</li>)}</ul>
+          <h3>常见误区</h3>
+          <ul>{protocol.misconceptions.map((m) => <li>{m}</li>)}</ul>
+        </div>
+
+        {protocol.faq.length > 0 && (
+          <div class="panel">
+            <h2>6. 常见问题 FAQ</h2>
+            {protocol.faq.map((f) => (
+              <div class="faq-item">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <aside class="side-stack">
+        <div class="panel panel--forest">
+          <h3 style="color:var(--paper);">协议横向比较</h3>
+          <p style="color:rgba(243,240,231,0.82);font-size:14px;">
+            将 {protocol.name} 与其他 TCP / UDP 协议放在同一矩阵中对比加密开销与兼容度。
+          </p>
+          <a href="/protocols/compare/" class="btn btn--copper">打开协议对比工具</a>
+        </div>
+
+        <div class="panel">
+          <h3>切换其他协议</h3>
+          <ul class="side-nav">
+            {allProtocols.map((item) => (
+              <li>
+                <a href={`/protocols/${item.slug}/`} class:list={[{ active: item.slug === protocol.slug }]}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16.5px; max-width: 820px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .layout-2col { display: grid; grid-template-columns: 1.55fr 0.8fr; gap: 22px; align-items: start; }
+  .main-stack, .side-stack { display: grid; gap: 18px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  h3 { font-size: 16.5px; color: var(--forest); margin: 12px 0 6px; }
+  .two-box { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  ul { margin: 0 0 12px; padding-left: 1.3em; font-size: 15px; }
+  li { margin-bottom: 6px; }
+  .side-nav { list-style: none; padding: 0; display: grid; gap: 6px; }
+  .side-nav a { display: block; padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+  .side-nav a.active, .side-nav a:hover { background: var(--paper-alt); color: var(--forest); font-weight: 700; }
+  @media (max-width: 900px) { .layout-2col, .two-box { grid-template-columns: 1fr; } }
+</style>

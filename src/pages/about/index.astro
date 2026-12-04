@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/config/site';
+
+const breadcrumbs = [{ label: '关于节点地图' }];
+---
+
+<BaseLayout
+  title="关于节点地图 Node Map — 品牌定位与长期知识工程"
+  description="了解节点地图（jiedianmap.top）的品牌定位、内容原则与长期运营愿景：一站看懂机场选择、网络线路、IP属性、代理协议与全平台客户端。"
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">ABOUT // 关于节点地图</div>
+      <h1>关于 {SITE.name}（{SITE.enName}）</h1>
+      <p><strong>{SITE.slogan}</strong></p>
+      <p>
+        节点地图（<code>jiedianmap.top</code>）并不是一个堆砌返佣链接的普通推广导航站，而是一个面向中文互联网用户的<strong>网络节点与代理技术知识平台</strong>。我们致力于把碎片化、充满营销话术的“机场推荐”“线路类型”“IP 属性”与“客户端配置”梳理为结构化、可核验的长期参考图谱。
+      </p>
+      <h2>我们解决什么问题？</h2>
+      <ul>
+        <li><strong>降低信息不对称：</strong>清晰拆解中转、BGP、直连、IEPL/IPLC、CN2 GIA 与原生/家宽/住宅 IP 的真实差异，并提供用户可自行复现的核验方法。</li>
+        <li><strong>保护新手安全：</strong>持续标注已停更客户端（如旧版 Clash for Windows）与仿冒下载站风险，引导用户从官方 GitHub Releases 与正版应用商店获取工具。</li>
+        <li><strong>坚持证据透明：</strong>通过 A–E 五级证据体系与独立品牌数据库，严格隔离商业合作推荐与编辑部实测记录。</li>
+      </ul>
+      <h2>相关入口</h2>
+      <p>
+        查阅我们的 <a href="/editorial-policy/">编辑政策与研究方法</a>，或通过 <a href="/contact/">联系我们与内容纠错</a> 提交数据更新建议。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

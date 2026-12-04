@@ -1,0 +1,1229 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroNetworkMap from '@/components/HeroNetworkMap.astro';
+import { HOT_SEARCH_TERMS, SITE } from '@/config/site';
+import {
+  getAllBrands,
+  getAllClients,
+  getAllIpTypes,
+  getAllKeywords,
+  getAllProtocols,
+  getAllRoutes,
+  getSerpStudies,
+} from '@/utils/data';
+
+const brands = getAllBrands();
+const routes = getAllRoutes();
+const ipTypes = getAllIpTypes();
+const clients = getAllClients();
+const protocols = getAllProtocols();
+const keywords = getAllKeywords();
+const serpStudies = getSerpStudies();
+
+const allArticles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => new Date(b.data.updatedDate).getTime() - new Date(a.data.updatedDate).getTime()
+);
+const featuredArticles = allArticles.slice(0, 6);
+
+const platforms = [
+  { key: 'windows', label: 'Windows', href: '/clients/windows/' },
+  { key: 'macos', label: 'macOS', href: '/clients/macos/' },
+  { key: 'linux', label: 'Linux', href: '/clients/linux/' },
+  { key: 'android', label: 'Android', href: '/clients/android/' },
+  { key: 'ios', label: 'iOS / iPhone', href: '/clients/ios/' },
+] as const;
+---
+
+<BaseLayout
+  title="节点地图 Node Map — 2026 中文机场推荐、代理客户端、网络线路与节点知识百科"
+  description={SITE.description}
+  canonicalPath="/"
+>
+  <!-- MODULE 1: HERO BRAND FIRST SCREEN -->
+  <section class="hero">
+    <HeroNetworkMap />
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow eyebrow--light">NODE MAP // 节点地图 · DIGITAL NETWORK ATLAS</div>
+        <h1 class="hero-title">
+          <span class="reveal-line">机场怎么选？</span>
+          <span class="reveal-line">线路、品牌与客户端，</span>
+          <span class="reveal-line hero-title--accent">一站看懂。</span>
+        </h1>
+        <p class="hero-subtitle">
+          从机场推荐、套餐比较到 Clash、Shadowrocket 和网络协议，建立真正有用的网络知识地图。
+        </p>
+
+        <form action="/search/" method="get" class="hero-search" role="search" aria-label="全站知识搜索">
+          <input
+            type="search"
+            name="q"
+            placeholder="搜索机场推荐、Clash Verge Rev、中转/BGP、原生IP、V2RayN..."
+            aria-label="搜索关键词"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn--copper">检索地图</button>
+        </form>
+
+        <div class="hero-cta-row">
+          <a href="/recommend/" class="btn btn--primary">进入机场推荐</a>
+          <a href="/clients/" class="btn btn--outline-light">客户端百科</a>
+          <a href="/routes/" class="btn btn--outline-light">线路与 IP 图谱</a>
+          <a href="/research/" class="btn btn--outline-light">最新研究与评测</a>
+        </div>
+      </div>
+
+      <aside class="hero-telemetry" aria-label="站点数据概览">
+        <div class="telemetry-header mono">ATLAS REGISTRY // 实时数据索引</div>
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span class="telemetry-num mono">{brands.length}</span>
+            <span class="telemetry-label">品牌档案槽位（无限扩展）</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-num mono">{clients.length}</span>
+            <span class="telemetry-label">主流客户端与内核百科</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-num mono">{routes.length + ipTypes.length}</span>
+            <span class="telemetry-label">线路与 IP 属性专题</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-num mono">{keywords.length}+</span>
+            <span class="telemetry-label">SEO 搜索意图台账</span>
+          </div>
+        </div>
+        <div class="telemetry-foot">
+          <span class="badge badge--copper">A–E 证据分级</span>
+          <span>区分商业推荐与独立实测，绝不伪造测速数据</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MODULE 2: HOT SEARCH BAR -->
+  <section class="hot-search-bar" aria-label="热门搜索词">
+    <div class="container hot-search-inner">
+      <span class="hot-label mono">热门检索 // HOT QUERIES</span>
+      <div class="hot-tags">
+        {HOT_SEARCH_TERMS.map((term) => (
+          <a href={term.href} class="hot-tag">{term.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 3: AIRPORT RECOMMENDATION CENTER -->
+  <section class="section scroll-reveal" id="recommend-center">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 // AIRPORT SELECTION HUB</div>
+          <h2 class="section-head__title">机场推荐中心</h2>
+          <p class="section-head__desc">
+            按预算、线路架构、设备兼容与使用场景建立选型坐标系。坚持先月付实测、再考虑长期的原则，杜绝将推广优先级伪装成独立测速第一名。
+          </p>
+        </div>
+        <div class="head-actions">
+          <a href="/recommend/" class="btn btn--primary">完整推荐与筛选器</a>
+          <a href="/ranking/" class="btn btn--outline">查看多维榜单</a>
+        </div>
+      </div>
+
+      <div class="asymmetric-hub">
+        <article class="hub-lead panel panel--forest">
+          <span class="badge badge--copper">核心支柱指南</span>
+          <h3>2026 机场推荐与梯子选型方法论</h3>
+          <p>
+            不要被单一“测速截图”误导。真正决定日常体验的是本地宽带运营商（电信 / 联通 / 移动）与国内入口的互联质量、晚高峰 20:00–23:00 的丢包控制，以及倍率与每 GB 真实成本。
+          </p>
+          <div class="hub-lead-links">
+            <a href="/articles/2026-airport-recommendation-guide/" class="btn btn--copper">阅读万字机场推荐指南</a>
+            <a href="/ladder/" class="btn btn--outline-light">梯子推荐入口</a>
+          </div>
+        </article>
+
+        <div class="hub-cards">
+          <a href="/recommend/#value" class="panel panel--interactive hub-mini">
+            <div class="mono mini-code">TIER 01 // VALUE</div>
+            <h3>性价比与日常主力</h3>
+            <p>聚焦 BGP 多线中转与均衡流量包，兼顾 4K 视频、AI 工具与合理月付单价。</p>
+          </a>
+          <a href="/recommend/#stable" class="panel panel--interactive hub-mini">
+            <div class="mono mini-code">TIER 02 // DEDICATED</div>
+            <h3>IEPL / IPLC 专线稳定</h3>
+            <p>跨境办公、开发与低延迟场景，重点核验端内延迟方差与倍率透明性。</p>
+          </a>
+          <a href="/recommend/#budget" class="panel panel--interactive hub-mini">
+            <div class="mono mini-code">TIER 03 // ON-DEMAND</div>
+            <h3>低门槛入门与按量备用</h3>
+            <p>不限时按量流量包作为主力之外的防失联气囊，避免单一机场维护中断工作。</p>
+          </a>
+          <a href="/tools/cost-calculator/" class="panel panel--interactive hub-mini">
+            <div class="mono mini-code">TOOL // CALCULATOR</div>
+            <h3>每 GB 真实成本测算</h3>
+            <p>把套餐价格、月流量与节点倍率代入公式，一眼看穿低价高倍率的真实单价。</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 4: DYNAMIC AIRPORT BRAND DATABASE -->
+  <section class="section section--alt scroll-reveal" id="brand-database">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 // DYNAMIC BRAND REGISTRY</div>
+          <h2 class="section-head__title">机场品牌数据库（当前已注册 {brands.length} 个档案）</h2>
+          <p class="section-head__desc">
+            采用动态 JSON 数据库驱动，不限制品牌数量。当前首批 6 个档案槽位处于「待导入核验」状态，导入真实品牌资料或持续新增第 7、8…N 个品牌均无需修改任何组件代码。
+          </p>
+        </div>
+        <div class="brand-controls">
+          <input
+            type="search"
+            id="home-brand-search"
+            placeholder="模糊搜索品牌名、线路、协议..."
+            class="filter-input"
+            aria-label="筛选品牌数据库"
+          />
+          <a href="/brands/" class="btn btn--outline">全部品牌与对比</a>
+        </div>
+      </div>
+
+      <div class="brand-grid" id="home-brand-grid">
+        {brands.map((brand) => (
+          <article
+            class="panel panel--interactive brand-card"
+            data-brand-search={`${brand.brand_name} ${brand.positioning} ${brand.routes.join(' ')} ${brand.protocols.join(' ')}`.toLowerCase()}
+          >
+            <div class="brand-card-top">
+              <span class="mono brand-id">#{String(brand.recommendation_priority).padStart(2, '0')} · {brand.brand_id}</span>
+              <span class="badge badge--warn">
+                {brand.review_status === 'pending_import' ? '待导入真实资料' : brand.review_status}
+              </span>
+            </div>
+            <h3>
+              <a href={`/brands/${brand.brand_slug}/`}>{brand.brand_name}</a>
+            </h3>
+            <p class="brand-pos">{brand.positioning}</p>
+            <div class="brand-meta-rows">
+              <div><span class="meta-k">线路</span><span class="meta-v">{brand.routes.join(' / ')}</span></div>
+              <div><span class="meta-k">协议</span><span class="meta-v">{brand.protocols.join(' / ')}</span></div>
+              <div><span class="meta-k">套餐</span><span class="meta-v">{brand.traffic}</span></div>
+            </div>
+            <div class="brand-card-actions">
+              <a href={`/brands/${brand.brand_slug}/`} class="card-link">查看独立档案 →</a>
+              <a href="/tools/compare/" class="card-link card-link--muted">加入对比</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 5: INTERACTIVE ROUTE ATLAS -->
+  <section class="section section--ink scroll-reveal" id="route-atlas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow eyebrow--light">03 // NETWORK ROUTE CARTOGRAPHY</div>
+          <h2 class="section-head__title">网络线路知识图谱</h2>
+          <p class="section-head__desc">
+            点击下方任意线路节点，实时查看该线路的转发机制、成本档位、晚高峰稳定性与自查验证方法。
+          </p>
+        </div>
+        <a href="/routes/" class="btn btn--outline-light">进入线路百科总览</a>
+      </div>
+
+      <div class="route-atlas-layout">
+        <div class="route-node-list" role="tablist" aria-label="线路类型切换">
+          {routes.map((r, i) => (
+            <button
+              type="button"
+              class:list={['route-node-btn', { 'is-active': i === 0 }]}
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-route-tab={r.slug}
+            >
+              <span class="mono node-idx">0{i + 1}</span>
+              <span class="node-name">{r.name}</span>
+              <span class="mono node-en">{r.en_name}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="route-detail-stage">
+          {routes.map((r, i) => (
+            <div class="route-detail-card" data-route-panel={r.slug} hidden={i !== 0}>
+              <div class="route-detail-top">
+                <span class="badge badge--copper">{r.cost_tier}</span>
+                <span class="mono route-stability">晚高峰表现：{r.peak_stability}</span>
+              </div>
+              <h3>{r.name} <span class="mono route-en-inline">({r.en_name})</span></h3>
+              <p class="route-def">{r.definition}</p>
+              <div class="route-mech">
+                <div class="mono mech-label">PACKET PATH // 传输路径机制</div>
+                <p>{r.mechanism}</p>
+              </div>
+              <div class="route-cols">
+                <div>
+                  <h4>核心优势</h4>
+                  <ul>
+                    {r.pros.slice(0, 2).map((p) => <li>{p}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <h4>局限与常见误区</h4>
+                  <ul>
+                    {r.limitations.slice(0, 2).map((l) => <li>{l}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <div class="route-actions">
+                <a href={`/routes/${r.slug}/`} class="btn btn--copper">阅读 {r.name} 完整专题</a>
+                <a href={`/articles/${r.related_article_slug}/`} class="btn btn--outline-light">阅读万字线路百科</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 6: IP TYPE ENCYCLOPEDIA -->
+  <section class="section scroll-reveal" id="ip-encyclopedia">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 // IP ATTRIBUTION &amp; ASN ATLAS</div>
+          <h2 class="section-head__title">IP 类型百科：原生、家宽、住宅与机房 IP</h2>
+          <p class="section-head__desc">
+            严格区分地理注册一致性（原生 vs 广播）与自治系统属性（ISP 宽带 vs Hosting 数据中心），避免被营销文案误导。
+          </p>
+        </div>
+        <a href="/ip/" class="btn btn--outline">查看完整 IP 百科</a>
+      </div>
+
+      <div class="ip-visual-grid">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>IP 类型</th>
+                <th>典型 ASN 属性</th>
+                <th>风控特征</th>
+                <th>核心辨析</th>
+                <th>专题</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ipTypes.map((ip) => (
+                <tr>
+                  <td><strong>{ip.name}</strong><br /><span class="mono muted-sm">{ip.en_name}</span></td>
+                  <td class="mono">{ip.typical_asn_type}</td>
+                  <td>{ip.risk_profile}</td>
+                  <td>{ip.summary}</td>
+                  <td><a href={`/ip/${ip.slug}/`} class="card-link">详解 →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="panel ip-diagram-panel">
+          <div class="mono mech-label" style="color: var(--forest);">SCHEMATIC // 二维辨析坐标系</div>
+          <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原生IP与住宅IP二维关系示意图">
+            <rect width="360" height="250" rx="8" fill="#172522" />
+            <line x1="40" y1="205" x2="335" y2="205" stroke="#86AFA0" stroke-width="1.2" />
+            <line x1="40" y1="205" x2="40" y2="25" stroke="#86AFA0" stroke-width="1.2" />
+            <text x="195" y="232" fill="#86AFA0" font-size="10.5" font-family="monospace">地理一致性 (广播 → 原生)</text>
+            <text x="12" y="130" fill="#86AFA0" font-size="10.5" font-family="monospace" transform="rotate(-90 12 130)">ASN 信任度 (机房 → ISP)</text>
+
+            <rect x="60" y="140" width="115" height="50" rx="4" fill="rgba(134,175,160,0.16)" stroke="#86AFA0" />
+            <text x="72" y="162" fill="#F3F0E7" font-size="11.5" font-weight="bold">广播数据中心 IP</text>
+            <text x="72" y="179" fill="#86AFA0" font-size="10">普通低价机场主力</text>
+
+            <rect x="200" y="140" width="125" height="50" rx="4" fill="rgba(201,138,88,0.18)" stroke="#C98A58" />
+            <text x="212" y="162" fill="#F3F0E7" font-size="11.5" font-weight="bold">原生数据中心 IP</text>
+            <text x="212" y="179" fill="#C98A58" font-size="10">流媒体区域解锁友好</text>
+
+            <rect x="195" y="45" width="135" height="65" rx="4" fill="rgba(201,138,88,0.28)" stroke="#C98A58" stroke-width="1.5" />
+            <text x="207" y="70" fill="#F3F0E7" font-size="12" font-weight="bold">原生家宽 / 住宅 IP</text>
+            <text x="207" y="88" fill="#F3F0E7" font-size="10">ISP 属性 + 地理一致</text>
+            <text x="207" y="102" fill="#C98A58" font-size="9.5">高风控/AI 推荐独享方案</text>
+          </svg>
+          <p class="diagram-caption">
+            关键结论：“原生”指地理注册与机房一致，“家宽/住宅”指运营商 ASN 类型为 ISP。二者正交，不能混为一谈。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 7: CLIENT CENTER (OS SWITCHER) -->
+  <section class="section section--alt scroll-reveal" id="client-center">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">05 // CROSS-PLATFORM CLIENT REGISTRY</div>
+          <h2 class="section-head__title">全平台代理客户端中心</h2>
+          <p class="section-head__desc">
+            按操作系统切换查看活跃维护客户端、底层代理内核与订阅格式要求，明确标注已停更软件的安全替代路径。
+          </p>
+        </div>
+        <a href="/tools/client-finder/" class="btn btn--outline">打开客户端查询器</a>
+      </div>
+
+      <div class="os-tabs" role="tablist" aria-label="操作系统切换">
+        {platforms.map((p, idx) => (
+          <button
+            type="button"
+            class:list={['os-tab', { 'is-active': idx === 0 }]}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-os-tab={p.key}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      {platforms.map((p, idx) => {
+        const list = clients.filter((c) => c.platforms.includes(p.key));
+        return (
+          <div class="os-panel" data-os-panel={p.key} hidden={idx !== 0}>
+            <div class="os-panel-head">
+              <span>{p.label} 平台共收录 <strong class="mono">{list.length}</strong> 款客户端与核心组件</span>
+              <a href={p.href} class="card-link">查看 {p.label} 完整专题页 →</a>
+            </div>
+            <div class="client-grid">
+              {list.map((c) => (
+                <article class="panel panel--interactive client-card">
+                  <div class="client-card-top">
+                    <span class="badge badge--jade">{c.entity_type === 'core' ? '底层内核' : c.entity_type === 'ecosystem' ? '规则生态' : '客户端'}</span>
+                    <span class:list={['badge', c.maintenance_status === 'archived' ? 'badge--warn' : 'badge--forest']}>
+                      {c.maintenance_status === 'archived' ? '已停更' : c.maintenance_status === 'commercial_active' ? '商业活跃' : '开源活跃'}
+                    </span>
+                  </div>
+                  <h3><a href={`/clients/${c.slug}/`}>{c.name}</a></h3>
+                  <p>{c.summary}</p>
+                  <div class="client-foot mono">内核：{c.core}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- MODULE 8: PROTOCOL ENCYCLOPEDIA -->
+  <section class="section scroll-reveal" id="protocol-encyclopedia">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">06 // PROXY PROTOCOL TAXONOMY</div>
+          <h2 class="section-head__title">代理协议百科</h2>
+          <p class="section-head__desc">
+            准确区分「传输协议」（SS/VMess/Trojan/VLESS/Hysteria2/AnyTLS）与「通用代理内核平台」（V2Ray / sing-box / Mihomo），建立清晰的技术心智模型。
+          </p>
+        </div>
+        <a href="/protocols/compare/" class="btn btn--primary">协议横向对比工具</a>
+      </div>
+
+      <div class="protocol-grid">
+        {protocols.map((proto) => (
+          <a href={`/protocols/${proto.slug}/`} class="panel panel--interactive protocol-card">
+            <div class="protocol-top">
+              <span class="mono proto-transport">{proto.transport}</span>
+              <span class:list={['badge', proto.maintenance_status === 'legacy' ? 'badge--warn' : 'badge--jade']}>
+                {proto.maintenance_status === 'legacy' ? '历史淘汰' : proto.maintenance_status === 'emerging' ? '前沿演进' : '主流活跃'}
+              </span>
+            </div>
+            <h3>{proto.name}</h3>
+            <p>{proto.summary}</p>
+            <span class="card-link">查看技术原理与兼容客户端 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 9: LATEST DEEP ARTICLES -->
+  <section class="section section--alt scroll-reveal" id="latest-articles">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">07 // EDITORIAL PILLAR ARCHIVE</div>
+          <h2 class="section-head__title">最新深度文章与万字支柱指南</h2>
+          <p class="section-head__desc">
+            拒绝拼凑短文与同义词洗稿，每篇支柱内容均以解决真实决策与排错问题为核心。
+          </p>
+        </div>
+        <a href="/guides/" class="btn btn--outline">进入教程与文章中心</a>
+      </div>
+
+      <div class="article-grid">
+        {featuredArticles.map((art) => (
+          <article class="panel panel--interactive article-card">
+            <div class="article-meta">
+              <span class="badge badge--forest">{art.data.category}</span>
+              <span class="mono muted-sm">{art.data.updatedDate}</span>
+            </div>
+            <h3>
+              <a href={`/articles/${art.data.slug}/`}>{art.data.title}</a>
+            </h3>
+            <p>{art.data.description}</p>
+            <div class="article-foot">
+              <span class="mono muted-sm">证据：{art.data.evidence.split('（')[0]}</span>
+              <a href={`/articles/${art.data.slug}/`} class="card-link">深度阅读 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 10: RESEARCH REPORTS & EVIDENCE -->
+  <section class="section scroll-reveal" id="research-reports">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">08 // RESEARCH &amp; SERP INTELLIGENCE</div>
+          <h2 class="section-head__title">研究报告与行业观察</h2>
+          <p class="section-head__desc">
+            公开透明的测试方法论、套餐单价研究与真实搜索引擎（Bing / Google）信息缺口观察。
+          </p>
+        </div>
+        <a href="/research/" class="btn btn--primary">全部研究报告</a>
+      </div>
+
+      <div class="research-grid">
+        <div class="panel panel--ink research-lead">
+          <span class="badge badge--copper">研究方法论</span>
+          <h3>A–E 五级证据披露与独立实测标准</h3>
+          <p>
+            在节点地图，官方参数（A 级）与独立实测（C 级）严格分离。所有晚高峰测速必须标注测试日期、地区、运营商、客户端与测试限制；尚未导入或未测试项目绝不伪造数据。
+          </p>
+          <a href="/editorial-policy/" class="btn btn--copper">查阅编辑政策与评测标准</a>
+        </div>
+
+        <div class="research-list">
+          {serpStudies.slice(0, 3).map((study) => (
+            <article class="panel research-item">
+              <div class="mono muted-sm">{study.research_date} · {study.engines_observed.join(' / ')}</div>
+              <h3>搜索样本观察：{study.query}</h3>
+              <p>{study.content_gap_opportunity}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Interactive Route Atlas Tabs
+  const routeTabs = document.querySelectorAll<HTMLButtonElement>('[data-route-tab]');
+  const routePanels = document.querySelectorAll<HTMLElement>('[data-route-panel]');
+  routeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.routeTab;
+      routeTabs.forEach((t) => {
+        const active = t.dataset.routeTab === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      routePanels.forEach((p) => {
+        p.hidden = p.dataset.routePanel !== target;
+      });
+    });
+  });
+
+  // OS Client Switcher Tabs
+  const osTabs = document.querySelectorAll<HTMLButtonElement>('[data-os-tab]');
+  const osPanels = document.querySelectorAll<HTMLElement>('[data-os-panel]');
+  osTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.osTab;
+      osTabs.forEach((t) => {
+        const active = t.dataset.osTab === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      osPanels.forEach((p) => {
+        p.hidden = p.dataset.osPanel !== target;
+      });
+    });
+  });
+
+  // Live fuzzy filter on Brand Database
+  const brandSearch = document.getElementById('home-brand-search') as HTMLInputElement | null;
+  const brandCards = document.querySelectorAll<HTMLElement>('#home-brand-grid .brand-card');
+  if (brandSearch) {
+    brandSearch.addEventListener('input', () => {
+      const q = brandSearch.value.trim().toLowerCase();
+      brandCards.forEach((card) => {
+        const hay = card.dataset.brandSearch || '';
+        card.style.display = !q || hay.includes(q) ? '' : 'none';
+      });
+    });
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 0 68px;
+    border-bottom: 3px solid var(--copper);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 4.6vw, 56px);
+    color: var(--paper);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    font-weight: 800;
+  }
+
+  .hero-title--accent {
+    color: var(--copper);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: rgba(243, 240, 231, 0.84);
+    max-width: 580px;
+    margin: 0 0 28px;
+  }
+
+  .hero-search {
+    display: flex;
+    gap: 10px;
+    max-width: 580px;
+    margin-bottom: 22px;
+  }
+
+  .hero-search input {
+    flex: 1;
+    padding: 13px 16px;
+    font-size: 15px;
+    border: 1.5px solid rgba(134, 175, 160, 0.4);
+    border-radius: var(--radius-sm);
+    background: rgba(23, 61, 56, 0.72);
+    color: var(--paper);
+    outline: none;
+  }
+
+  .hero-search input::placeholder {
+    color: rgba(243, 240, 231, 0.56);
+  }
+
+  .hero-search input:focus {
+    border-color: var(--copper);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-telemetry {
+    background: rgba(23, 61, 56, 0.76);
+    border: 1px solid rgba(134, 175, 160, 0.35);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+
+  .telemetry-header {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--jade);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(134, 175, 160, 0.25);
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .telemetry-cell {
+    background: rgba(23, 37, 34, 0.55);
+    border: 1px solid rgba(134, 175, 160, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .telemetry-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--copper);
+    line-height: 1.1;
+  }
+
+  .telemetry-label {
+    font-size: 12px;
+    color: rgba(243, 240, 231, 0.78);
+  }
+
+  .telemetry-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: rgba(243, 240, 231, 0.8);
+  }
+
+  /* Hot Search Bar */
+  .hot-search-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+
+  .hot-search-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hot-label {
+    font-size: 11.5px;
+    color: var(--copper-dark);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .hot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hot-tag {
+    font-size: 13px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hot-tag:hover {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--paper);
+  }
+
+  /* Asymmetric Hub */
+  .head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .asymmetric-hub {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 20px;
+  }
+
+  .hub-lead {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hub-lead h3 {
+    color: var(--paper);
+    font-size: 26px;
+    margin: 0;
+  }
+
+  .hub-lead p {
+    color: rgba(243, 240, 231, 0.85);
+    margin: 0;
+  }
+
+  .hub-lead-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .hub-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hub-mini h3 {
+    font-size: 18px;
+    margin: 6px 0 8px;
+  }
+
+  .hub-mini p {
+    font-size: 14px;
+    color: var(--graphite);
+    margin: 0;
+  }
+
+  .mini-code {
+    font-size: 11px;
+    color: var(--copper-dark);
+    letter-spacing: 0.06em;
+  }
+
+  /* Brand Database */
+  .brand-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .filter-input {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    min-width: 240px;
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .brand-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brand-id {
+    font-size: 11.5px;
+    color: var(--graphite);
+  }
+
+  .brand-card h3 {
+    font-size: 19px;
+    margin: 0 0 6px;
+  }
+
+  .brand-pos {
+    font-size: 13.5px;
+    color: var(--graphite);
+    margin: 0 0 14px;
+  }
+
+  .brand-meta-rows {
+    display: grid;
+    gap: 6px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .brand-meta-rows > div {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 8px;
+  }
+
+  .meta-k {
+    color: var(--graphite);
+    font-weight: 600;
+  }
+
+  .brand-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-link {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .card-link--muted {
+    color: var(--graphite);
+    font-weight: 500;
+  }
+
+  /* Route Atlas */
+  .route-atlas-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .route-node-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .route-node-btn {
+    text-align: left;
+    padding: 14px 16px;
+    background: rgba(23, 61, 56, 0.45);
+    border: 1px solid rgba(134, 175, 160, 0.25);
+    border-radius: var(--radius-sm);
+    color: var(--paper);
+    cursor: pointer;
+    display: grid;
+    gap: 3px;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  }
+
+  .route-node-btn:hover,
+  .route-node-btn.is-active {
+    background: var(--forest);
+    border-color: var(--copper);
+    transform: translateX(4px);
+  }
+
+  .node-idx {
+    font-size: 11px;
+    color: var(--copper);
+  }
+
+  .node-name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .node-en {
+    font-size: 11.5px;
+    color: var(--jade);
+  }
+
+  .route-detail-stage {
+    background: rgba(23, 61, 56, 0.55);
+    border: 1px solid rgba(134, 175, 160, 0.3);
+    border-radius: var(--radius-md);
+    padding: 28px;
+  }
+
+  .route-detail-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .route-stability {
+    font-size: 12.5px;
+    color: var(--jade);
+  }
+
+  .route-detail-card h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .route-en-inline {
+    font-size: 14px;
+    color: var(--jade);
+    font-weight: 400;
+  }
+
+  .route-def {
+    font-size: 15.5px;
+    margin-bottom: 18px;
+  }
+
+  .route-mech {
+    background: rgba(23, 37, 34, 0.65);
+    border-left: 3px solid var(--copper);
+    padding: 14px 16px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 20px;
+  }
+
+  .mech-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--copper);
+    margin-bottom: 6px;
+  }
+
+  .route-mech p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .route-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  .route-cols h4 {
+    color: var(--jade);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .route-cols ul {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 14px;
+    color: rgba(243, 240, 231, 0.85);
+  }
+
+  .route-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* IP Visual */
+  .ip-visual-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .muted-sm {
+    font-size: 12px;
+    color: var(--graphite);
+  }
+
+  .diagram-caption {
+    font-size: 13.5px;
+    color: var(--graphite);
+    margin: 12px 0 0;
+  }
+
+  /* OS Switcher */
+  .os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .os-tab {
+    padding: 10px 18px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .os-tab:hover,
+  .os-tab.is-active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--paper);
+  }
+
+  .os-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .client-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .client-card h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+
+  .client-card p {
+    font-size: 14px;
+    color: var(--graphite);
+    margin: 0 0 12px;
+  }
+
+  .client-foot {
+    font-size: 12px;
+    color: var(--forest);
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Protocols */
+  .protocol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 16px;
+  }
+
+  .protocol-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .proto-transport {
+    font-size: 11.5px;
+    color: var(--copper-dark);
+  }
+
+  .protocol-card h3 {
+    font-size: 19px;
+    margin: 0 0 8px;
+  }
+
+  .protocol-card p {
+    font-size: 14px;
+    color: var(--graphite);
+    margin: 0 0 14px;
+  }
+
+  /* Articles */
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 18px;
+  }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .article-card h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+  }
+
+  .article-card p {
+    font-size: 14px;
+    color: var(--graphite);
+    margin: 0 0 16px;
+  }
+
+  .article-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Research */
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 20px;
+  }
+
+  .research-lead {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .research-lead p {
+    color: rgba(243, 240, 231, 0.82);
+  }
+
+  .research-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .research-item h3 {
+    font-size: 17px;
+    margin: 6px 0 6px;
+  }
+
+  .research-item p {
+    font-size: 14px;
+    color: var(--graphite);
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .hero-inner,
+    .asymmetric-hub,
+    .route-atlas-layout,
+    .ip-visual-grid,
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hub-cards,
+    .route-cols {
+      grid-template-columns: 1fr;
+    }
+    .hero-search {
+      flex-direction: column;
+    }
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

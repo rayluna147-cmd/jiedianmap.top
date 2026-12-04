@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllBrands, getAllRoutes } from '@/utils/data';
+import type { RouteEntry } from '@/schemas/types';
+
+export function getStaticPaths() {
+  return getAllRoutes().map((route) => ({
+    params: { slug: route.slug },
+    props: { route },
+  }));
+}
+
+interface Props {
+  route: RouteEntry;
+}
+
+const { route } = Astro.props;
+const allRoutes = getAllRoutes();
+const brands = getAllBrands();
+
+const breadcrumbs = [
+  { label: '网络线路百科', href: '/routes/' },
+  { label: route.name },
+];
+
+const faqSchema = route.faq.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: route.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={`${route.name}（${route.en_name}）原理、优缺点与核验方法`}
+  description={`${route.summary} 节点地图全面解析${route.name}定义、传输路径、局限误区与用户自查方法。`}
+  canonicalPath={`/routes/${route.slug}/`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">ROUTE ENCYCLOPEDIA // {route.en_name}</div>
+      <h1>{route.name}深度百科</h1>
+      <p class="lead">{route.definition}</p>
+      <div class="meta-pills">
+        <span class="badge badge--copper">成本档位：{route.cost_tier}</span>
+        <span class="badge badge--forest">晚高峰稳定性：{route.peak_stability}</span>
+        <span class="badge badge--jade">证据级别：B/E（技术原理与公开文档）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container layout-2col">
+      <div class="main-stack">
+        <div class="panel">
+          <h2>1. 技术原理与数据包路径</h2>
+          <p>{route.mechanism}</p>
+          <div class="terms">
+            <span class="mono" style="font-size:12px;color:var(--graphite);">相关术语：</span>
+            {route.related_terms.map((t) => <span class="badge">{t}</span>)}
+          </div>
+        </div>
+
+        <div class="panel two-box">
+          <div>
+            <h2>2. 核心优点</h2>
+            <ul>{route.pros.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div>
+            <h2>3. 局限与代价</h2>
+            <ul>{route.limitations.map((l) => <li>{l}</li>)}</ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>4. 常见营销误区拆解</h2>
+          <ul>{route.misconceptions.map((m) => <li>{m}</li>)}</ul>
+        </div>
+
+        <div class="panel">
+          <h2>5. 适用使用场景</h2>
+          <ul>{route.use_cases.map((u) => <li>{u}</li>)}</ul>
+        </div>
+
+        <div class="panel panel--ink">
+          <h2>6. 普通用户如何自行核实？</h2>
+          <ol>{route.verification_methods.map((v) => <li>{v}</li>)}</ol>
+        </div>
+
+        {route.faq.length > 0 && (
+          <div class="panel">
+            <h2>7. 常见问题 FAQ</h2>
+            <div class="faq-list">
+              {route.faq.map((f) => (
+                <div class="faq-item">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="side-stack">
+        <div class="panel panel--forest">
+          <h3 style="color:var(--paper);">延伸深度阅读</h3>
+          <p style="color:rgba(243,240,231,0.82);font-size:14px;">
+            系统对比中转、BGP、直连、IEPL、IPLC 与 CN2 GIA 的完整差异与三大运营商选型策略。
+          </p>
+          <a href={`/articles/${route.related_article_slug}/`} class="btn btn--copper">阅读万字线路百科全书</a>
+        </div>
+
+        <div class="panel">
+          <h3>切换其他线路专题</h3>
+          <ul class="side-nav">
+            {allRoutes.map((item) => (
+              <li>
+                <a href={`/routes/${item.slug}/`} class:list={[{ active: item.slug === route.slug }]}>
+                  {item.name} ({item.en_name})
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>相关品牌档案入口</h3>
+          <p style="font-size:13.5px;color:var(--graphite);">当前共有 {brands.length} 个动态品牌槽位等待或已完成线路核验。</p>
+          <a href="/brands/" class="card-link">浏览机场品牌数据库 →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16.5px; max-width: 820px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .layout-2col { display: grid; grid-template-columns: 1.55fr 0.8fr; gap: 22px; align-items: start; }
+  .main-stack, .side-stack { display: grid; gap: 18px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  .terms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+  .two-box { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  ul, ol { margin: 0; padding-left: 1.3em; font-size: 15px; }
+  li { margin-bottom: 8px; }
+  .faq-list { display: grid; gap: 14px; }
+  .faq-item h3 { font-size: 16.5px; color: var(--forest); margin: 0 0 6px; }
+  .faq-item p { margin: 0; font-size: 14.5px; color: var(--graphite); }
+  .side-nav { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .side-nav a { display: block; padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+  .side-nav a.active, .side-nav a:hover { background: var(--paper-alt); color: var(--forest); font-weight: 700; }
+  .card-link { font-weight: 700; font-size: 14px; }
+  @media (max-width: 900px) {
+    .layout-2col, .two-box { grid-template-columns: 1fr; }
+  }
+</style>

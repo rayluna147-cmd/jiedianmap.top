@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/jdm2026a9f4c8e1b7d3056f2a8c4e91b.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600

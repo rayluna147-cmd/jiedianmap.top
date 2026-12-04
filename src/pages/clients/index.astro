@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllClients } from '@/utils/data';
+
+const clients = getAllClients();
+const breadcrumbs = [{ label: '客户端百科', href: '/clients/' }];
+
+const osLinks = [
+  { slug: 'windows', name: 'Windows 客户端', sub: 'Clash Verge Rev / V2RayN / sing-box' },
+  { slug: 'macos', name: 'macOS / Mac 客户端', sub: 'Clash Verge Rev / Stash / sing-box' },
+  { slug: 'linux', name: 'Linux 客户端', sub: 'Mihomo / sing-box / Xray-core' },
+  { slug: 'android', name: 'Android 安卓客户端', sub: 'v2rayNG / Hiddify / sing-box' },
+  { slug: 'ios', name: 'iOS / iPhone 客户端', sub: 'Shadowrocket / Quantumult X / Stash' },
+];
+---
+
+<BaseLayout
+  title="全平台机场代理客户端百科 — Windows / Mac / Linux / Android / iOS"
+  description="节点地图代理客户端知识库：按操作系统与内核分类收录 Clash Verge Rev、Mihomo、V2RayN、v2rayNG、Shadowrocket、Quantumult X、Stash 与 sing-box，明确标注维护状态与官方来源。"
+  canonicalPath="/clients/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">CLIENT REGISTRY // 全平台客户端百科</div>
+      <h1>代理客户端与底层内核百科</h1>
+      <p class="lead">
+        准确区分<strong>图形客户端</strong>、<strong>代理内核（Mihomo / sing-box / Xray-core）</strong>与<strong>订阅格式</strong>。所有条目均标注官方来源与真实维护状态，坚决远离仿冒下载站与已停更的篡改安装包。
+      </p>
+
+      <div class="os-hub-grid">
+        {osLinks.map((os) => (
+          <a href={`/clients/${os.slug}/`} class="panel panel--interactive os-card">
+            <h3>{os.name}</h3>
+            <p class="mono">{os.sub}</p>
+            <span class="card-link">进入系统专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">全部收录客户端与内核（{clients.length} 项）</h2>
+        </div>
+        <a href="/tools/client-finder/" class="btn btn--primary">使用客户端查询器筛选</a>
+      </div>
+
+      <div class="client-grid">
+        {clients.map((c) => (
+          <article class="panel panel--interactive c-card">
+            <div class="top">
+              <span class="badge badge--jade">{c.entity_type}</span>
+              <span class:list={['badge', c.maintenance_status === 'archived' ? 'badge--warn' : 'badge--forest']}>
+                {c.maintenance_status === 'archived' ? '已停更档案' : c.maintenance_status === 'commercial_active' ? '商业活跃' : '开源活跃'}
+              </span>
+            </div>
+            <h3><a href={`/clients/${c.slug}/`}>{c.name}</a></h3>
+            <p>{c.summary}</p>
+            <div class="meta mono">
+              平台：{c.platforms.join(' / ')}<br />
+              内核：{c.core}
+            </div>
+            <a href={`/clients/${c.slug}/`} class="card-link">查看安装、配置与排错指南 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .os-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 24px; }
+  .os-card h3 { font-size: 17px; margin: 0 0 6px; }
+  .os-card p { font-size: 12px; color: var(--graphite); margin: 0 0 10px; }
+  .client-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .c-card h3 { font-size: 19px; margin: 0 0 8px; }
+  .c-card p { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .meta { font-size: 12px; color: var(--forest); padding: 10px 0; border-top: 1px solid var(--border); margin-bottom: 10px; }
+  .card-link { font-weight: 700; font-size: 13.5px; }
+</style>

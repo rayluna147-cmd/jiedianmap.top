@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="您访问的页面不存在，请返回节点地图首页或使用全站搜索查找相关内容。"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align:center;max-width:620px;">
+      <div class="eyebrow">HTTP 404 // ROUTE NOT FOUND</div>
+      <h1 style="font-size:48px;margin-bottom:12px;">404 — 节点路径未找到</h1>
+      <p style="color:var(--graphite);margin-bottom:24px;">
+        您请求的 URL 在节点地图中不存在或已归档整合。您可以通过首页导航或全站搜索定位目标专题。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="/" class="btn btn--primary">返回首页</a>
+        <a href="/search/" class="btn btn--outline">全站搜索</a>
+        <a href="/sitemap/" class="btn btn--outline">查看网站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

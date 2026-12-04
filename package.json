@@ -1,0 +1,38 @@
+{
+  "name": "jiedianmap.top",
+  "version": "1.0.0",
+  "description": "节点地图 (jiedianmap.top) — 中文机场推荐、代理客户端、网络线路与节点知识综合平台",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build && npx pagefind --site dist",
+    "build:astro": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "typecheck": "tsc --noEmit",
+    "audit:data": "tsx scripts/data-validation/validate.ts",
+    "audit:keywords": "tsx scripts/keyword-audit/audit.ts",
+    "audit:seo": "tsx scripts/seo-audit/audit.ts",
+    "audit:links": "tsx scripts/link-audit/audit.ts",
+    "audit:sitemap": "tsx scripts/sitemap-check/check.ts",
+    "audit:all": "npm run typecheck && npm run audit:data && npm run audit:keywords && npm run audit:seo && npm run audit:links && npm run audit:sitemap",
+    "indexnow:submit": "tsx scripts/indexnow/submit.ts"
+  },
+  "keywords": [
+    "节点地图",
+    "机场推荐",
+    "Clash客户端",
+    "网络线路",
+    "代理协议",
+    "Astro"
+  ],
+  "author": "节点地图编辑部",
+  "license": "MIT",
+  "devDependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "pagefind": "^1.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

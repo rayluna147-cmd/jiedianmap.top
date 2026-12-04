@@ -1,0 +1,108 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllProtocols } from '@/utils/data';
+
+const protocols = getAllProtocols();
+const breadcrumbs = [
+  { label: '代理协议百科', href: '/protocols/' },
+  { label: '协议比较工具' },
+];
+---
+
+<BaseLayout
+  title="代理协议横向比较工具 — SS / VMess / Trojan / VLESS / Hysteria2 / AnyTLS"
+  description="按传输层（TCP vs UDP/QUIC）、维护状态与使用环境筛选对比主流代理协议，快速选择最适合当前宽带的机场协议。"
+  canonicalPath="/protocols/compare/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">INTERACTIVE TOOL // 协议比较矩阵</div>
+      <h1>主流代理协议横向比较工具</h1>
+      <p class="lead">
+        按传输层（TCP / UDP）与维护状态动态筛选，快速判断你的本地宽带环境与客户端内核应该优先采用哪种代理协议。
+      </p>
+
+      <div class="filter-controls">
+        <button type="button" class="btn btn--primary p-filter is-active" data-pf="all">全部协议 ({protocols.length})</button>
+        <button type="button" class="btn btn--outline p-filter" data-pf="tcp">纯 TCP 路线</button>
+        <button type="button" class="btn btn--outline p-filter" data-pf="udp">UDP / QUIC 路线</button>
+        <button type="button" class="btn btn--outline p-filter" data-pf="active">仅看主流活跃</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table" id="proto-compare-table">
+          <thead>
+            <tr>
+              <th>协议 / 生态</th>
+              <th>传输层</th>
+              <th>加密特征</th>
+              <th>状态</th>
+              <th>兼容核心</th>
+              <th>核心适用场景</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {protocols.map((p) => (
+              <tr
+                data-transport={p.transport.toLowerCase()}
+                data-status={p.maintenance_status}
+              >
+                <td><strong>{p.name}</strong><br /><span class="mono muted-sm">{p.full_name}</span></td>
+                <td class="mono">{p.transport}</td>
+                <td>{p.encryption}</td>
+                <td>
+                  <span class:list={['badge', p.maintenance_status === 'legacy' ? 'badge--warn' : 'badge--jade']}>
+                    {p.maintenance_status}
+                  </span>
+                </td>
+                <td class="mono">{p.compatible_cores.join(', ')}</td>
+                <td>{p.use_cases.join('；')}</td>
+                <td><a href={`/protocols/${p.slug}/`} class="card-link">详解 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.p-filter');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('#proto-compare-table tbody tr');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.pf || 'all';
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('btn--primary', active);
+        b.classList.toggle('btn--outline', !active);
+      });
+      rows.forEach((row) => {
+        const tr = row.dataset.transport || '';
+        const st = row.dataset.status || '';
+        let show = true;
+        if (mode === 'tcp') show = tr.includes('tcp') && !tr.includes('quic');
+        if (mode === 'udp') show = tr.includes('udp') || tr.includes('quic');
+        if (mode === 'active') show = st === 'active' || st === 'emerging';
+        row.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 800px; }
+  .filter-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .muted-sm { font-size: 11.5px; color: var(--graphite); }
+  .card-link { font-weight: 700; white-space: nowrap; }
+</style>

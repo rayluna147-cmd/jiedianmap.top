@@ -1,0 +1,199 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllBrands, getPriceHistory } from '@/utils/data';
+import type { BrandProfile } from '@/schemas/types';
+
+export function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.brand_slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+const history = getPriceHistory().filter((h) => h.brand_id === brand.brand_id);
+
+const breadcrumbs = [
+  { label: '机场品牌数据库', href: '/brands/' },
+  { label: brand.brand_name },
+];
+---
+
+<BaseLayout
+  title={`${brand.brand_name} 独立档案、套餐与评测记录`}
+  description={`${brand.brand_name} 品牌档案：${brand.positioning}。包含线路资料、协议支持、设备兼容、套餐价格历史与独立实测状态。`}
+  canonicalPath={`/brands/${brand.brand_slug}/`}
+  breadcrumbs={breadcrumbs}
+  updatedDate={brand.last_verified}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="brand-head">
+        <div>
+          <div class="eyebrow">BRAND PROFILE // {brand.brand_id}</div>
+          <h1>{brand.brand_name}</h1>
+          <p class="pos">{brand.positioning}</p>
+        </div>
+        <div class="status-badges">
+          <span class="badge badge--warn">
+            评测状态：{brand.review_status === 'pending_import' ? '待导入真实资料' : brand.review_status}
+          </span>
+          <span class="badge">
+            商业披露：{brand.commercial_status === 'pending_verification' ? '待核验' : brand.commercial_status}
+          </span>
+          <span class="badge badge--jade mono">最近核验：{brand.last_verified}</span>
+        </div>
+      </div>
+
+      <p class="lead">{brand.description}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container detail-grid">
+      <div class="main-col">
+        <div class="panel">
+          <h2>核心参数与支持矩阵</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>线路类型</th><td>{brand.routes.join(' / ')}</td></tr>
+                <tr><th>支持协议</th><td>{brand.protocols.join(' / ')}</td></tr>
+                <tr><th>覆盖地区</th><td>{brand.regions.join(' / ')}</td></tr>
+                <tr><th>流量与倍率</th><td>{brand.traffic}（倍率：{brand.multiplier}）</td></tr>
+                <tr><th>设备兼容</th><td>{brand.device_support.join(' / ')}</td></tr>
+                <tr><th>AI 平台支持</th><td>{brand.AI_support}</td></tr>
+                <tr><th>流媒体支持</th><td>{brand.streaming_support}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>公开套餐列表</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>公开价格 (CNY)</th>
+                  <th>流量配额 (GB)</th>
+                  <th>倍率说明</th>
+                  <th>设备限制</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.packages.map((pkg) => (
+                  <tr>
+                    <td><strong>{pkg.name}</strong></td>
+                    <td class="mono">{pkg.billing_cycle}</td>
+                    <td class="mono">{pkg.price_cny !== null ? `¥${pkg.price_cny}` : '待导入'}</td>
+                    <td class="mono">{pkg.traffic_gb !== null ? `${pkg.traffic_gb} GB` : '待导入'}</td>
+                    <td>{pkg.multiplier_note}</td>
+                    <td>{pkg.device_limit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>独立实测记录（证据等级 C）</h2>
+          {brand.test_records.map((rec) => (
+            <div class="test-card">
+              <div class="test-head">
+                <span class="mono">{rec.record_id} · {rec.test_date}</span>
+                <span class="badge badge--warn">{rec.status === 'pending' ? '待执行实测' : '已完成'}</span>
+              </div>
+              <ul>
+                <li><strong>测试地区与运营商：</strong>{rec.region} / {rec.isp}</li>
+                <li><strong>测试设备与客户端：</strong>{rec.device} · {rec.client}</li>
+                <li><strong>测试方法与工具：</strong>{rec.method}（工具：{rec.tool}）</li>
+                <li><strong>结果记录：</strong>{rec.result_summary}</li>
+                <li><strong>测试限制说明：</strong>{rec.limitations}</li>
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {history.length > 0 && (
+          <div class="panel">
+            <h2>历史价格变更日志</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>日期</th><th>套餐 ID</th><th>价格</th><th>流量</th><th>变更备注</th></tr>
+                </thead>
+                <tbody>
+                  {history.map((h) => (
+                    <tr>
+                      <td class="mono">{h.date}</td>
+                      <td class="mono">{h.package_id}</td>
+                      <td class="mono">{h.price_cny !== null ? `¥${h.price_cny}` : '待导入'}</td>
+                      <td class="mono">{h.traffic_gb !== null ? `${h.traffic_gb} GB` : '待导入'}</td>
+                      <td>{h.change_note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="side-col">
+        <div class="panel">
+          <h3>优势观察</h3>
+          <ul>{brand.advantages.map((a) => <li>{a}</li>)}</ul>
+          <h3>局限与风险提示</h3>
+          <ul>{brand.limitations.map((l) => <li>{l}</li>)}</ul>
+        </div>
+
+        <div class="panel">
+          <h3>适用人群</h3>
+          <ul>{brand.suitable_users.map((u) => <li>{u}</li>)}</ul>
+          <h3>不推荐人群</h3>
+          <ul>{brand.unsuited_users.map((u) => <li>{u}</li>)}</ul>
+        </div>
+
+        <div class="panel panel--forest">
+          <h3 style="color: var(--paper);">工具联动</h3>
+          <p style="color: rgba(243,240,231,0.82); font-size: 14px;">
+            导入真实价格后，可直接使用全站工具测算每 GB 实际成本或与其他品牌横向对比。
+          </p>
+          <div style="display: grid; gap: 10px;">
+            <a href="/tools/compare/" class="btn btn--copper">打开套餐比较工具</a>
+            <a href="/tools/cost-calculator/" class="btn btn--outline-light">打开每 GB 成本计算器</a>
+            <a href="/brands/" class="btn btn--outline-light">返回全部品牌数据库</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 6px; }
+  .pos { font-size: 15px; color: var(--copper-dark); font-weight: 600; margin: 0; }
+  .status-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lead { font-size: 16px; max-width: 860px; margin-top: 14px; }
+  .detail-grid { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 22px; align-items: start; }
+  .main-col, .side-col { display: grid; gap: 18px; }
+  h2 { font-size: 20px; margin-bottom: 14px; }
+  h3 { font-size: 17px; margin: 12px 0 8px; }
+  .side-col h3:first-child { margin-top: 0; }
+  .side-col ul, .test-card ul { margin: 0 0 12px; padding-left: 1.2em; font-size: 14px; }
+  .test-card { padding: 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
+  .test-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+</style>

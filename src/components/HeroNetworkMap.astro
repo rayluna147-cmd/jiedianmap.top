@@ -1,0 +1,153 @@
+---
+// Original Digital Cartography SVG Network Atlas for Hero background & interactive parallax
+---
+
+<div class="atlas-canvas" id="hero-atlas" aria-hidden="true">
+  <svg viewBox="0 0 920 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="atlas-svg">
+    <defs>
+      <pattern id="cartoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(134,175,160,0.14)" stroke-width="0.8" />
+      </pattern>
+      <linearGradient id="routeCopper" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#86AFA0" stop-opacity="0.3" />
+        <stop offset="50%" stop-color="#C98A58" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#F3F0E7" stop-opacity="0.5" />
+      </linearGradient>
+    </defs>
+
+    <!-- Topographic Coordinate Grid -->
+    <rect width="920" height="520" fill="url(#cartoGrid)" />
+
+    <!-- Subtle Latitude / Longitude Arcs -->
+    <path d="M 40 430 Q 460 320 880 410" stroke="rgba(134,175,160,0.18)" stroke-width="1" stroke-dasharray="4 6" />
+    <path d="M 30 140 Q 460 220 890 110" stroke="rgba(134,175,160,0.18)" stroke-width="1" stroke-dasharray="4 6" />
+    <circle cx="460" cy="260" r="195" stroke="rgba(134,175,160,0.12)" stroke-width="1" />
+    <circle cx="460" cy="260" r="120" stroke="rgba(201,138,88,0.16)" stroke-width="1" stroke-dasharray="2 5" />
+
+    <!-- Primary Animated Network Links -->
+    <g class="atlas-links">
+      <path class="route-line route-line--1" d="M 120 330 Q 260 210 380 250 T 620 185 T 810 140" stroke="url(#routeCopper)" stroke-width="2" />
+      <path class="route-line route-line--2" d="M 120 330 Q 290 360 440 310 T 720 340" stroke="#86AFA0" stroke-opacity="0.65" stroke-width="1.6" />
+      <path class="route-line route-line--3" d="M 380 250 Q 490 140 620 185" stroke="#C98A58" stroke-opacity="0.7" stroke-width="1.5" />
+      <path class="route-line route-line--4" d="M 440 310 Q 560 265 620 185" stroke="#86AFA0" stroke-opacity="0.5" stroke-width="1.2" />
+      <path class="route-line route-line--5" d="M 620 185 Q 715 245 720 340" stroke="#86AFA0" stroke-opacity="0.45" stroke-width="1.2" />
+    </g>
+
+    <!-- Network Topology Nodes -->
+    <g class="atlas-nodes">
+      <!-- Domestic Entry (BGP) -->
+      <g transform="translate(120, 330)">
+        <circle r="14" fill="rgba(134,175,160,0.16)" class="pulse-ring" />
+        <circle r="5.5" fill="#86AFA0" />
+        <text x="14" y="4" fill="#F3F0E7" font-size="11" font-family="monospace">CN-BGP ENTRY</text>
+      </g>
+
+      <!-- Relay / IEPL Core -->
+      <g transform="translate(380, 250)">
+        <circle r="18" fill="rgba(201,138,88,0.18)" class="pulse-ring" />
+        <circle r="6.5" fill="#C98A58" />
+        <text x="14" y="-8" fill="#C98A58" font-size="11" font-family="monospace">IEPL / RELAY HUB</text>
+      </g>
+
+      <!-- Direct / CN2 -->
+      <g transform="translate(440, 310)">
+        <circle r="5" fill="#86AFA0" />
+        <text x="12" y="14" fill="rgba(243,240,231,0.72)" font-size="10.5" font-family="monospace">AS4809 / DIRECT</text>
+      </g>
+
+      <!-- HK / SG / JP Landing -->
+      <g transform="translate(620, 185)">
+        <circle r="16" fill="rgba(243,240,231,0.14)" class="pulse-ring" />
+        <circle r="6" fill="#F3F0E7" />
+        <text x="14" y="-6" fill="#F3F0E7" font-size="11" font-family="monospace">APAC LANDING (HK/JP/SG)</text>
+      </g>
+
+      <!-- US / EU Native & Residential -->
+      <g transform="translate(810, 140)">
+        <circle r="14" fill="rgba(201,138,88,0.22)" class="pulse-ring" />
+        <circle r="5.5" fill="#C98A58" />
+        <text x="-122" y="-12" fill="#F3F0E7" font-size="11" font-family="monospace">US/EU NATIVE &amp; ISP</text>
+      </g>
+
+      <!-- Client Endpoint -->
+      <g transform="translate(720, 340)">
+        <circle r="5" fill="#86AFA0" />
+        <text x="-78" y="20" fill="rgba(243,240,231,0.72)" font-size="10.5" font-family="monospace">MIHOMO / SING-BOX</text>
+      </g>
+    </g>
+
+    <!-- Coordinate Ticks -->
+    <text x="20" y="498" fill="rgba(134,175,160,0.55)" font-size="10" font-family="monospace">ATLAS PROJECTION // 22.3°N 114.2°E — 35.6°N 139.7°E — 37.7°N 122.4°W</text>
+  </svg>
+</div>
+
+<script>
+  const atlas = document.getElementById('hero-atlas');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (atlas && !reduced) {
+    const hero = atlas.closest('.hero');
+    if (hero) {
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((e as MouseEvent).clientX - rect.left) / rect.width - 0.5;
+        const y = ((e as MouseEvent).clientY - rect.top) / rect.height - 0.5;
+        atlas.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 0)`;
+      });
+    }
+  }
+</script>
+
+<style>
+  .atlas-canvas {
+    position: absolute;
+    inset: -16px;
+    pointer-events: none;
+    transition: transform 0.25s ease-out;
+    opacity: 0.92;
+  }
+
+  .atlas-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .route-line {
+    stroke-dasharray: 8 6;
+    animation: flowDash 18s linear infinite;
+  }
+
+  .route-line--2 {
+    animation-duration: 24s;
+  }
+
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodePulse 3.6s ease-in-out infinite;
+  }
+
+  @keyframes flowDash {
+    to {
+      stroke-dashoffset: -280;
+    }
+  }
+
+  @keyframes nodePulse {
+    0%, 100% {
+      transform: scale(0.92);
+      opacity: 0.35;
+    }
+    50% {
+      transform: scale(1.22);
+      opacity: 0.85;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route-line,
+    .pulse-ring {
+      animation: none !important;
+    }
+  }
+</style>

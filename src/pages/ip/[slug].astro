@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllIpTypes } from '@/utils/data';
+import type { IpTypeEntry } from '@/schemas/types';
+
+export function getStaticPaths() {
+  return getAllIpTypes().map((ip) => ({
+    params: { slug: ip.slug },
+    props: { ip },
+  }));
+}
+
+interface Props {
+  ip: IpTypeEntry;
+}
+
+const { ip } = Astro.props;
+const allIpTypes = getAllIpTypes();
+const breadcrumbs = [
+  { label: 'IP 类型百科', href: '/ip/' },
+  { label: ip.name },
+];
+
+const faqSchema = ip.faq.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: ip.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={`${ip.name}（${ip.en_name}）详解 — 机场落地 IP 识别与风控指南`}
+  description={`${ip.summary} 全面解读${ip.name}的 ASN 属性、常见误区、适用场景与核查工具。`}
+  canonicalPath={`/ip/${ip.slug}/`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={faqSchema}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">IP ENCYCLOPEDIA // {ip.en_name}</div>
+      <h1>{ip.name}（{ip.en_name}）完整指南</h1>
+      <p class="lead">{ip.definition}</p>
+      <div class="meta-pills">
+        <span class="badge badge--forest">典型 ASN：{ip.typical_asn_type}</span>
+        <span class="badge badge--copper">风控画像：{ip.risk_profile}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container layout-2col">
+      <div class="main-stack">
+        <div class="panel">
+          <h2>1. 识别机制与工作原理</h2>
+          <p>{ip.mechanism}</p>
+          <div class="terms">
+            {ip.related_terms.map((t) => <span class="badge">{t}</span>)}
+          </div>
+        </div>
+
+        <div class="panel two-box">
+          <div>
+            <h2>2. 优势</h2>
+            <ul>{ip.pros.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div>
+            <h2>3. 局限与代价</h2>
+            <ul>{ip.limitations.map((l) => <li>{l}</li>)}</ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>4. 常见认知误区</h2>
+          <ul>{ip.misconceptions.map((m) => <li>{m}</li>)}</ul>
+        </div>
+
+        <div class="panel">
+          <h2>5. 适用场景</h2>
+          <ul>{ip.use_cases.map((u) => <li>{u}</li>)}</ul>
+        </div>
+
+        <div class="panel panel--ink">
+          <h2>6. 如何独立核实？</h2>
+          <ol>{ip.verification_methods.map((v) => <li>{v}</li>)}</ol>
+        </div>
+
+        {ip.faq.length > 0 && (
+          <div class="panel">
+            <h2>7. FAQ</h2>
+            {ip.faq.map((f) => (
+              <div class="faq-item">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <aside class="side-stack">
+        <div class="panel panel--forest">
+          <h3 style="color:var(--paper);">万字 IP 深度专题</h3>
+          <p style="color:rgba(243,240,231,0.82);font-size:14px;">
+            系统了解原生、广播、双 ISP、动态家宽与链式代理组合策略。
+          </p>
+          <a href={`/articles/${ip.related_article_slug}/`} class="btn btn--copper">阅读完整 IP 百科</a>
+        </div>
+
+        <div class="panel">
+          <h3>其他 IP 类型</h3>
+          <ul class="side-nav">
+            {allIpTypes.map((item) => (
+              <li>
+                <a href={`/ip/${item.slug}/`} class:list={[{ active: item.slug === ip.slug }]}>
+                  {item.name} ({item.en_name})
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16.5px; max-width: 820px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .layout-2col { display: grid; grid-template-columns: 1.55fr 0.8fr; gap: 22px; align-items: start; }
+  .main-stack, .side-stack { display: grid; gap: 18px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .two-box { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  ul, ol { margin: 0; padding-left: 1.3em; font-size: 15px; }
+  li { margin-bottom: 8px; }
+  .faq-item { margin-bottom: 14px; }
+  .faq-item h3 { font-size: 16.5px; color: var(--forest); margin: 0 0 6px; }
+  .faq-item p { margin: 0; font-size: 14.5px; color: var(--graphite); }
+  .side-nav { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .side-nav a { display: block; padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+  .side-nav a.active, .side-nav a:hover { background: var(--paper-alt); color: var(--forest); font-weight: 700; }
+  @media (max-width: 900px) { .layout-2col, .two-box { grid-template-columns: 1fr; } }
+</style>

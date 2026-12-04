@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import {
+  getAllBrands,
+  getAllClients,
+  getAllIpTypes,
+  getAllProtocols,
+  getAllRoutes,
+} from '@/utils/data';
+
+const brands = getAllBrands();
+const routes = getAllRoutes();
+const ipTypes = getAllIpTypes();
+const clients = getAllClients();
+const protocols = getAllProtocols();
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+
+const breadcrumbs = [{ label: 'HTML 网站地图' }];
+---
+
+<BaseLayout
+  title="HTML 网站地图 — 节点地图全站页面索引"
+  description="节点地图（jiedianmap.top）完整 HTML 网站地图，收录全站核心板块、品牌档案、线路与 IP 百科、全平台客户端、代理协议与深度支柱文章。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">HTML SITEMAP // 全站页面索引</div>
+      <h1>节点地图 HTML 网站地图</h1>
+      <p>亦提供机器可读的 <a href="/sitemap-index.xml">XML Sitemap</a> 与 <a href="/rss.xml">RSS 订阅</a>。</p>
+
+      <div class="sm-grid">
+        <div class="panel">
+          <h2>核心入口与工具</h2>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/recommend/">机场推荐</a></li>
+            <li><a href="/ladder/">梯子推荐</a></li>
+            <li><a href="/ranking/">机场排行榜</a></li>
+            <li><a href="/brands/">机场品牌数据库</a></li>
+            <li><a href="/guides/">教程中心</a></li>
+            <li><a href="/research/">研究与评测</a></li>
+            <li><a href="/tools/">价格与选型工具箱</a></li>
+            <li><a href="/tools/compare/">多品牌套餐比较</a></li>
+            <li><a href="/tools/cost-calculator/">每 GB 成本计算器</a></li>
+            <li><a href="/tools/client-finder/">全平台客户端查询器</a></li>
+            <li><a href="/search/">全站搜索</a></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>线路与 IP 百科</h2>
+          <ul>
+            <li><a href="/routes/">线路百科总览</a></li>
+            {routes.map((r) => <li><a href={`/routes/${r.slug}/`}>{r.name}</a></li>)}
+            <li><a href="/ip/">IP 类型百科总览</a></li>
+            {ipTypes.map((ip) => <li><a href={`/ip/${ip.slug}/`}>{ip.name}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>全平台客户端百科</h2>
+          <ul>
+            <li><a href="/clients/">客户端百科总览</a></li>
+            <li><a href="/clients/windows/">Windows 客户端</a></li>
+            <li><a href="/clients/macos/">macOS 客户端</a></li>
+            <li><a href="/clients/linux/">Linux 客户端</a></li>
+            <li><a href="/clients/android/">Android 客户端</a></li>
+            <li><a href="/clients/ios/">iOS 客户端</a></li>
+            {clients.map((c) => <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>代理协议百科</h2>
+          <ul>
+            <li><a href="/protocols/">协议百科总览</a></li>
+            <li><a href="/protocols/compare/">协议横向比较工具</a></li>
+            {protocols.map((p) => <li><a href={`/protocols/${p.slug}/`}>{p.name}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>品牌档案（{brands.length}）</h2>
+          <ul>
+            {brands.map((b) => <li><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>深度文章（{articles.length}）</h2>
+          <ul>
+            {articles.map((a) => <li><a href={`/articles/${a.data.slug}/`}>{a.data.title}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 10px; }
+  .sm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
+  h2 { font-size: 18px; margin-bottom: 12px; color: var(--forest); }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 14px; }
+</style>

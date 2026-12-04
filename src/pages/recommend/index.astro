@@ -1,0 +1,252 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllBrands } from '@/utils/data';
+
+const brands = getAllBrands();
+const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
+---
+
+<BaseLayout
+  title="2026 机场推荐与综合选型中心 — 按预算、线路与场景筛选"
+  description="节点地图 2026 机场推荐中心：提供按价格、流量、线路（中转/BGP/直连/专线）与设备兼容性的动态筛选器，清晰区分商业合作推荐与独立实测记录。"
+  canonicalPath="/recommend/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">AIRPORT RECOMMENDATION HUB // 2026</div>
+      <h1>2026 机场推荐与综合选型中心</h1>
+      <p class="lead">
+        选择机场服务的核心不是寻找所谓“全网唯一第一名”，而是将<strong>本地宽带运营商（电信 / 联通 / 移动）</strong>、<strong>常用设备客户端</strong>、<strong>晚高峰带宽需求</strong>与<strong>预算承受度</strong>匹配到同一坐标系中。
+      </p>
+
+      <div class="disclosure-box">
+        <strong>透明原则与数据状态说明：</strong>
+        当前全站已建立动态品牌数据库与 6 个初始品牌档案槽位（可无限扩展）。因工作区尚未导入真实商业品牌资料与实测账号，下方档案严格标注为「待导入真实资料」，绝不伪造品牌名称、套餐价格或测速截图。
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Airport Filter -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">INTERACTIVE FILTER // 机场筛选器</div>
+          <h2 class="section-head__title">按条件动态筛选机场档案（共 {brands.length} 条）</h2>
+        </div>
+        <a href="/tools/compare/" class="btn btn--outline">打开多品牌套餐对比</a>
+      </div>
+
+      <div class="filter-bar panel">
+        <div class="filter-group">
+          <label for="f-query">关键词检索</label>
+          <input id="f-query" type="search" placeholder="输入品牌、定位、协议..." />
+        </div>
+        <div class="filter-group">
+          <label for="f-route">线路方向</label>
+          <select id="f-route">
+            <option value="">全部线路</option>
+            <option value="bgp">BGP 多线</option>
+            <option value="中转">中转线路</option>
+            <option value="iepl">IEPL / IPLC 专线</option>
+            <option value="直连">直连 / 新协议</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-proto">协议支持</label>
+          <select id="f-proto">
+            <option value="">全部协议</option>
+            <option value="shadowsocks">Shadowsocks</option>
+            <option value="trojan">Trojan</option>
+            <option value="vless">VLESS</option>
+            <option value="hysteria2">Hysteria2</option>
+            <option value="anytls">AnyTLS</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-cycle">套餐周期</label>
+          <select id="f-cycle">
+            <option value="">全部周期</option>
+            <option value="monthly">月付</option>
+            <option value="one_time">按量不限时</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rec-grid" id="rec-brand-grid">
+        {brands.map((b) => {
+          const cycles = b.packages.map((p) => p.billing_cycle).join(' ');
+          return (
+            <article
+              class="panel panel--interactive rec-card"
+              data-text={`${b.brand_name} ${b.positioning} ${b.description} ${b.routes.join(' ')} ${b.protocols.join(' ')}`.toLowerCase()}
+              data-routes={b.routes.join(' ').toLowerCase()}
+              data-protos={b.protocols.join(' ').toLowerCase()}
+              data-cycles={cycles}
+            >
+              <div class="rec-top">
+                <span class="mono muted-sm">优先级 #{b.recommendation_priority} · {b.brand_id}</span>
+                <span class="badge badge--warn">待导入核验</span>
+              </div>
+              <h3><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h3>
+              <p class="rec-pos">{b.positioning}</p>
+              <p class="rec-desc">{b.description}</p>
+              <dl class="rec-specs">
+                <div><dt>线路资料</dt><dd>{b.routes.join(' / ')}</dd></div>
+                <div><dt>协议支持</dt><dd>{b.protocols.join(' / ')}</dd></div>
+                <div><dt>设备兼容</dt><dd>{b.device_support.join(' / ')}</dd></div>
+                <div><dt>AI / 流媒体</dt><dd>{b.AI_support}</dd></div>
+              </dl>
+              <div class="rec-foot">
+                <a href={`/brands/${b.brand_slug}/`} class="btn btn--primary">查看档案与测试计划</a>
+                <a href="/tools/cost-calculator/" class="btn btn--outline">测算每 GB 成本</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p id="rec-empty" hidden class="empty-msg">当前筛选条件下暂无匹配品牌，请放宽筛选条件。</p>
+    </div>
+  </section>
+
+  <!-- Scenario & Budget Matrix -->
+  <section class="section" id="scenarios">
+    <div class="container">
+      <div class="eyebrow">DECISION FRAMEWORK // 分层选型策略</div>
+      <h2 class="section-head__title">按预算与使用场景如何挑选机场？</h2>
+
+      <div class="tier-grid">
+        <article class="panel" id="value">
+          <span class="badge badge--forest">性价比主力</span>
+          <h3>日常办公、检索与 4K 流媒体</h3>
+          <p>优先选择具备 <strong>BGP 多线中转</strong>、支持 <strong>Mihomo / Shadowrocket</strong> 标准订阅、月流量在 100GB–300GB 区间且倍率透明的服务。避免盲目追求超低价大流量带来的晚高峰超售。</p>
+          <a href="/routes/bgp/" class="card-link">深入了解 BGP 中转线路 →</a>
+        </article>
+
+        <article class="panel" id="stable">
+          <span class="badge badge--copper">高稳专线</span>
+          <h3>跨境办公、AI 开发与低延迟需求</h3>
+          <p>重点考察 <strong>IEPL / IPLC 专线</strong>与多入口冗余能力，优先确认是否存在 1.5x–3x 节点倍率，以及落地 IP 在 AI 平台（ChatGPT / Claude / Gemini）下的可用性与纯净度。</p>
+          <a href="/routes/iepl/" class="card-link">深入了解 IEPL 专线机制 →</a>
+        </article>
+
+        <article class="panel" id="budget">
+          <span class="badge badge--jade">低门槛 / 备用</span>
+          <h3>轻度用户与主力之外的防失联气囊</h3>
+          <p>建议搭配一个<strong>不限时按量流量包</strong>作为备用订阅。即使主力机场在特殊时期临时维护或入口切换，备用订阅也能保证即时恢复连接与查询公告。</p>
+          <a href="/articles/airport-pricing-value-research/" class="card-link">阅读套餐与性价比研究 →</a>
+        </article>
+      </div>
+
+      <div class="pillar-banner panel panel--forest">
+        <div>
+          <div class="eyebrow eyebrow--light">FLAGSHIP PILLAR // 10,000+ 字完整指南</div>
+          <h3>需要更系统的避坑手册与选购清单？</h3>
+          <p>阅读我们的万字支柱指南，完整覆盖月付防跑路原则、倍率陷阱、三大运营商线路匹配、AI 与流媒体落地核验以及全平台客户端对接。</p>
+        </div>
+        <a href="/articles/2026-airport-recommendation-guide/" class="btn btn--copper">立即阅读万字完整指南</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const qEl = document.getElementById('f-query') as HTMLInputElement | null;
+  const rEl = document.getElementById('f-route') as HTMLSelectElement | null;
+  const pEl = document.getElementById('f-proto') as HTMLSelectElement | null;
+  const cEl = document.getElementById('f-cycle') as HTMLSelectElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#rec-brand-grid .rec-card'));
+  const emptyMsg = document.getElementById('rec-empty');
+
+  function applyFilter() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const r = (rEl?.value || '').toLowerCase();
+    const p = (pEl?.value || '').toLowerCase();
+    const c = (cEl?.value || '').toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const okQ = !q || (card.dataset.text || '').includes(q);
+      const okR = !r || (card.dataset.routes || '').includes(r);
+      const okP = !p || (card.dataset.protos || '').includes(p);
+      const okC = !c || (card.dataset.cycles || '').includes(c);
+      const show = okQ && okR && okP && okC;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    if (emptyMsg) emptyMsg.hidden = visible > 0;
+  }
+
+  [qEl, rEl, pEl, cEl].forEach((el) => {
+    el?.addEventListener('input', applyFilter);
+    el?.addEventListener('change', applyFilter);
+  });
+</script>
+
+<style>
+  h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 14px; }
+  .lead { font-size: 16.5px; max-width: 780px; color: var(--ink); }
+  .disclosure-box {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--copper-soft);
+    border-left: 4px solid var(--copper);
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+  }
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .filter-group { display: flex; flex-direction: column; gap: 6px; }
+  .filter-group label { font-size: 12.5px; font-weight: 700; color: var(--forest); }
+  .filter-group input, .filter-group select {
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+  .rec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rec-card h3 { font-size: 20px; margin: 0 0 6px; }
+  .rec-pos { font-size: 13.5px; color: var(--copper-dark); font-weight: 600; margin: 0 0 8px; }
+  .rec-desc { font-size: 14px; color: var(--graphite); margin: 0 0 14px; }
+  .rec-specs {
+    margin: 0 0 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+  .rec-specs > div { display: grid; grid-template-columns: 80px 1fr; gap: 8px; }
+  .rec-specs dt { color: var(--graphite); font-weight: 600; }
+  .rec-specs dd { margin: 0; }
+  .rec-foot { display: flex; flex-wrap: wrap; gap: 10px; }
+  .empty-msg { text-align: center; padding: 32px; color: var(--graphite); }
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0 28px; }
+  .tier-grid h3 { margin: 12px 0 8px; font-size: 19px; }
+  .tier-grid p { font-size: 14.5px; color: var(--graphite); }
+  .pillar-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .pillar-banner h3 { color: var(--paper); margin: 4px 0 8px; font-size: 22px; }
+  .pillar-banner p { color: rgba(243,240,231,0.84); margin: 0; max-width: 660px; font-size: 14.5px; }
+  .muted-sm { font-size: 12px; color: var(--graphite); }
+  .card-link { font-weight: 700; font-size: 14px; }
+  @media (max-width: 900px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+    .tier-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .filter-bar { grid-template-columns: 1fr; }
+    .rec-grid { grid-template-columns: 1fr; }
+  }
+</style>

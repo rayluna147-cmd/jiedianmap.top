@@ -1,0 +1,26 @@
+[
+  {
+    "brand_id": "brand-slot-01",
+    "package_id": "slot-01-pkg-monthly",
+    "date": "2026-12-04",
+    "price_cny": null,
+    "traffic_gb": null,
+    "change_note": "初始化档案槽位，等待导入真实公开价格"
+  },
+  {
+    "brand_id": "brand-slot-02",
+    "package_id": "slot-02-pkg-monthly",
+    "date": "2026-12-04",
+    "price_cny": null,
+    "traffic_gb": null,
+    "change_note": "初始化档案槽位，等待导入真实公开价格"
+  },
+  {
+    "brand_id": "brand-slot-03",
+    "package_id": "slot-03-pkg-monthly",
+    "date": "2026-12-04",
+    "price_cny": null,
+    "traffic_gb": null,
+    "change_note": "初始化档案槽位，等待导入真实公开价格"
+  }
+]

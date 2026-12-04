@@ -1,0 +1,248 @@
+[
+  {
+    "id": "proto-ss",
+    "slug": "ss",
+    "name": "SS (Shadowsocks)",
+    "full_name": "Shadowsocks (AEAD / AEAD-2022)",
+    "transport": "TCP / UDP",
+    "encryption": "AES-128/256-GCM, ChaCha20-Poly1305, 2022-blake3-*",
+    "entity_layer": "protocol",
+    "maintenance_status": "active",
+    "summary": "轻量级加密代理协议，开销极低、客户端支持最广。现代机场普遍采用 AEAD 或更抗重放攻击的 Shadowsocks-2022 标准，常配合中转/专线使用。",
+    "mechanism": "Shadowsocks 最初设计为轻量级的 SOCKS5 加密转发协议，不进行复杂的多层嵌套封装。随着演进，老旧的流式加密已被淘汰，当前标准为 AEAD 认证加密及基于 BLAKE3 密钥派生与时间戳防重放的 Shadowsocks-2022。",
+    "pros": [
+      "协议头开销极低，CPU 与内存占用极小，在路由器与低功耗设备上吞吐表现出色",
+      "客户端生态覆盖率接近 100%，几乎所有主流桌面端、移动端与软路由均原生支持",
+      "配合国内中转或 IEPL/IPLC 专线使用时，能够最大化发挥底层链路带宽"
+    ],
+    "limitations": [
+      "在纯公网直连环境下，传统 SS 的流量特征较易被主动探测或流量分析识别",
+      "部分老旧客户端尚未完全支持 Shadowsocks-2022 加密套件，需确认内核版本"
+    ],
+    "compatible_cores": ["Mihomo (Clash.Meta)", "sing-box", "Xray-core", "shadowsocks-rust"],
+    "compatible_clients": ["Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "V2RayN", "v2rayNG", "sing-box"],
+    "use_cases": ["中转机场与 IEPL/IPLC 专线主力承载协议", "软路由（OpenWrt）与移动端低功耗高速代理"],
+    "misconceptions": ["以为 SS 已经完全过时：在专线与隧道中转内部传输场景下，AEAD/2022 版本的 SS 依然是效率最高的协议之一"],
+    "faq": [
+      {
+        "q": "SS 和 Shadowsocks-2022 有什么区别？",
+        "a": "Shadowsocks-2022 在保留低开销优势的基础上，引入了更严格的防重放机制、固定头结构与 BLAKE3 密钥派生，显著提升了抗主动探测与安全性。"
+      }
+    ]
+  },
+  {
+    "id": "proto-ssr",
+    "slug": "ssr",
+    "name": "SSR (ShadowsocksR)",
+    "full_name": "ShadowsocksR (Historical Fork)",
+    "transport": "TCP / UDP",
+    "encryption": "传统流加密 + 自定义协议/混淆插件",
+    "entity_layer": "protocol",
+    "maintenance_status": "legacy",
+    "summary": "Shadowsocks 的历史衍生分支，曾引入自定义协议与混淆参数，但主线早已停止维护。当前仅存于少量老旧系统，不建议新用户作为主力协议。",
+    "mechanism": "SSR 在早期 Shadowsocks 基础上增加了 protocol（协议插件）与 obfs（混淆插件，如 tls1.2_ticket_auth、http_simple），试图模拟常见网络协议特征。但由于原作者早年停止维护，其加密体系与抗探测能力已落后于现代标准。",
+    "pros": [
+      "在极少数老旧嵌入式设备或遗留机场系统中仍可见到兼容配置"
+    ],
+    "limitations": [
+      "官方主线长期停止维护，缺乏现代安全审计与漏洞修复",
+      "众多现代新一代内核（如 sing-box）已逐步弱化或放弃对其的优先支持",
+      "在公网直连环境下抗封锁与性能均显著弱于 Trojan、VLESS-Reality 与 Hysteria2"
+    ],
+    "compatible_cores": ["Mihomo (部分兼容)", "旧版客户端"],
+    "compatible_clients": ["Shadowrocket", "Clash Verge Rev (通过 Mihomo 兼容)", "V2RayN (需对应内核)"],
+    "use_cases": ["仅用于兼容尚未迁移的历史订阅节点"],
+    "misconceptions": ["以为 SSR 是 SS 的官方升级版：SSR 实际是社区历史分支，SS 官方后续演进路线是 AEAD 与 Shadowsocks-2022"],
+    "faq": [
+      {
+        "q": "2026 年还应该选择只提供 SSR 节点的机场吗？",
+        "a": "不建议。只维护 SSR 的服务商通常技术栈陈旧，且在现代客户端（如 sing-box）上兼容性逐步萎缩，优先选择支持 SS-AEAD/2022、Trojan、VLESS 或 Hysteria2 的服务。"
+      }
+    ]
+  },
+  {
+    "id": "proto-v2ray",
+    "slug": "v2ray",
+    "name": "V2Ray / VMess",
+    "full_name": "Project V / VMess Protocol",
+    "transport": "TCP / WebSocket / gRPC / HTTPUpgrade",
+    "encryption": "AEAD (AES-128-GCM / ChaCha20-Poly1305) / Auto",
+    "entity_layer": "protocol",
+    "maintenance_status": "active",
+    "summary": "注意区分：V2Ray 是一个模块化代理平台/内核生态，VMess 才是其原生核心加密协议。支持丰富的传输层封装（如 WS+TLS），生态极其成熟。",
+    "mechanism": "VMess 是一种无状态认证加密协议，依赖客户端与服务器时间同步（通常误差需在 90 秒以内）生成动态认证信息，并可灵活叠加 WebSocket、gRPC、TLS 等底层传输载体以适配 CDN 或复杂网络环境。",
+    "pros": [
+      "传输层极其灵活，可配合 WebSocket + TLS 穿越 CDN 或企业防火墙",
+      "生态成熟，桌面端与移动端客户端支持度极高",
+      "自带认证与加密机制，在不使用外层 TLS 的中转隧道场景下亦可独立工作"
+    ],
+    "limitations": [
+      "对设备系统时间同步敏感，本地时钟偏差过大时会导致握手直接失败",
+      "在叠加 TLS 后存在“双重加密”开销，性能略逊于精简的 VLESS 或 Trojan"
+    ],
+    "compatible_cores": ["Xray-core", "V2Ray-core", "Mihomo", "sing-box"],
+    "compatible_clients": ["V2RayN", "v2rayNG", "Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "sing-box"],
+    "use_cases": ["通用机场主力协议之一", "需要 WS+TLS 或 gRPC 穿透复杂企业/校园网的场景"],
+    "misconceptions": ["把 V2Ray 当成单一协议名称：V2Ray 是平台/内核项目，具体落地协议通常是 VMess 或衍生出的 VLESS"],
+    "faq": [
+      {
+        "q": "为什么导入 VMess 节点后全部超时，但别人能用？",
+        "a": "最常见原因之一是本地电脑或手机系统时间与标准 UTC 时间误差超过 90 秒，开启系统自动同步时间后通常即可恢复。"
+      }
+    ]
+  },
+  {
+    "id": "proto-trojan",
+    "slug": "trojan",
+    "name": "Trojan",
+    "full_name": "Trojan TLS-Native Proxy Protocol",
+    "transport": "TCP + TLS (及 WS/gRPC 扩展)",
+    "encryption": "完全依赖标准 TLS 1.2 / 1.3",
+    "entity_layer": "protocol",
+    "maintenance_status": "active",
+    "summary": "放弃自定义复杂加密，直接将代理流量封装在标准 HTTPS (TLS) 连接中，并在认证失败时回落到真实 Web 站点，兼具高性能与高伪装度。",
+    "mechanism": "Trojan 客户端通过标准 TLS 与服务器 443 端口建立加密通道，并在首个数据包中附带密码哈希。服务器校验通过后执行代理转发；若校验失败（如主动探测请求），则直接将流量回落（Fallback）给后端 Nginx/Web 服务，对外呈现为普通网站。",
+    "pros": [
+      "无重复加密开销，仅使用标准 TLS 加密，CPU 利用率与吞吐表现优秀",
+      "流量外观与标准 HTTPS 访问高度一致，抗主动探测能力强",
+      "几乎所有现代机场与主流客户端（Clash/Mihomo、Shadowrocket、V2RayN、sing-box）均完美支持"
+    ],
+    "limitations": [
+      "在传输内部嵌套 HTTPS 请求时存在理论上的 TLS-in-TLS 特征问题",
+      "标准部署依赖有效域名与 TLS 证书"
+    ],
+    "compatible_cores": ["Mihomo", "Xray-core", "sing-box", "trojan-go"],
+    "compatible_clients": ["Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "V2RayN", "v2rayNG", "sing-box"],
+    "use_cases": ["中转与专线机场的均衡主力协议", "注重吞吐效率与 TLS 伪装兼容性的通用场景"],
+    "misconceptions": ["以为 Trojan 与木马病毒有关：它只是借用了‘特洛伊木马’伪装成普通 HTTPS 流量的设计比喻，属于开源代理协议"],
+    "faq": [
+      {
+        "q": "Trojan 和 V2Ray (VMess) 选哪个更好？",
+        "a": "在机场使用场景中，两者体验差异主要取决于底层线路而非协议本身；在同等线路下，Trojan 没有额外一层协议加密，通常握手更干脆、客户端开销更低。"
+      }
+    ]
+  },
+  {
+    "id": "proto-vless",
+    "slug": "vless",
+    "name": "VLESS",
+    "full_name": "VLESS (Lightweight Protocol with XTLS/Reality)",
+    "transport": "TCP / XTLS-Vision / Reality / WS / gRPC / XHTTP",
+    "encryption": "依赖传输层 TLS 或 Reality（协议本身无冗余加密）",
+    "entity_layer": "protocol",
+    "maintenance_status": "active",
+    "summary": "由 Xray 生态推动的轻量化无冗余加密协议，搭配 Reality 技术后无需自购域名证书即可实现高强度 TLS 指纹借用与抗探测。",
+    "mechanism": "VLESS 移除类似 VMess 的协议层加密与时间强依赖，将安全职责完全交由传输层（如 TLS + XTLS-Vision 或 Reality）。其中 Reality 允许服务端在无需自己证书的前提下，对非授权探测直接转发至真实目标网站并借用其 TLS 握手特征。",
+    "pros": [
+      "协议结构极简，配合 XTLS-Vision 有效缓解 TLS-in-TLS 流量特征",
+      "搭配 Reality 传输方案在公网直连环境下具备极强的抗封锁与隐蔽性",
+      "不再受 VMess 90 秒系统时间偏差限制"
+    ],
+    "limitations": [
+      "部分极旧版客户端（如停更的旧 Clash for Windows 原版内核）不支持 VLESS 与 Reality，必须升级至 Mihomo 或 sing-box 内核"
+    ],
+    "compatible_cores": ["Xray-core", "Mihomo", "sing-box"],
+    "compatible_clients": ["V2RayN", "v2rayNG", "Clash Verge Rev", "Shadowrocket", "Stash", "sing-box", "Hiddify"],
+    "use_cases": ["现代直连与中转机场的新一代主力 TCP 协议", "高强度公网直连抗封锁场景（VLESS + Reality）"],
+    "misconceptions": ["以为 VLESS 不加密所以不安全：VLESS 是协议本身不重复加密，实际部署时强制依赖外层 TLS 或 Reality 完成端到端加密"],
+    "faq": [
+      {
+        "q": "为什么老旧的 Clash 客户端导入 VLESS 订阅会报错？",
+        "a": "原版 Clash 内核在归档前从未支持 VLESS；必须使用基于 Mihomo（原 Clash.Meta）内核的 Clash Verge Rev 或 sing-box 等现代客户端。"
+      }
+    ]
+  },
+  {
+    "id": "proto-hysteria2",
+    "slug": "hysteria2",
+    "name": "Hysteria2",
+    "full_name": "Hysteria 2 (QUIC-based Brutal Congestion Control)",
+    "transport": "UDP (QUIC / HTTP/3 伪装)",
+    "encryption": "TLS 1.3 (QUIC 内建)",
+    "entity_layer": "protocol",
+    "maintenance_status": "active",
+    "summary": "基于 QUIC/UDP 构建的高性能弱网加速协议，采用 Brutal 拥塞控制并支持端口跳跃，在高丢包公网直连环境下吞吐优势极为突出。",
+    "mechanism": "Hysteria2 将代理连接伪装为标准 HTTP/3 (QUIC) 流量，并允许客户端与服务端协商带宽上限，采用激进的 Brutal 发包策略对抗公网高丢包；同时支持端口跳跃（Port Hopping）降低单端口 UDP 阻断影响。",
+    "pros": [
+      "在晚高峰高丢包、高延迟的劣质公网链路上，单线程测速与视频加载速度远超传统 TCP 协议",
+      "天然基于 QUIC，建立连接握手延迟更低",
+      "已被 Mihomo、sing-box、Shadowrocket、V2RayN 等主流现代工具广泛支持"
+    ],
+    "limitations": [
+      "高度依赖本地运营商对 UDP 流量的容忍度；部分省份或校园网存在严厉 UDP QoS 限速或阻断，会导致断流",
+      "发包策略相对激进，在带宽紧张的网络环境下可能引发本地路由器负载偏高"
+    ],
+    "compatible_cores": ["Hysteria 2 Core", "Mihomo", "sing-box", "Xray-core (新版)"],
+    "compatible_clients": ["Clash Verge Rev", "Shadowrocket", "Stash", "V2RayN", "v2rayNG", "sing-box", "Hiddify"],
+    "use_cases": ["低价直连机场晚高峰提速", "高丢包跨洋线路的 4K 视频与大文件下载"],
+    "misconceptions": ["以为 Hysteria2 在所有网络下都比 TCP 稳：若本地宽带存在 UDP 阻断，Hysteria2 反而会彻底断连，必须保留 TCP 协议节点作为回退"],
+    "faq": [
+      {
+        "q": "使用 Hysteria2 节点经常断流怎么办？",
+        "a": "大概率触发了本地运营商的 UDP QoS 限速。建议检查机场是否提供端口跳跃节点，或直接切换回基于 TCP 的 Trojan / VLESS / AnyTLS 节点。"
+      }
+    ]
+  },
+  {
+    "id": "proto-anytls",
+    "slug": "anytls",
+    "name": "AnyTLS",
+    "full_name": "AnyTLS Lightweight TCP Padding Protocol",
+    "transport": "TCP + TLS",
+    "encryption": "标准 TLS + 可配置填充（Padding）",
+    "entity_layer": "protocol",
+    "maintenance_status": "emerging",
+    "summary": "新一代基于 TCP 的轻量级代理协议，通过灵活的包长填充与连接复用机制缓解 TLS-in-TLS 特征，适合对 UDP 限速严苛的网络环境。",
+    "mechanism": "AnyTLS 在标准 TLS 隧道内引入可调的填充（Padding）策略与会话复用机制，打乱嵌套 TLS 握手阶段固定长度的包序列特征，同时保持纯 TCP 传输以规避运营商对 UDP/QUIC 的限速干扰。",
+    "pros": [
+      "走纯 TCP 链路，不受部分地区运营商 UDP QoS 限速或阻断的影响",
+      "针对传统 TLS 代理的 TLS-in-TLS 握手特征进行专门缓解，隐蔽性更强",
+      "支持连接复用，降低高频短连接场景下的握手延迟"
+    ],
+    "limitations": [
+      "属于较新协议，老旧客户端与旧版本内核无法解析，需升级至最新版 Mihomo 或 sing-box",
+      "在极端高丢包公网直连环境下，TCP 吞吐上限仍不如 UDP 友好的 Hysteria2"
+    ],
+    "compatible_cores": ["sing-box (1.12+)", "Mihomo (新版)"],
+    "compatible_clients": ["Clash Verge Rev (新版内核)", "sing-box", "V2RayN (配 sing-box/Mihomo)", "Shadowrocket (新版)"],
+    "use_cases": ["UDP 限速严格地区的现代抗封锁替代方案", "希望兼顾标准 TCP 稳定性与前沿防探测特性的用户"],
+    "misconceptions": ["以为所有客户端都能直接导入 AnyTLS：导入前务必核实客户端内置内核版本是否已支持 AnyTLS"],
+    "faq": [
+      {
+        "q": "AnyTLS 和 Hysteria2 该如何选择？",
+        "a": "如果本地宽带对 UDP 友好且追求弱网极限速度，选 Hysteria2；如果本地频繁遭遇 UDP 限速或更看重纯 TCP 稳定隐蔽性，选 AnyTLS。"
+      }
+    ]
+  },
+  {
+    "id": "proto-sing-box",
+    "slug": "sing-box",
+    "name": "sing-box 协议生态",
+    "full_name": "sing-box Universal Proxy Platform",
+    "transport": "多传输层统一架构 (TCP / UDP / QUIC / TUN)",
+    "encryption": "按具体出站协议决定",
+    "entity_layer": "core_and_format",
+    "maintenance_status": "active",
+    "summary": "严格来说，sing-box 不是单一代理协议，而是新一代通用代理平台、底层内核与 JSON 配置规范，统一兼容 SS、VMess、VLESS、Trojan、Hysteria2、AnyTLS 等几乎全部主流协议。",
+    "mechanism": "sing-box 采用 Go 语言重构了入站（Inbounds）、出站（Outbounds）、路由（Route）与 DNS 引擎，使用结构化 JSON 配置替代碎片化的老旧格式，并原生提供全平台（Windows/macOS/Linux/Android/iOS）一致的 TUN 虚拟网卡与规则集（SRS）能力。",
+    "pros": [
+      "单一内核统一覆盖几乎所有现代代理协议，减少多内核切换成本",
+      "内存占用低、路由匹配效率高，原生支持二进制规则集（.srs）",
+      "跨平台一致性极强，桌面、手机与路由器可共享同一套逻辑架构"
+    ],
+    "limitations": [
+      "配置文件采用严格 JSON 规范，且不同大版本间存在配置字段演进，手工编写门槛高于传统 YAML",
+      "部分中小型机场尚未原生下发最新 sing-box 订阅，可能需要借助订阅转换工具"
+    ],
+    "compatible_cores": ["sing-box"],
+    "compatible_clients": ["sing-box 官方客户端 (SFA/SFI/SFM)", "V2RayN", "v2rayNG", "Hiddify", "NekoBox / Nekoray"],
+    "use_cases": ["需要同时使用 VLESS、Hysteria2、AnyTLS 等多协议的现代用户", "注重低内存占用与跨平台配置统一性的进阶用户"],
+    "misconceptions": ["把 sing-box 误认为某种具体加密协议：它其实是运行各种协议的底层引擎与配置生态"],
+    "faq": [
+      {
+        "q": "机场没有提供 sing-box 专属订阅链接怎么办？",
+        "a": "可以使用内置订阅转换能力的客户端（如 Hiddify、V2RayN）直接导入通用订阅或 Clash 订阅，由客户端自动生成兼容的 sing-box 配置。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbs = [{ label: '隐私政策' }];
+---
+
+<BaseLayout
+  title="隐私政策 — 节点地图"
+  description="节点地图（jiedianmap.top）隐私保护说明：全站静态生成，所有价格计算与筛选均在用户浏览器本地完成，不收集敏感个人数据。"
+  canonicalPath="/privacy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PRIVACY POLICY // 隐私政策</div>
+      <h1>隐私政策</h1>
+      <p>
+        节点地图（<code>jiedianmap.top</code>）采用静态站点生成（SSG）架构，高度尊重访客隐私：
+      </p>
+      <ul>
+        <li>本站不设用户注册登录系统，不要求访客提交姓名、手机号或支付信息。</li>
+        <li>全站搜索、每 GB 成本计算器、套餐比较工具与客户端查询器均在您的浏览器本地执行，您输入的套餐参数不会上传至本站服务器。</li>
+        <li>当您点击跳转至第三方网站（如 GitHub、App Store 或外部服务商）时，请另行查阅该第三方站点的隐私政策。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

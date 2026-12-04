@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getMethodology } from '@/utils/data';
+
+const methodology = getMethodology();
+const breadcrumbs = [{ label: '编辑政策与研究方法' }];
+---
+
+<BaseLayout
+  title="编辑政策、证据分级与研究方法 — 节点地图"
+  description="公开节点地图的编辑规范、A–E 五级证据标准、独立实测记录要求以及面向 Bing/Google 的白帽内容与索引规范。"
+  canonicalPath="/editorial-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">EDITORIAL POLICY // 编辑政策与研究方法</div>
+      <h1>编辑政策、证据分级与研究方法</h1>
+      <p>
+        节点地图致力于建立经得起长期检验的中文网络知识内容库。所有编辑与研究人员在撰写评测、百科与教程时，均须遵守以下公开准则。
+      </p>
+
+      <h2>一、A–E 五级证据来源体系</h2>
+      <ul>
+        {methodology.evidence_grades.map((g) => (
+          <li><strong>Grade {g.grade}（{g.label}）：</strong>{g.description}</li>
+        ))}
+      </ul>
+
+      <h2>二、独立实测记录硬性规范</h2>
+      <p>
+        任何标注为独立实测（Grade C）的机场结论，必须完整披露测试日期、测试地区、本地宽带运营商、测试设备、客户端与内核版本、测试工具以及已知测试限制。尚未开展真实测试的品牌槽位严格保持「待实测」状态，绝不允许伪造延迟、速率或丢包数字。
+      </p>
+
+      <h2>三、白帽搜索优化与 Bing 优先技术规范</h2>
+      <ul>
+        {methodology.bing_seo_checklist.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

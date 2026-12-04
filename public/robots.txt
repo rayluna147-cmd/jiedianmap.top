@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Bing & Edge Priority
+User-agent: bingbot
+Allow: /
+
+# Sitemap
+Sitemap: https://jiedianmap.top/sitemap-index.xml

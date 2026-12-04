@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllClients } from '@/utils/data';
+import type { ClientEntry } from '@/schemas/types';
+
+export function getStaticPaths() {
+  return getAllClients().map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+interface Props {
+  client: ClientEntry;
+}
+
+const { client } = Astro.props;
+const allClients = getAllClients();
+const breadcrumbs = [
+  { label: '客户端百科', href: '/clients/' },
+  { label: client.name },
+];
+---
+
+<BaseLayout
+  title={`${client.name} 教程、官方来源与机场订阅兼容指南`}
+  description={`${client.summary} 包含官方下载核验、支持协议、订阅格式、安装配置步骤与常见故障排查。`}
+  canonicalPath={`/clients/${client.slug}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">CLIENT ARCHIVE // {client.entity_type.toUpperCase()}</div>
+      <h1>{client.name} 完整使用与配置指南</h1>
+      <p class="lead">{client.summary}</p>
+      <div class="pills">
+        <span class:list={['badge', client.maintenance_status === 'archived' ? 'badge--warn' : 'badge--forest']}>
+          维护状态：{client.maintenance_status === 'archived' ? '已停止维护（请使用替代品）' : client.maintenance_status === 'commercial_active' ? '商业活跃维护' : '开源活跃维护'}
+        </span>
+        <span class="badge badge--jade mono">支持平台：{client.platforms.join(' / ')}</span>
+        <span class="badge mono">底层内核：{client.core}</span>
+      </div>
+
+      {client.maintenance_status === 'archived' && (
+        <div class="warn-box">
+          <strong>安全与维护提醒：</strong>{client.maintenance_note}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container layout-2col">
+      <div class="main-stack">
+        <div class="panel">
+          <h2>基本档案与官方来源</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>官方来源</th><td class="mono">{client.official_source}</td></tr>
+                <tr><th>开源 / 许可</th><td>{client.license}</td></tr>
+                <tr><th>维护状态说明</th><td>{client.maintenance_note}</td></tr>
+                <tr><th>配置 / 订阅格式</th><td>{client.config_formats.join(' / ')}</td></tr>
+                <tr><th>支持协议</th><td>{client.supported_protocols.join(' / ')}</td></tr>
+                <tr><th>机场兼容性</th><td>{client.airport_compatibility}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>核心特性</h2>
+          <ul>{client.features.map((f) => <li>{f}</li>)}</ul>
+        </div>
+
+        <div class="panel">
+          <h2>安装与下载核验步骤</h2>
+          <ol>{client.install_steps.map((s) => <li>{s}</li>)}</ol>
+        </div>
+
+        <div class="panel">
+          <h2>机场订阅导入与配置步骤</h2>
+          <ol>{client.config_steps.map((s) => <li>{s}</li>)}</ol>
+          <p class="sub-note"><strong>订阅格式提示：</strong>{client.subscription_notes}</p>
+        </div>
+
+        <div class="panel">
+          <h2>常见故障排查</h2>
+          <div class="trouble-list">
+            {client.troubleshooting.map((t) => (
+              <div class="trouble-item">
+                <h3>{t.issue}</h3>
+                <p>{t.solution}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-stack">
+        <div class="panel panel--forest">
+          <h3 style="color:var(--paper);">延伸深度文章</h3>
+          <p style="color:rgba(243,240,231,0.82);font-size:14px;">
+            阅读关于该客户端生态的深度长文教程、分流策略与多设备同步方案。
+          </p>
+          <a href={`/articles/${client.related_article_slug}/`} class="btn btn--copper">阅读配套深度指南</a>
+        </div>
+
+        <div class="panel">
+          <h3>推荐替代或互补客户端</h3>
+          <div class="alt-tags">
+            {client.alternatives.map((a) => <span class="badge badge--jade">{a}</span>)}
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>全部客户端索引</h3>
+          <ul class="side-nav">
+            {allClients.map((item) => (
+              <li>
+                <a href={`/clients/${item.slug}/`} class:list={[{ active: item.slug === client.slug }]}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: clamp(26px, 3.5vw, 40px); margin-bottom: 12px; }
+  .lead { font-size: 16px; max-width: 820px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .warn-box {
+    margin-top: 18px;
+    padding: 15px 18px;
+    background: var(--copper-soft);
+    border-left: 4px solid var(--copper);
+    border-radius: 0 6px 6px 0;
+    font-size: 14.5px;
+  }
+  .layout-2col { display: grid; grid-template-columns: 1.55fr 0.8fr; gap: 22px; align-items: start; }
+  .main-stack, .side-stack { display: grid; gap: 18px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  ul, ol { margin: 0; padding-left: 1.3em; font-size: 15px; }
+  li { margin-bottom: 8px; }
+  .sub-note { margin-top: 14px; padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--forest); font-size: 14px; }
+  .trouble-list { display: grid; gap: 12px; }
+  .trouble-item { padding: 12px 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 5px; }
+  .trouble-item h3 { font-size: 16px; color: var(--forest); margin: 0 0 6px; }
+  .trouble-item p { margin: 0; font-size: 14px; color: var(--graphite); }
+  .alt-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .side-nav { list-style: none; padding: 0; display: grid; gap: 6px; }
+  .side-nav a { display: block; padding: 6px 10px; border-radius: 4px; font-size: 13.5px; }
+  .side-nav a.active, .side-nav a:hover { background: var(--paper-alt); color: var(--forest); font-weight: 700; }
+  @media (max-width: 900px) { .layout-2col { grid-template-columns: 1fr; } }
+</style>

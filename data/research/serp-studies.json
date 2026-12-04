@@ -1,0 +1,78 @@
+[
+  {
+    "study_id": "serp-2026-01",
+    "query": "机场推荐 2026 评测 线路 套餐",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "头部结果多为个人推广博客或 GitHub 仓库列表，常见按高端/性价比/按量包三档分类推荐",
+      "普遍强调晚高峰表现、流媒体与 AI（ChatGPT/Claude/Gemini）解锁、以及防跑路月付建议",
+      "绝大多数竞品页面缺乏统一的结构化价格数据库与透明的证据分级，容易将推广文案混同于独立实测"
+    ],
+    "content_gap_opportunity": "建立可验证的证据分级（A-E 级）、动态可筛选的套餐数据库、每 GB 成本计算器，并清晰区分商业合作推荐与独立实测记录。"
+  },
+  {
+    "study_id": "serp-2026-02",
+    "query": "Clash Verge Rev Windows 机场 客户端 教程",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "大量仿冒下载站（非官方域名）占据前列，存在误导用户下载篡改安装包的风险",
+      "内容多停留在基础四步导入截图，较少深入解释 Service Mode、TUN 虚拟网卡原理、WebView2 缺失排错与 Mihomo 内核升级"
+    ],
+    "content_gap_opportunity": "提供指向官方 GitHub 仓库的安全下载核验指引，并系统梳理系统代理 vs TUN 模式、配置覆写与排错手册。"
+  },
+  {
+    "study_id": "serp-2026-03",
+    "query": "中转机场 BGP机场 直连机场 IEPL IPLC 区别",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "多数文章仅做浅层表格对比，且常将服务商的营销话术（如‘绝不丢包’、‘物理免检’）直接当作绝对事实",
+      "缺少普通用户可自行执行的验证方法（如 traceroute / mtr / 延迟方差对比）"
+    ],
+    "content_gap_opportunity": "结合网络架构图示、三网互联机制、常见营销误区拆解与可落地的用户自查方法，建立权威中文线路百科。"
+  },
+  {
+    "study_id": "serp-2026-04",
+    "query": "原生IP 家宽IP 住宅IP 区别 机场",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "大量结果由商业住宅代理厂商撰写，偏向营销导流，容易混淆‘原生机房 IP’、‘机房托管静态住宅（双 ISP）’与‘真实居民动态家宽’"
+    ],
+    "content_gap_opportunity": "从 RIR WHOIS、ASN 分类（Hosting vs ISP）、共享污染机制与链式代理替代方案四个维度做客观科普。"
+  },
+  {
+    "study_id": "serp-2026-05",
+    "query": "Shadowrocket 小火箭 iOS 机场 配置 订阅 教程",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "搜索意图高度集中在：外区 Apple ID 安全切换（防止误退 iCloud 锁机）、全局路由‘配置’模式设置、后台自动更新与 SSL 报错排查"
+    ],
+    "content_gap_opportunity": "将防锁机安全警示置顶，并用清晰的步骤和排错清单覆盖从下载到规则分流的完整闭环。"
+  },
+  {
+    "study_id": "serp-2026-06",
+    "query": "V2RayN sing-box Hysteria2 AnyTLS 代理协议 区别",
+    "engines_observed": ["Google", "Bing"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "新手普遍混淆客户端（V2RayN）、内核/配置框架（sing-box）与传输协议（Hysteria2/AnyTLS）三层概念",
+      "关于 AnyTLS 与 Hysteria2 在 UDP QoS 限速环境下的取舍说明较为分散"
+    ],
+    "content_gap_opportunity": "建立清晰的三层架构模型（客户端层 → 内核层 → 协议层），系统对比 TCP 路线（Trojan/VLESS/AnyTLS）与 UDP 路线（Hysteria2）。"
+  },
+  {
+    "study_id": "serp-2026-07",
+    "query": "Bing Webmaster Guidelines IndexNow official documentation",
+    "engines_observed": ["Bing", "Google"],
+    "research_date": "2026-12-04",
+    "observed_competitor_patterns": [
+      "Bing 官方文档明确指出 IndexNow 是 URL 发现与抓取协同机制，与 XML Sitemap、清晰 HTML 内链共同服务于 Bing 搜索及 Microsoft Copilot 引用",
+      "官方强调 IndexNow 仅表示通知被接收，不绕过内容质量评估，且应仅提交干净的 Canonical URL"
+    ],
+    "content_gap_opportunity": "全站落实干净 Canonical、静态 HTML 内链、XML Sitemap 与自动化 IndexNow 提交通道，避免把提交成功误报为收录或排名保证。"
+  }
+]

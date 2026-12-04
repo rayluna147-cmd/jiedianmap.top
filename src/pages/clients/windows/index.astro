@@ -1,0 +1,17 @@
+---
+import PlatformClientHub from '@/components/PlatformClientHub.astro';
+---
+<PlatformClientHub
+  platform="windows"
+  title="2026 Windows 机场客户端推荐与配置指南 — Clash Verge Rev / V2RayN / sing-box"
+  heading="Windows 机场客户端完整专题"
+  description="面向 Windows 10/11 用户的机场客户端选型与配置中心：深度对比 Clash Verge Rev、V2RayN、sing-box 与已停更的 Clash for Windows 迁移方案。"
+  lead="Windows 是中文桌面机场用户最核心的平台。原版 Clash for Windows 停更后，当前主力已全面转向基于 Mihomo 内核的 Clash Verge Rev 以及多内核通吃的 V2RayN。"
+  pillarArticleSlug="windows-airport-clients-guide"
+  checklist={[
+    '务必只从 GitHub 官方 Releases（clash-verge-rev 或 2dust/v2rayN）下载，避开搜索引擎广告里的仿冒网站。',
+    '首次启动 Clash Verge Rev 建议安装 Service Mode，以便无缝开启 TUN 虚拟网卡接管终端与桌面软件。',
+    '若启动出现空白窗口，请补充安装微软官方 Edge WebView2 Runtime。',
+    '切勿同时开启两个代理软件的系统代理或 TUN 模式，避免端口与路由表冲突。',
+  ]}
+/>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbs = [{ label: '免责声明' }];
+---
+
+<BaseLayout
+  title="免责声明 — 节点地图"
+  description="节点地图（jiedianmap.top）信息参考性质、第三方服务风险提示与合规使用免责声明。"
+  canonicalPath="/disclaimer/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section--compact">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">DISCLAIMER // 免责声明</div>
+      <h1>免责声明</h1>
+      <p>
+        节点地图（<code>jiedianmap.top</code>）所发布的全部文章、客户端教程、线路与协议百科、套餐价格计算工具及品牌档案仅供网络技术学习与信息参考之用。
+      </p>
+      <ul>
+        <li><strong>非服务运营方：</strong>本站不直接运营任何代理节点服务器，不对第三方服务商的持续可用性、服务质量、资金安全或隐私政策承担担保责任。</li>
+        <li><strong>价格与参数变动：</strong>第三方服务商的套餐价格、流量倍率与线路配置可能随时变动，请以购买前服务商官网实时公示信息为准，并坚持先小额月付验证。</li>
+        <li><strong>合规使用：</strong>请遵守您所在国家及地区的适用法律法规，合理合规使用网络技术与代理工具。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

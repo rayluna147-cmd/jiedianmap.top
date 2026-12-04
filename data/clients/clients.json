@@ -1,0 +1,455 @@
+[
+  {
+    "id": "client-clash",
+    "slug": "clash",
+    "name": "Clash 生态总览",
+    "aliases": ["Clash机场", "Clash客户端", "Clash订阅"],
+    "platforms": ["windows", "macos", "linux", "android", "ios"],
+    "primary_platform": "cross-platform",
+    "entity_type": "ecosystem",
+    "maintenance_status": "maintained",
+    "maintenance_note": "原版 Clash 开源内核与 Clash for Windows 已归档停更；当前全生态已平稳演进至 Mihomo（原 Clash.Meta）内核及 Clash Verge Rev、Stash 等活跃客户端。",
+    "official_source": "https://wiki.metacubex.one/",
+    "license": "生态内以 GPL-3.0 / MIT 开源与部分 iOS 商业客户端共存",
+    "core": "Mihomo (Clash.Meta)",
+    "config_formats": ["Clash YAML (.yaml/.yml)", "Mihomo 扩展配置"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "VMess", "VLESS (Reality)", "Trojan", "Hysteria2", "TUIC", "AnyTLS", "WireGuard"],
+    "summary": "Clash 早已从单一开源程序演变为中文机场领域最通用的规则分流与 YAML 订阅标准。选购机场时确认支持 Clash/Mihomo 订阅，基本可覆盖桌面与移动全平台。",
+    "features": [
+      "基于 YAML 的高度可读配置语法与策略组（select / url-test / fallback / load-balance）",
+      "按域名、IP CIDR、GEOIP、进程名精细分流，兼顾国内直连与海外代理",
+      "支持系统代理与 TUN 虚拟网卡全局接管两种模式"
+    ],
+    "install_steps": [
+      "Windows / macOS / Linux 优先选择 Clash Verge Rev 或 Mihomo Party",
+      "Android 优先选择 Clash Meta for Android (CMFA) 或 Hiddify",
+      "iOS 端如需直接导入标准 Clash YAML 订阅，可选择 Stash；通用需求可选 Shadowrocket"
+    ],
+    "config_steps": [
+      "从机场后台复制标准 Clash / Mihomo 订阅链接",
+      "在客户端的「订阅 / Profiles」页面粘贴链接并点击导入",
+      "激活该配置文件，并在「代理 / Proxies」中测试节点延迟后开启系统代理或 TUN 模式"
+    ],
+    "subscription_notes": "原版 Clash 订阅与 Mihomo 订阅格式向下兼容；若机场包含 VLESS、Hysteria2 或 AnyTLS 节点，必须使用 Mihomo 内核客户端，旧版 Clash 内核会报错或忽略这些节点。",
+    "troubleshooting": [
+      { "issue": "导入订阅报错或节点为空", "solution": "核查客户端是否仍在使用已停更的原版 Clash 内核，更换为内置 Mihomo 的 Clash Verge Rev 后重试；同时确认本地网络未劫持订阅域名。" },
+      { "issue": "浏览器能访问但命令行/游戏不走代理", "solution": "开启 TUN 虚拟网卡模式（Windows 需先安装服务模式 Service Mode），或在终端手动设置 HTTP_PROXY 环境变量。" }
+    ],
+    "alternatives": ["sing-box", "V2RayN", "Shadowrocket"],
+    "airport_compatibility": "中文机场支持率最高（接近 100% 提供 Clash 订阅），但新协议节点需核实机场是否适配 Mihomo 字段。",
+    "related_article_slug": "clash-airport-guide"
+  },
+  {
+    "id": "client-clash-verge",
+    "slug": "clash-verge",
+    "name": "Clash Verge Rev",
+    "aliases": ["Clash Verge", "Clash Verge Rev机场"],
+    "platforms": ["windows", "macos", "linux"],
+    "primary_platform": "windows",
+    "entity_type": "client",
+    "maintenance_status": "active",
+    "maintenance_note": "当前桌面端（Windows / macOS / Linux）最活跃且口碑稳定的开源 Mihomo 图形界面客户端之一。",
+    "official_source": "https://github.com/clash-verge-rev/clash-verge-rev",
+    "license": "GPL-3.0 开源",
+    "core": "Mihomo (Clash.Meta)",
+    "config_formats": ["Clash / Mihomo YAML", "Merge 覆写脚本", "JavaScript 全局扩展脚本"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "VMess", "VLESS (Reality)", "Trojan", "Hysteria2", "TUIC", "AnyTLS"],
+    "summary": "基于 Tauri 构建的轻量化跨平台桌面客户端，内置 Mihomo 内核，兼顾低内存占用、美观界面与服务模式 TUN 接管，是原 Clash for Windows 的首选开源替代品。",
+    "features": [
+      "基于 Rust + Tauri，相比老旧 Electron 客户端内存占用显著降低",
+      "内置服务模式（Service Mode），免管理员弹窗顺畅开启 TUN 虚拟网卡",
+      "支持配置覆写（Merge / Script），无需改动机场原订阅即可自定义分流规则"
+    ],
+    "install_steps": [
+      "前往 GitHub 官方仓库 clash-verge-rev/clash-verge-rev 的 Releases 页面",
+      "Windows 主流电脑下载 x64-setup.exe；macOS 按芯片选择 aarch64 (Apple Silicon) 或 x64 (Intel) 的 .dmg；Linux 选择 .deb / .rpm / AppImage",
+      "Windows 首次安装完成并启动后，在设置中安装并启用服务模式以便使用 TUN"
+    ],
+    "config_steps": [
+      "打开左侧「订阅」，顶部粘贴机场提供的 Clash 订阅 URL 并点击导入",
+      "点击选中新导入的订阅卡片使其激活",
+      "切换至「代理」页选择策略组与节点，随后在「设置」中打开「系统代理」或「TUN 模式」"
+    ],
+    "subscription_notes": "原生支持自动定时更新订阅、自定义 User-Agent（默认模拟 ClashMeta），若机场仅允许特定 UA 拉取订阅，可在订阅编辑中微调。",
+    "troubleshooting": [
+      { "issue": "Windows 启动白屏", "solution": "系统缺少 Microsoft Edge WebView2 Runtime，前往微软官网下载 Evergreen Standalone Installer 安装即可。" },
+      { "issue": "开启 TUN 后无法开启服务模式", "solution": "右键以管理员身份运行一次 Clash Verge Rev，在设置中重新点击安装服务模式，并检查安全软件是否拦截了虚拟网卡驱动。" }
+    ],
+    "alternatives": ["V2RayN", "sing-box", "Mihomo Party"],
+    "airport_compatibility": "完整兼容所有提供 Clash / Mihomo 订阅的机场，并支持最新 VLESS、Hysteria2 与 AnyTLS 节点。",
+    "related_article_slug": "windows-airport-clients-guide"
+  },
+  {
+    "id": "client-clash-meta",
+    "slug": "clash-meta",
+    "name": "Mihomo (原 Clash.Meta)",
+    "aliases": ["Clash Meta", "Mihomo内核", "Clash Meta机场"],
+    "platforms": ["windows", "macos", "linux", "android"],
+    "primary_platform": "cross-platform",
+    "entity_type": "core",
+    "maintenance_status": "active",
+    "maintenance_note": "Clash.Meta 已正式更名为 Mihomo，是当前 Clash 规则生态的事实标准开源内核。",
+    "official_source": "https://github.com/MetaCubeX/mihomo",
+    "license": "GPL-3.0 开源",
+    "core": "Mihomo 自身即底层代理内核",
+    "config_formats": ["Mihomo YAML (兼容原版 Clash YAML)"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "SSR", "VMess", "VLESS (XTLS/Reality)", "Trojan", "Hysteria", "Hysteria2", "TUIC", "AnyTLS", "WireGuard"],
+    "summary": "Mihomo 是原版 Clash 停更后的核心技术继承者，负责底层协议解析、DNS 嗅探、规则路由与 TUN 流量处理，被 Clash Verge Rev、CMFA、软路由 OpenClash 等广泛调用。",
+    "features": [
+      "全面补齐原版 Clash 缺失的 VLESS、Reality、Hysteria2、AnyTLS、Shadowsocks-2022 等现代协议",
+      "支持二进制规则集（MRS）、Fake-IP / Redir-Host 灵活 DNS 架构与 Sniffer 域名嗅探",
+      "既可在 Linux/路由器作为无界面守护进程独立运行，也可作为桌面客户端底层内核"
+    ],
+    "install_steps": [
+      "普通桌面用户无需单独下载 Mihomo，直接安装 Clash Verge Rev 即可内置获得",
+      "Linux 服务器或软路由用户可从 MetaCubeX/mihomo Releases 下载对应架构二进制文件并配置 systemd 服务"
+    ],
+    "config_steps": [
+      "准备包含 proxies、proxy-groups、rules 与 dns 字段的 config.yaml",
+      "通过命令行执行 `mihomo -d /etc/mihomo` 启动并验证外部控制面板（如 Metacubexd）"
+    ],
+    "subscription_notes": "向下兼容老版 Clash YAML，但使用新协议时需确保内核版本不落后于机场下发的协议规范。",
+    "troubleshooting": [
+      { "issue": "部分新协议节点解析失败", "solution": "检查客户端内嵌的 Mihomo 内核版本，在设置中更新至最新 Stable 或 Alpha 内核。" }
+    ],
+    "alternatives": ["sing-box", "Xray-core"],
+    "airport_compatibility": "当前主流机场适配度最高的开源代理内核。",
+    "related_article_slug": "clash-airport-guide"
+  },
+  {
+    "id": "client-clash-for-windows",
+    "slug": "clash-for-windows",
+    "name": "Clash for Windows (已停更历史档案)",
+    "aliases": ["CFW", "Clash for Windows机场"],
+    "platforms": ["windows", "macos", "linux"],
+    "primary_platform": "windows",
+    "entity_type": "client",
+    "maintenance_status": "archived",
+    "maintenance_note": "原作者已于 2023 年底删库并永久停止维护。互联网流传的所谓“最新版破解版/汉化版”存在严重供应链投毒风险，强烈建议迁移至 Clash Verge Rev 或 V2RayN。",
+    "official_source": "已停止官方维护（请勿从非可信网盘下载所谓新版安装包）",
+    "license": "闭源免费（历史状态）",
+    "core": "旧版 Clash Premium（已停止更新）",
+    "config_formats": ["旧版 Clash YAML"],
+    "supported_protocols": ["Shadowsocks (旧版)", "VMess", "Trojan（不支持 VLESS/Reality/Hysteria2/AnyTLS）"],
+    "summary": "曾是桌面端最普及的 Clash 图形客户端，但因已永久停更且内置内核过旧，已无法支持 VLESS、Hysteria2、AnyTLS 等现代机场协议，本页面仅作历史档案与安全迁移指引。",
+    "features": [
+      "历史功绩：普及了 YAML 订阅一键导入、Parsers 配置预处理与混合端口交互范式"
+    ],
+    "install_steps": [
+      "不再建议新用户安装 Clash for Windows",
+      "现有用户请直接导出机场订阅链接，并迁移至开源活跃维护的 Clash Verge Rev"
+    ],
+    "config_steps": [
+      "迁移步骤：在原 CFW 的 Profiles 页面复制订阅链接 → 卸载旧软件 → 在 Clash Verge Rev 中粘贴导入"
+    ],
+    "subscription_notes": "若机场已全面升级至 VLESS 或 Hysteria2，继续使用 CFW 会导致节点丢失或完全无法连接。",
+    "troubleshooting": [
+      { "issue": "导入新机场订阅后看不到节点或报错", "solution": "这是旧版 Clash 内核不支持新协议的典型表现，请立即迁移至 Clash Verge Rev 或 V2RayN。" }
+    ],
+    "alternatives": ["Clash Verge Rev", "V2RayN", "sing-box"],
+    "airport_compatibility": "仅兼容传统 SS/VMess/Trojan 机场，对 2025–2026 新一代协议机场兼容性已严重落后。",
+    "related_article_slug": "windows-airport-clients-guide"
+  },
+  {
+    "id": "client-v2rayn",
+    "slug": "v2rayn",
+    "name": "V2RayN",
+    "aliases": ["v2rayN", "V2RayN机场", "V2RayN客户端"],
+    "platforms": ["windows", "macos", "linux"],
+    "primary_platform": "windows",
+    "entity_type": "client",
+    "maintenance_status": "active",
+    "maintenance_note": "持续高频更新，新版已通过 Avalonia 框架拓展支持 Windows、macOS 与 Linux，并支持 Xray-core、sing-box、Mihomo 多内核调度。",
+    "official_source": "https://github.com/2dust/v2rayN",
+    "license": "GPL-3.0 开源",
+    "core": "多内核调度（Xray-core / sing-box / Mihomo）",
+    "config_formats": ["通用 Base64 订阅", "V2Ray/Xray JSON", "sing-box JSON", "单节点分享链接"],
+    "supported_protocols": ["VLESS (Reality/XTLS)", "VMess", "Shadowsocks (AEAD/2022)", "Trojan", "Hysteria2", "TUIC", "AnyTLS", "WireGuard"],
+    "summary": "Windows 平台最经典、自由度极高的开源多内核代理客户端。新版 v2rayN 不仅支持传统通用订阅与单节点管理，还完整集成 sing-box 与 TUN 模式，是极客与多机场用户的常备主力。",
+    "features": [
+      "一个界面同时驾驭 Xray-core、sing-box 与 Mihomo 内核，协议覆盖度拉满",
+      "支持极细粒度的路由规则集、自定义分流与实时真连接延迟测速",
+      "免安装绿色压缩包即可运行，配置文件全本地化存储"
+    ],
+    "install_steps": [
+      "前往 GitHub 官方仓库 2dust/v2rayN Releases 页面",
+      "推荐直接下载带完整内核的 `v2rayN-windows-64-With-Core.zip`（避免手动补齐内核文件）",
+      "解压至不含中文路径的文件夹，运行 v2rayN.exe（新版内置运行时或按提示安装 .NET Runtime）"
+    ],
+    "config_steps": [
+      "顶部菜单点击「订阅分组」→「订阅分组设置」→「添加」，填入机场通用订阅链接并保存",
+      "点击「订阅分组」→「更新全部订阅（不通过代理）」拉取节点列表",
+      "右键选中节点设为活动服务器，底部状态栏将系统代理设为「自动配置系统代理」或开启「开启 Tun」"
+    ],
+    "subscription_notes": "主要读取机场提供的「通用订阅 / Base64 / V2Ray 订阅」链接；若机场仅提供 Clash YAML，也可结合内置内核或订阅格式转换导入。",
+    "troubleshooting": [
+      { "issue": "节点测速有延迟但浏览器无法打开网页", "solution": "检查底部「系统代理」是否处于「清除系统代理」状态；确认路由模式未误选为全部直连。" },
+      { "issue": "开启 TUN 模式失败", "solution": "确认已勾选「以管理员身份运行」或启用内置提权服务，并确保 sing-box 内核已正常下载。" }
+    ],
+    "alternatives": ["Clash Verge Rev", "sing-box", "Hiddify"],
+    "airport_compatibility": "高度兼容几乎所有提供通用订阅或 V2Ray/sing-box 订阅的机场，尤其擅长处理 VLESS-Reality 与自建节点。",
+    "related_article_slug": "v2rayn-airport-guide"
+  },
+  {
+    "id": "client-v2rayng",
+    "slug": "v2rayng",
+    "name": "v2rayNG",
+    "aliases": ["v2rayNG机场", "安卓v2rayNG"],
+    "platforms": ["android"],
+    "primary_platform": "android",
+    "entity_type": "client",
+    "maintenance_status": "active",
+    "maintenance_note": "Android 平台装机量最高、维护最稳定的开源代理客户端之一，与桌面端 v2rayN 同源维护。",
+    "official_source": "https://github.com/2dust/v2rayNG",
+    "license": "GPL-3.0 开源",
+    "core": "Xray-core (及 Hysteria2 等扩展支持)",
+    "config_formats": ["通用 Base64 订阅", "单节点链接 / 二维码", "自定义 JSON"],
+    "supported_protocols": ["VLESS (Reality)", "VMess", "Shadowsocks", "Trojan", "Hysteria2", "WireGuard"],
+    "summary": "Android 手机端最经典轻量的开源代理工具，界面简洁、耗电控制优秀、对通用订阅和二维码导入极其友好，适合绝大多数安卓机场用户。",
+    "features": [
+      "极简架构，后台常驻内存占用低，适配各类国产定制 Android 系统",
+      "支持按 App 分应用代理（Per-App Proxy），轻松让银行或国内应用绕过代理",
+      "支持自定义路由规则（绕过局域网及大陆地址）与真连接测速"
+    ],
+    "install_steps": [
+      "前往 GitHub 官方仓库 2dust/v2rayNG Releases 或 Google Play 下载",
+      "主流现代安卓手机选择 `arm64-v8a.apk` 安装包（通用包为 universal.apk）"
+    ],
+    "config_steps": [
+      "打开左上角菜单进入「订阅分组设置」，点击右上角 `+` 添加机场通用订阅链接",
+      "返回主界面，点击右上角三点菜单选择「更新订阅」",
+      "进入「设置」→「预定义规则」选择「绕过局域网及大陆地址」，选中节点后点击右下角启动按钮"
+    ],
+    "subscription_notes": "导入机场的「通用订阅 / V2Ray 订阅」链接，不要直接把 Clash YAML 链接填入 v2rayNG。",
+    "troubleshooting": [
+      { "issue": "锁屏后代理自动断开", "solution": "在手机系统设置中将 v2rayNG 的电池优化设为「无限制」，并在多任务界面锁定后台。" },
+      { "issue": "国内 App 加载变慢", "solution": "确认设置中的「预定义规则」已切换为「绕过局域网及大陆地址」，或开启分应用代理排除国内 App。" }
+    ],
+    "alternatives": ["sing-box (SFA)", "Clash Meta for Android", "Hiddify"],
+    "airport_compatibility": "兼容所有提供通用 Base64/V2Ray 订阅的机场。",
+    "related_article_slug": "android-airport-clients-guide"
+  },
+  {
+    "id": "client-shadowrocket",
+    "slug": "shadowrocket",
+    "name": "Shadowrocket (小火箭)",
+    "aliases": ["小火箭", "小火箭机场", "Shadowrocket机场"],
+    "platforms": ["ios"],
+    "primary_platform": "ios",
+    "entity_type": "client",
+    "maintenance_status": "commercial_active",
+    "maintenance_note": "iOS / iPadOS / Apple Silicon Mac 上持续高频更新的商业买断制经典工具（App Store 定价通常为 $2.99，需非中国大陆区 Apple ID）。",
+    "official_source": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "license": "商业闭源软件（一次性买断）",
+    "core": "自研闭源多协议核心",
+    "config_formats": ["Shadowrocket 通用订阅", "兼容解析部分 Clash / Surge 规则配置", "单节点二维码"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "SSR", "VMess", "VLESS (Reality)", "Trojan", "Hysteria2", "TUIC", "AnyTLS", "WireGuard"],
+    "summary": "iPhone 与 iPad 上普及度最高的代理客户端，协议跟进速度极快、买断价格亲民、支持机场一键导入与后台自动更新，是绝大多数 iOS 用户的首选入门与主力方案。",
+    "features": [
+      "极低学习门槛，支持几乎所有主流及前沿代理协议（含 Reality、Hysteria2、AnyTLS）",
+      "内置规则分流（配置模式）、延迟测试与按需连接（On Demand）",
+      "支持 Apple Silicon Mac 直接从 App Store 安装运行"
+    ],
+    "install_steps": [
+      "在 iPhone 的 App Store（注意：不要在系统 iCloud 中退出）退出大陆区账号，登录美区/港区等海外 Apple ID",
+      "搜索正版开发者 Shadow Launch Technology Limited 发布的 Shadowrocket 并购买下载（谨防同名山寨免费软件）",
+      "下载完成后即可切回个人常用 Apple ID"
+    ],
+    "config_steps": [
+      "复制机场后台的「Shadowrocket / 通用订阅」链接，或直接点击机场提供的「一键导入小火箭」",
+      "打开 Shadowrocket，点击右上角 `+` → 类型选 `Subscribe` → 粘贴 URL → 点击完成",
+      "首页「全局路由」选择「配置」（智能分流），选中节点并打开顶部开关，允许添加 VPN 配置"
+    ],
+    "subscription_notes": "建议进入「设置」→「服务器订阅」，开启「打开时更新」与「自动后台更新」，防止节点变动失联。",
+    "troubleshooting": [
+      { "issue": "开启后国内微信/淘宝变慢", "solution": "检查首页「全局路由」是否误选成了「代理（全局）」，改回「配置」即可恢复国内外智能分流。" },
+      { "issue": "更新订阅报错 SSL Error", "solution": "检查本地网络是否对机场订阅域名进行了 DNS 污染，可尝试切换 5G 蜂窝网络或在机场后台获取备用订阅域名。" }
+    ],
+    "alternatives": ["Stash", "Quantumult X", "sing-box (SFI)"],
+    "airport_compatibility": "iOS 端机场兼容率接近 100%，几乎所有机场均提供专属一键导入按钮。",
+    "related_article_slug": "shadowrocket-airport-guide"
+  },
+  {
+    "id": "client-quantumult-x",
+    "slug": "quantumult-x",
+    "name": "Quantumult X (圈 X)",
+    "aliases": ["圈X", "QX", "Quantumult X机场"],
+    "platforms": ["ios"],
+    "primary_platform": "ios",
+    "entity_type": "client",
+    "maintenance_status": "commercial_active",
+    "maintenance_note": "iOS 平台资深进阶网络调试与代理工具（非大陆区 App Store 买断制，售价通常高于小火箭）。",
+    "official_source": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "license": "商业闭源软件（一次性买断）",
+    "core": "自研闭源核心",
+    "config_formats": ["Quantumult X 专属节点订阅与分流/重写配置"],
+    "supported_protocols": ["Shadowsocks", "SSR", "VMess", "VLESS", "Trojan", "HTTP/SOCKS5"],
+    "summary": "面向进阶 iOS 用户的强大网络代理与 HTTP(S) 抓包重写工具，拥有细腻的 UI 交互、丰富的脚本重写生态与灵活的策略组图标系统。",
+    "features": [
+      "强大的 Rewrite（重写）、MitM 与 JavaScript 定时任务脚本生态",
+      "策略组分流清晰直观，支持精细化规则订阅与图标定制"
+    ],
+    "install_steps": [
+      "使用海外 Apple ID 在 App Store 购买并安装 Quantumult X"
+    ],
+    "config_steps": [
+      "进入右下角设置 →「节点」→「资源」添加机场提供的 Quantumult X 格式订阅链接",
+      "在「分流」与「重写」中按需导入公开维护的分流规则集",
+      "返回首页点击右上角开关启动连接"
+    ],
+    "subscription_notes": "对前沿非主流协议（如部分最新 UDP/AnyTLS 特性）的跟进节奏通常慢于 Shadowrocket 和 sing-box，选购机场前建议核对协议列表。",
+    "troubleshooting": [
+      { "issue": "导入机场订阅后节点不显示", "solution": "确认复制的是 Quantumult X 专用订阅链接，或在资源解析器中配置格式转换。" }
+    ],
+    "alternatives": ["Shadowrocket", "Stash", "Loon"],
+    "airport_compatibility": "主流中高端机场大多提供 QX 专属订阅或通过通用订阅转换支持。",
+    "related_article_slug": "ios-airport-clients-guide"
+  },
+  {
+    "id": "client-stash",
+    "slug": "stash",
+    "name": "Stash",
+    "aliases": ["Stash机场", "iOS Clash客户端"],
+    "platforms": ["ios", "macos"],
+    "primary_platform": "ios",
+    "entity_type": "client",
+    "maintenance_status": "commercial_active",
+    "maintenance_note": "iOS 与 macOS 平台上专门深度兼容 Clash / Mihomo YAML 生态的现代商业客户端。",
+    "official_source": "https://stash.ws/",
+    "license": "商业闭源软件",
+    "core": "深度兼容 Clash / Mihomo 规则语法的自研引擎",
+    "config_formats": ["原生 Clash / Mihomo YAML 订阅", "覆写（Override）配置"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "VMess", "VLESS (Reality)", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+    "summary": "如果你在电脑上习惯使用 Clash Verge Rev，希望在 iPhone 上直接复用同一套 Clash YAML 订阅与分流策略，Stash 是体验最无缝的 iOS 选择。",
+    "features": [
+      "原生读取标准 Clash YAML 订阅，策略组与规则与桌面端高度一致",
+      "内置覆写（Override）与脚本功能，支持实时流量仪表盘与 DNS 诊断"
+    ],
+    "install_steps": [
+      "使用海外 Apple ID 在 App Store 下载安装 Stash"
+    ],
+    "config_steps": [
+      "在机场后台复制 Clash 订阅链接",
+      "打开 Stash → 点击顶部配置文件栏 →「从 URL 下载」粘贴订阅并激活",
+      "点击首页「启动」授权 VPN 配置即可使用"
+    ],
+    "subscription_notes": "直接粘贴机场的 Clash 订阅链接，无需额外寻找小火箭或 QX 专用链接。",
+    "troubleshooting": [
+      { "issue": "部分高级 Mihomo 语法报错", "solution": "将 Stash 更新至最新版本，并在配置文件详情中检查语法告警行。" }
+    ],
+    "alternatives": ["Shadowrocket", "Quantumult X", "sing-box (SFI)"],
+    "airport_compatibility": "高度兼容所有标准 Clash / Mihomo 订阅机场。",
+    "related_article_slug": "ios-airport-clients-guide"
+  },
+  {
+    "id": "client-sing-box",
+    "slug": "sing-box",
+    "name": "sing-box",
+    "aliases": ["sing-box机场", "SFA", "SFI", "SFM"],
+    "platforms": ["windows", "macos", "linux", "android", "ios"],
+    "primary_platform": "cross-platform",
+    "entity_type": "core",
+    "maintenance_status": "active",
+    "maintenance_note": "由 SagerNet 团队持续活跃开发，已成为跨全平台的新一代通用代理内核与官方客户端套件（SFA/SFI/SFM）。",
+    "official_source": "https://sing-box.sagernet.org/",
+    "license": "GPL-3.0 开源",
+    "core": "sing-box 通用内核",
+    "config_formats": ["sing-box JSON 配置", "SRS 二进制规则集"],
+    "supported_protocols": ["Shadowsocks (AEAD/2022)", "VMess", "VLESS (Reality)", "Trojan", "Hysteria", "Hysteria2", "TUIC", "AnyTLS", "WireGuard", "ShadowTLS"],
+    "summary": "新一代高性能全平台通用代理引擎，不仅提供官方 Android (SFA)、iOS (SFI)、macOS (SFM) 客户端，更被 V2RayN、Hiddify 等广泛作为底层引擎调用。",
+    "features": [
+      "协议支持面在开源内核中名列前茅，新协议（如 Hysteria2、AnyTLS）往往第一时间落地",
+      "纯 Go 构建，内存占用低、路由匹配高效，支持全平台一致的 TUN 与 FakeIP",
+      "iOS 官方端 SFI 在海外 App Store 免费上架，无需额外付费买断"
+    ],
+    "install_steps": [
+      "Linux / Windows 命令行用户从 SagerNet/sing-box Releases 获取二进制；Windows 图形界面推荐通过 V2RayN 或 Hiddify 调用",
+      "macOS / iOS 可直接从海外 App Store 搜索安装官方 sing-box (SFM/SFI)；Android 安装官方 SFA APK"
+    ],
+    "config_steps": [
+      "获取机场原生 sing-box 订阅链接（或使用支持 sing-box 模板的转换工具生成 JSON 链接）",
+      "在官方客户端 Profiles → New Profile → Type 选 Remote，填入 URL 并开启自动更新",
+      "返回 Dashboard 点击 Enabled 启动 TUN 代理"
+    ],
+    "subscription_notes": "sing-box 在 1.11/1.12 等版本中对旧版 outbound/DNS 字段进行了严格清理，务必确保机场下发的 sing-box 订阅版本与客户端版本匹配。",
+    "troubleshooting": [
+      { "issue": "导入远程配置提示 deprecated 或 JSON 语法错误", "solution": "通常是机场订阅模板未跟随新版 sing-box 1.11+ 字段变更，可联系机场更新模板，或改用 Hiddify/V2RayN 自动生成配置。" }
+    ],
+    "alternatives": ["Clash Verge Rev", "V2RayN", "Hiddify"],
+    "airport_compatibility": "现代中高端机场正加速原生支持 sing-box 订阅；若暂未提供，可通过客户端自动转换兼容。",
+    "related_article_slug": "sing-box-airport-guide"
+  },
+  {
+    "id": "client-hiddify",
+    "slug": "hiddify",
+    "name": "Hiddify",
+    "aliases": ["Hiddify Next", "Hiddify客户端"],
+    "platforms": ["windows", "macos", "linux", "android", "ios"],
+    "primary_platform": "cross-platform",
+    "entity_type": "client",
+    "maintenance_status": "active",
+    "maintenance_note": "基于 Flutter + sing-box 内核的开源全平台客户端，主打零门槛导入多格式订阅。",
+    "official_source": "https://github.com/hiddify/hiddify-app",
+    "license": "GPL-3.0 开源",
+    "core": "sing-box",
+    "config_formats": ["自动识别 Clash YAML", "通用 Base64 订阅", "sing-box JSON", "单节点链接"],
+    "supported_protocols": ["VLESS (Reality)", "VMess", "Shadowsocks", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+    "summary": "面向全平台用户的开源现代化客户端，最大亮点是底层采用 sing-box 内核的同时，能够自动兼容识别机场的 Clash 与通用订阅链接，大幅降低新手切换 sing-box 生态的门槛。",
+    "features": [
+      "一套界面覆盖 Windows、macOS、Linux、Android 与 iOS",
+      "自动解析多种机场订阅格式，省去手工寻找订阅转换服务的麻烦",
+      "内置简化区域分流（Region 设置选择 China 即可自动分流国内直连）"
+    ],
+    "install_steps": [
+      "前往 GitHub 仓库 hiddify/hiddify-app Releases 下载对应系统安装包"
+    ],
+    "config_steps": [
+      "首次启动在「地区」中选择 China（开启国内直连分流）",
+      "点击首页「新建配置文件」→「从剪贴板添加」直接导入机场订阅",
+      "点击中央大圆按钮即可一键连接"
+    ],
+    "subscription_notes": "对不熟悉配置文件格式的新手非常友好；但如需高度自定义的 Clash 复杂策略组，仍推荐 Clash Verge Rev。",
+    "troubleshooting": [
+      { "issue": "开启后无法接管部分桌面程序", "solution": "在配置选项中将服务模式从「系统代理」切换为「VPN (TUN) 模式」。" }
+    ],
+    "alternatives": ["Clash Verge Rev", "sing-box", "v2rayNG"],
+    "airport_compatibility": "兼容几乎所有标准机场订阅格式。",
+    "related_article_slug": "android-airport-clients-guide"
+  },
+  {
+    "id": "client-xray",
+    "slug": "xray",
+    "name": "Xray-core",
+    "aliases": ["Xray", "Linux Xray", "V2Ray-core"],
+    "platforms": ["linux", "windows", "macos"],
+    "primary_platform": "linux",
+    "entity_type": "core",
+    "maintenance_status": "active",
+    "maintenance_note": "Project X 维护的高性能开源代理内核，是 VLESS、XTLS-Vision 与 Reality 技术的发源地。",
+    "official_source": "https://github.com/XTLS/Xray-core",
+    "license": "MPL-2.0 开源",
+    "core": "Xray-core 自身即底层内核",
+    "config_formats": ["Xray JSON 配置"],
+    "supported_protocols": ["VLESS (XTLS-Vision / Reality / XHTTP)", "VMess", "Trojan", "Shadowsocks (AEAD/2022)", "WireGuard"],
+    "summary": "Xray-core 是 V2Ray 生态演进出的高性能分支内核，率先推出 VLESS 与 Reality 协议栈，广泛运行于 Linux 服务器、软路由及 V2RayN / v2rayNG 客户端底层。",
+    "features": [
+      "对 VLESS + XTLS-Vision + Reality 与 XHTTP 等新传输特性拥有最原生的第一时间支持",
+      "极佳的单核转发性能与灵活的 Routing 路由规则引擎"
+    ],
+    "install_steps": [
+      "Linux 用户可通过官方脚本或 GitHub XTLS/Xray-core Releases 获取可执行文件",
+      "Windows/Android 桌面与移动端用户直接通过 V2RayN / v2rayNG 调用即可"
+    ],
+    "config_steps": [
+      "编写包含 inbounds（socks/http/dokodemo-door）、outbounds 与 routing 的 config.json",
+      "使用 `xray run -c config.json` 启动并通过 systemd 托管守护"
+    ],
+    "subscription_notes": "内核本身不直接解析机场远程订阅 URL，需借助客户端（V2RayN/v2rayNG）或本地转换脚本生成 JSON。",
+    "troubleshooting": [
+      { "issue": "Reality 握手失败", "solution": "核对配置中的 publicKey、shortId、serverName (SNI) 与 fingerprint 是否与服务端完全一致。" }
+    ],
+    "alternatives": ["sing-box", "Mihomo"],
+    "airport_compatibility": "作为 V2RayN / v2rayNG 的默认核心之一，对通用 VLESS/VMess/Trojan/SS 机场支持极佳。",
+    "related_article_slug": "linux-airport-clients-guide"
+  }
+]
