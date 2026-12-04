@@ -173,6 +173,7 @@ const currentPath = Astro.url.pathname;
 
   .nav-item {
     position: relative;
+    padding: 12px 0;
   }
 
   .nav-link {
@@ -198,12 +199,12 @@ const currentPath = Astro.url.pathname;
     color: var(--graphite);
   }
 
-  /* Mega Menu */
+  /* Mega Menu (zero hover gap + invisible bridge) */
   .mega-menu {
     position: absolute;
-    top: calc(100% + 4px);
+    top: 100%;
     left: 50%;
-    transform: translateX(-50%) translateY(6px);
+    transform: translateX(-50%) translateY(4px);
     min-width: 320px;
     max-width: 680px;
     width: max-content;
@@ -216,11 +217,22 @@ const currentPath = Astro.url.pathname;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.2s var(--ease-spring), visibility 0.18s;
+    transition: opacity 0.16s ease, transform 0.18s var(--ease-spring), visibility 0.16s;
+  }
+
+  .mega-menu::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: -16px;
+    right: -16px;
+    height: 18px;
+    background: transparent;
   }
 
   .nav-item.has-mega:hover .mega-menu,
-  .nav-item.has-mega:focus-within .mega-menu {
+  .nav-item.has-mega:focus-within .mega-menu,
+  .mega-menu:hover {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
