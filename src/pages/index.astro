@@ -195,8 +195,8 @@ const platforms = [
 
       <div class="brand-grid" id="home-brand-grid">
         {brands.map((brand) => {
-          const pkg = brand.packages[0];
-          const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : null;
+          const monthlyPkg = brand.packages.find((p) => p.billing_cycle === 'monthly') || brand.packages[0];
+          const unit = monthlyPkg && monthlyPkg.price_cny && monthlyPkg.traffic_gb ? (monthlyPkg.price_cny / monthlyPkg.traffic_gb).toFixed(3) : null;
           return (
             <article
               class="panel panel--interactive brand-card"
@@ -220,7 +220,7 @@ const platforms = [
                 <div><span class="meta-k">定位</span><span class="meta-v">{brand.ranking_reason ? brand.ranking_reason.slice(0, 44) + '…' : brand.description.slice(0, 44)}</span></div>
               </div>
               <div class="brand-card-actions">
-                <a href={`/brands/${brand.brand_slug}/`} class="card-link">查看档案与点评 →</a>
+                <a href={`/brands/${brand.brand_slug}/`} class="card-link">机场详细测评 →</a>
                 {brand.website && (
                   <a href={brand.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="card-link" style="color:var(--copper-dark);">直达官网 ↗</a>
                 )}

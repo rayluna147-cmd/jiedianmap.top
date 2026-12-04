@@ -26,8 +26,8 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title={`${brand.brand_name} 独立档案、套餐与评测记录`}
-  description={`${brand.brand_name} 品牌档案：${brand.positioning}。包含线路资料、协议支持、设备兼容、套餐价格历史与独立实测状态。`}
+  title={`${brand.brand_name} 机场详细测评、完整套餐价格与优惠码 (${brand.promo_code || '2026'})`}
+  description={`${brand.brand_name} 详细测评（综合第 ${brand.recommendation_priority} 名）：${brand.positioning}。包含全部折前套餐价格、流量配额、每 GB 单价测算与选型建议。`}
   canonicalPath={`/brands/${brand.brand_slug}/`}
   breadcrumbs={breadcrumbs}
   updatedDate={brand.last_verified}
@@ -37,8 +37,8 @@ const breadcrumbs = [
       <Breadcrumb items={breadcrumbs} />
       <div class="brand-head">
         <div>
-          <div class="eyebrow">BRAND PROFILE // TOP #{brand.recommendation_priority} · {brand.brand_id}</div>
-          <h1>{brand.brand_name}</h1>
+          <div class="eyebrow">AIRPORT DETAILED REVIEW // 综合排名 #{brand.recommendation_priority}</div>
+          <h1>{brand.brand_name} 机场详细测评</h1>
           <p class="pos">{brand.positioning}</p>
         </div>
         <div class="status-badges">
@@ -86,30 +86,50 @@ const breadcrumbs = [
         </div>
 
         <div class="panel">
-          <h2>公开套餐列表</h2>
+          <h2>完整套餐价格表（共 {brand.packages.length} 档 · 折前公开价）</h2>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>套餐名称</th>
                   <th>周期</th>
-                  <th>公开价格 (CNY)</th>
-                  <th>流量配额 (GB)</th>
-                  <th>倍率说明</th>
-                  <th>设备限制</th>
+                  <th>折前价格</th>
+                  <th>流量配额</th>
+                  <th>折前单价</th>
+                  <th>说明与推荐度</th>
                 </tr>
               </thead>
               <tbody>
-                {brand.packages.map((pkg) => (
-                  <tr>
-                    <td><strong>{pkg.name}</strong></td>
-                    <td class="mono">{pkg.billing_cycle}</td>
-                    <td class="mono">{pkg.price_cny !== null ? `¥${pkg.price_cny}` : '待导入'}</td>
-                    <td class="mono">{pkg.traffic_gb !== null ? `${pkg.traffic_gb} GB` : '待导入'}</td>
-                    <td>{pkg.multiplier_note}</td>
-                    <td>{pkg.device_limit}</td>
-                  </tr>
-                ))}
+                {brand.packages.map((pkg) => {
+                  const cycleText =
+                    pkg.billing_cycle === 'annual'
+                      ? '年付'
+                      : pkg.billing_cycle === 'one_time'
+                        ? '不限时'
+                        : '月付';
+                  const gbText =
+                    pkg.billing_cycle === 'annual' && pkg.traffic_gb
+                      ? `每月 ${Math.round(pkg.traffic_gb / 12)} GB（年计 ${pkg.traffic_gb} GB）`
+                      : pkg.traffic_gb !== null
+                        ? pkg.traffic_gb >= 1024
+                          ? `${(pkg.traffic_gb / 1024).toFixed(pkg.traffic_gb % 1024 === 0 ? 0 : 1)} TB`
+                          : `${pkg.traffic_gb} GB`
+                        : '以官网标注为准';
+                  const unitText =
+                    pkg.price_cny !== null && pkg.traffic_gb !== null
+                      ? `¥${(pkg.price_cny / pkg.traffic_gb).toFixed(3)} / GB`
+                      : '待官网核实';
+                  return (
+                    <tr class:list={[{ 'featured-row': pkg.name.includes('首推') }]}>
+                      <td><strong>{pkg.name}</strong></td>
+                      <td class="mono">{cycleText}</td>
+                      <td class="mono"><strong>{pkg.price_cny !== null ? `¥${pkg.price_cny}` : '待导入'}</strong></td>
+                      <td class="mono">{gbText}</td>
+                      <td class="mono">{unitText}</td>
+                      <td style="font-size:13px;">{pkg.multiplier_note}；{pkg.notes}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -221,5 +241,6 @@ const breadcrumbs = [
   .side-col ul, .test-card ul { margin: 0 0 12px; padding-left: 1.2em; font-size: 14px; }
   .test-card { padding: 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
   .test-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  :global(tr.featured-row) { background: rgba(201, 138, 88, 0.14); }
   @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
 </style>

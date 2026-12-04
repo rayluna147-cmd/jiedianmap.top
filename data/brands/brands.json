@@ -6,23 +6,67 @@
     "logo": "/favicon.svg",
     "website": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
     "promo_code": "GNT80",
-    "ranking_reason": "综合排名第一：定位跨境专线线路，同时把折前月付压在 18 元并给到 120GB 流量（折前仅约 ¥0.150/GB）。在六家里同时拿下“专线品质 + 最低每 GB 单价 + 最高起步流量”，叠加优惠码 GNT80 后作为主力几乎没有对手。",
-    "description": "光年梯在当前 6 款收录品牌中位列第 1，采用跨境专线架构，折前月付 18 元即可获得 120GB 流量，把专线级稳定性与亲民单价结合得最到位，配合优惠码 GNT80 是绝大多数人的首选主力。",
-    "positioning": "综合第 1 · 专线主力 · 18元/120GB",
+    "ranking_reason": "综合排名第一：跨境专线架构，套餐从 89 元/年（每月 50GB）的限时年付小包一直覆盖到 130 元至尊版，折前月付基础档 18 元即给 120GB（约 ¥0.150/GB）。首推限时年付小包，月均不到 7.5 元就能用上专线，再叠加优惠码 GNT80，综合实力和性价比在六家里最能打。",
+    "description": "光年梯在当前 6 款收录品牌中位列第 1，主打跨境专线线路。除了折前 18 元/120GB 的高性价比月付基础套餐，还提供 34 元/220GB 晋级版、68 元/450GB 专业版、130 元至尊版，以及最值得首推的 89 元/年（每月 50GB）限时年付小包，配合优惠码 GNT80 适用面最广。",
+    "positioning": "综合第 1 · 跨境专线 · 首推 89元/年限时小包 & 18元/120GB",
     "packages": [
       {
+        "package_id": "gnt-annual-50",
+        "name": "⭐ 限时年付小包（首推）",
+        "billing_cycle": "annual",
+        "price_cny": 89,
+        "traffic_gb": 600,
+        "multiplier_note": "每月重置 50GB（全年共 600GB），折合仅约 ¥7.42/月",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "首推档位！适合轻中度主力或长期低成本备用，配合优惠码 GNT80"
+      },
+      {
         "package_id": "gnt-monthly-120",
-        "name": "专线基础月付套餐（折前价）",
+        "name": "基础套餐（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 18,
         "traffic_gb": 120,
-        "multiplier_note": "专线节点具体倍率以官网面板实时标注为准",
+        "multiplier_note": "折前约 ¥0.150/GB，具体节点倍率以官网面板为准",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "跨境专线 · 可使用优惠码 GNT80；折前每 GB 约 ¥0.150"
+        "speed_limit": "跨境专线",
+        "notes": "月付主力首选，18 元拿下 120GB 专线流量，支持优惠码 GNT80"
+      },
+      {
+        "package_id": "gnt-pro-220",
+        "name": "晋级版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 34,
+        "traffic_gb": 220,
+        "multiplier_note": "折前约 ¥0.155/GB，适合高频流媒体与多设备家庭",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 GNT80"
+      },
+      {
+        "package_id": "gnt-master-450",
+        "name": "专业版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 68,
+        "traffic_gb": 450,
+        "multiplier_note": "折前约 ¥0.151/GB，适合 4K 影音、跨境办公与大流量开发",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 GNT80"
+      },
+      {
+        "package_id": "gnt-ultimate",
+        "name": "至尊版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 130,
+        "traffic_gb": null,
+        "multiplier_note": "旗舰大流量档位，具体月流量配额以官网实时面板为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "面向重度团队或超高流量需求，支持优惠码 GNT80"
       }
     ],
-    "traffic": "120 GB / 月（折前 ¥18）",
+    "traffic": "首推 ¥89/年(50GB/月) · 月付 ¥18/120GB 起至 ¥130 至尊版",
     "multiplier": "以官网实时面板为准",
     "routes": ["IEPL / IPLC 跨境专线", "BGP 多线入口"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
@@ -31,20 +75,20 @@
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "折前 18 元给到 120GB 月流量，折前每 GB 约 ¥0.150，六家中单位流量成本最低",
-      "120GB 起步容量对同时用电脑和手机的主力用户更友好，不容易月底焦虑",
-      "支持优惠码 GNT80，首月小额月付试水门槛低"
+      "首推限时年付小包仅 89 元/年（每月 50GB，折合月均约 ¥7.42），轻中度用户全年省心成本极低",
+      "月付基础档 18 元给到 120GB 专线流量（¥0.150/GB），在六家基础月付中单价最低、余量最足",
+      "从 120GB、220GB、450GB 到 130 元至尊版梯度连贯，全线支持优惠码 GNT80"
     ],
     "limitations": [
-      "独立晚高峰跨运营商实测记录仍在排期补充中，建议先单月测试再决定是否续费",
-      "节点倍率与同时在线设备数需下单前在官网二次确认"
+      "限时年付小包虽便宜但属于年付周期，首次接触仍建议先花 18 元月付验证本地宽带晚高峰后再决定是否锁年付",
+      "至尊版具体流量上限与节点倍率需下单前在官网二次确认"
     ],
     "suitable_users": [
-      "希望 20 元以内解决一个月主力流量、看视频与日常办公兼顾的用户",
-      "在意每 GB 真实单价、不想频繁抠着流量用的主力用户"
+      "想花最低年均预算（89元/年）拿下专线稳定体验的轻中度用户",
+      "希望 18 元月付就有 120GB 充裕流量、兼顾办公、AI 与流媒体的主力用户"
     ],
     "unsuited_users": [
-      "明确需要独享静态住宅 IP 进行高风控账号隔离的专业跨境业务用户"
+      "需要独享静态住宅 IP 做跨境电商店铺隔离的专业业务用户"
     ],
     "official_sources": [
       {
@@ -64,8 +108,8 @@
         "client": "Clash Verge Rev / Shadowrocket",
         "method": "晚高峰 20:00–23:00 连续 7 日连通性与吞吐观察",
         "tool": "curl / 客户端内置探测",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥18 / 120GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录完整 5 档公开套餐规格（含首推 ¥89/年限时小包与 ¥18/120GB 基础月付）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开完整套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],
@@ -81,23 +125,78 @@
     "logo": "/favicon.svg",
     "website": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
     "promo_code": "JLY888",
-    "ranking_reason": "综合排名第二：同样主打跨境专线线路，折前 18 元/月提供 100GB 流量（折前约 ¥0.180/GB）。仅在标称流量池上比第一名光年梯少 20GB，与光年梯共同构成 18 元专线第一梯队，配合优惠码 JLY888 性价比极高。",
-    "description": "极连云在本期 6 家榜单中位列第 2，采用跨境专线架构，折前 18 元/月提供 100GB 流量，晚高峰与日常稳定性更有底气，与光年梯同属 18 元专线主力档，支持优惠码 JLY888。",
-    "positioning": "综合第 2 · 专线主力 · 18元/100GB",
+    "ranking_reason": "综合排名第二：同样主打跨境专线线路，套餐体系是六家里最完整的——既有首推的 96 元/年（每月 60GB，折合 ¥8/月、约 ¥0.133/GB）限时年付套餐，也有 18 元到 122 元（100GB–1TB）四档月付，还额外提供 399 元 600GB 不限时按量包，配合优惠码 JLY888 覆盖全部人群。",
+    "description": "极连云在本期 6 家榜单中位列第 2，采用跨境专线架构，套餐选择极其丰富：首推 96 元/年（每月 60GB）限时年付套餐，月付涵盖 18 元/100GB、32 元/200GB、60 元/500GB、122 元/1TB，并罕见提供 399 元 600GB 不限时套餐，支持优惠码 JLY888。",
+    "positioning": "综合第 2 · 跨境专线 · 首推 96元/年限时套餐 & 全梯度含不限时包",
     "packages": [
       {
+        "package_id": "jly-annual-60",
+        "name": "⭐ 限时年付套餐（首推）",
+        "billing_cycle": "annual",
+        "price_cny": 96,
+        "traffic_gb": 720,
+        "multiplier_note": "每月重置 60GB（全年共 720GB），折合仅 ¥8.00/月（约 ¥0.133/GB）",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "首推档位！比 50GB 年付每月多出 10GB 缓冲，配合优惠码 JLY888"
+      },
+      {
         "package_id": "jly-monthly-100",
-        "name": "专线基础月付套餐（折前价）",
+        "name": "基础套餐（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 18,
         "traffic_gb": 100,
-        "multiplier_note": "专线节点具体倍率以官网面板实时标注为准",
+        "multiplier_note": "折前约 ¥0.180/GB，适合首月月付试水验证本地晚高峰",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "跨境专线 · 可使用优惠码 JLY888；折前每 GB 约 ¥0.180"
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 JLY888"
+      },
+      {
+        "package_id": "jly-adv-200",
+        "name": "进阶套餐（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 32,
+        "traffic_gb": 200,
+        "multiplier_note": "折前约 ¥0.160/GB，性价比高于基础月付",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 JLY888"
+      },
+      {
+        "package_id": "jly-flag-500",
+        "name": "旗舰套餐（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 60,
+        "traffic_gb": 500,
+        "multiplier_note": "折前约 ¥0.120/GB，大流量 4K 影音与开发高性价比档",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 JLY888"
+      },
+      {
+        "package_id": "jly-vip-1024",
+        "name": "尊享套餐（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 122,
+        "traffic_gb": 1024,
+        "multiplier_note": "1TB/月，折前约 ¥0.119/GB，六家 1TB 档中单价最低",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "支持优惠码 JLY888"
+      },
+      {
+        "package_id": "jly-onetime-600",
+        "name": "不限时套餐（按量用完为止）",
+        "billing_cycle": "one_time",
+        "price_cny": 399,
+        "traffic_gb": 600,
+        "multiplier_note": "不限时间用完为止（约 ¥0.665/GB），适合重度备用防失联",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "跨境专线",
+        "notes": "一次性买断流量池，支持优惠码 JLY888"
       }
     ],
-    "traffic": "100 GB / 月（折前 ¥18）",
+    "traffic": "首推 ¥96/年(60GB/月) · 月付 ¥18/100GB 至 ¥122/1TB · 含 ¥399/600GB 不限时",
     "multiplier": "以官网实时面板为准",
     "routes": ["IEPL / IPLC 跨境专线", "BGP 多线入口"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
@@ -106,20 +205,20 @@
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "折前 18 元/月配 100GB 流量，折前单价 ¥0.180/GB，稳居六家性价比第二梯队最前列",
-      "与光年梯同处 18 元档位，方便不同宽带运营商用户做月付交叉对比测试",
-      "支持优惠码 JLY888，入手门槛低"
+      "首推限时年付套餐仅 96 元/年（每月 60GB），全年折算每 GB 仅 ¥0.133，比很多月付套餐便宜一大截",
+      "大流量档位定价极有诚意：500GB 仅 60 元、1TB 仅 122 元，在六家 500GB–1TB 区间具备绝对价格优势",
+      "六家中唯一列出不限时按量包（399 元 600GB 用完为止），适合需要长期备用线的用户"
     ],
     "limitations": [
-      "同等 18 元折前价下比光年梯少 20GB 标称月流量",
-      "独立晚高峰跨运营商实测记录仍在排期补充中"
+      "基础月付 18 元档为 100GB，比第一名光年梯同价位少 20GB",
+      "不限时包总价 399 元门槛较高，建议先月付体验稳定后再考虑大额套餐"
     ],
     "suitable_users": [
-      "月流量需求在 60GB–100GB 之间、预算控制在 20 元以内的常规主力用户",
-      "想在 18 元档对比两家本地宽带适配表现的用户"
+      "想用 96 元/年锁住每月 60GB 专线流量的长期稳定用户",
+      "每月用量在 200GB–1TB 的重度 4K 影音或开发者（60 元/500GB 与 122 元/1TB 极香）"
     ],
     "unsuited_users": [
-      "每月需要 300GB 以上重度 4K 视频或大文件下载的用户"
+      "只在 15 元档做超短周期单月试水的用户"
     ],
     "official_sources": [
       {
@@ -139,8 +238,8 @@
         "client": "Clash Verge Rev / v2rayNG",
         "method": "晚高峰 20:00–23:00 连续 7 日连通性与吞吐观察",
         "tool": "curl / 客户端内置探测",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥18 / 100GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录完整 6 档公开套餐规格（含首推 ¥96/年限时套餐与 ¥399/600GB 不限时包）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开完整套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],
@@ -156,43 +255,86 @@
     "logo": "/favicon.svg",
     "website": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
     "promo_code": "kl888",
-    "ranking_reason": "综合排名第三：切入 15 元低门槛档位，每月 50GB 流量（折前 ¥0.300/GB），在 15 元轻度入门与备用梯队中优先推荐，配合优惠码 kl888 适合轻度查资料或作为第二条备用订阅。",
-    "description": "快狸在本期 6 家榜单中位列第 3。折前月付 15 元含 50GB 流量，主打低总价入门与轻量化日常使用，适合平时以查资料、刷图文、写代码为主，或者想花很少预算配一条备用线的用户，支持优惠码 kl888。",
-    "positioning": "综合第 3 · 15元/50GB 轻度入门与首选备用",
+    "ranking_reason": "综合排名第三：常规中转梯队里的第一顺位。起步 15 元/50GB 门槛低，中档「灵狸」35 元给到 250GB（折前仅 ¥0.140/GB）是非常亮眼的甜点档，完整覆盖 50GB 到 1TB 五个级别，配合优惠码 kl888 适合作为中转首选或备用。",
+    "description": "快狸在本期 6 家榜单中位列第 3，属于常规中转定位。套餐涵盖基础 15 元/50GB、小狸 22 元/100GB、灵狸 35 元/250GB、夜狸 95 元/500GB、天狸 180 元/1TB，其中 35 元/250GB 的灵狸档位单价优势突出，支持优惠码 kl888。",
+    "positioning": "综合第 3 · 常规中转首选 · 15元起至1TB（灵狸 35元/250GB 甜点档）",
     "packages": [
       {
         "package_id": "kl-monthly-50",
-        "name": "基础月付套餐（折前价）",
+        "name": "基础套餐（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 15,
         "traffic_gb": 50,
-        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "multiplier_note": "折前 ¥0.300/GB，适合纯文字检索与轻度备用",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "可使用优惠码 kl888；折前每 GB 约 ¥0.300"
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kl888"
+      },
+      {
+        "package_id": "kl-xiaoli-100",
+        "name": "小狸（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 22,
+        "traffic_gb": 100,
+        "multiplier_note": "折前 ¥0.220/GB，日常百G档",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kl888"
+      },
+      {
+        "package_id": "kl-lingli-250",
+        "name": "灵狸（折前月付 · 性价比甜点）",
+        "billing_cycle": "monthly",
+        "price_cny": 35,
+        "traffic_gb": 250,
+        "multiplier_note": "折前仅 ¥0.140/GB，快狸全系单位流量最划算的一档",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kl888"
+      },
+      {
+        "package_id": "kl-yeli-500",
+        "name": "夜狸（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 95,
+        "traffic_gb": 500,
+        "multiplier_note": "折前 ¥0.190/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kl888"
+      },
+      {
+        "package_id": "kl-tianli-1024",
+        "name": "天狸（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 180,
+        "traffic_gb": 1024,
+        "multiplier_note": "1TB/月，折前约 ¥0.176/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kl888"
       }
     ],
-    "traffic": "50 GB / 月（折前 ¥15）",
+    "traffic": "月付 ¥15/50GB 起 · 灵狸 ¥35/250GB · 最高天狸 ¥180/1TB",
     "multiplier": "以官网实时面板为准",
-    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "routes": ["常规中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
     "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "折前月付仅 15 元，叠加优惠码 kl888 后总支出极低，拿来做备用气囊几乎无心理负担",
-      "50GB 刚好覆盖纯文字检索、邮件、AI 对话与轻度社交的整月消耗"
+      "15 元起售价低门槛，适合先花小钱测一遍本地宽带兼容性",
+      "「灵狸」35 元/250GB 单价下探至 ¥0.140/GB，是中流量段非常有竞争力的甜点套餐"
     ],
     "limitations": [
-      "折前每 GB 单价为 ¥0.300，如果经常看 1080P/4K 视频，50GB 很容易月中告急，不如加 3 元直接上光年梯或极连云"
+      "线路定位偏向常规中转，且 500GB（95 元）与 1TB（180 元）大流量档单价高于专线定位的极连云（60 元/500GB、122 元/1TB）"
     ],
     "suitable_users": [
-      "不怎么看长视频、只用来查文档、用 AI 或刷社交媒体的轻度用户",
-      "已有主力机场、想在 15 元档配一条备用线的用户"
+      "想在 15 元档低门槛试水或寻找 35 元/250GB 甜点中流量的用户"
     ],
     "unsuited_users": [
-      "每天刷 YouTube / Netflix 高清视频的重度影音用户"
+      "直接冲 500GB–1TB 档位且追求极致低单价的重度用户（同级极连云更划算）"
     ],
     "official_sources": [
       {
@@ -212,8 +354,8 @@
         "client": "Shadowrocket / Clash Verge Rev",
         "method": "移动端与桌面端日常切换稳定性观察",
         "tool": "curl / 客户端内置探测",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 50GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录完整 5 档公开套餐规格（基础至天狸 1TB）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开完整套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],
@@ -229,43 +371,86 @@
     "logo": "/favicon.svg",
     "website": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
     "promo_code": "sujie888",
-    "ranking_reason": "综合排名第四：与快狸同属 15 元/50GB 低门槛档位（折前 ¥0.300/GB），提供优惠码 sujie888，作为 15 元档的第二选择，适合本地宽带在快狸表现一般时的平行替代或双备用搭配。",
-    "description": "速界在本期 6 家榜单中位列第 4。折前 15 元/月提供 50GB 流量，与快狸构成 15 元轻量档的平行对照方案，支持优惠码 sujie888，适合低预算入门试错与轻度办公备份。",
-    "positioning": "综合第 4 · 15元/50GB 轻量平行备选",
+    "ranking_reason": "综合排名第四：与快狸同属 15 元/50GB 起步的常规中转梯队，完整提供基础（15元/50GB）、极速版（25元/130GB）、超速版（50元/260GB）、光速版（99元/550GB）与跃迁版（200元/1TB）五档，阶梯规整，适合作为快狸之外的平行备选，支持优惠码 sujie888。",
+    "description": "速界在本期 6 家榜单中位列第 4，常规中转定位。套餐涵盖 15 元/50GB 基础版、25 元/130GB 极速版、50 元/260GB 超速版、99 元/550GB 光速版与 200 元/1TB 跃迁版，支持优惠码 sujie888。",
+    "positioning": "综合第 4 · 常规中转备选 · 15元/50GB 起至 200元/1TB 跃迁版",
     "packages": [
       {
         "package_id": "sj-monthly-50",
-        "name": "基础月付套餐（折前价）",
+        "name": "基础套餐（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 15,
         "traffic_gb": 50,
-        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "multiplier_note": "折前 ¥0.300/GB，低门槛试水档",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "可使用优惠码 sujie888；折前每 GB 约 ¥0.300"
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 sujie888"
+      },
+      {
+        "package_id": "sj-jisu-130",
+        "name": "极速版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 25,
+        "traffic_gb": 130,
+        "multiplier_note": "折前约 ¥0.192/GB，比 25 元/100GB 边缘节点多给 30GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 sujie888"
+      },
+      {
+        "package_id": "sj-chaosu-260",
+        "name": "超速版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 50,
+        "traffic_gb": 260,
+        "multiplier_note": "折前约 ¥0.192/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 sujie888"
+      },
+      {
+        "package_id": "sj-guangsu-550",
+        "name": "光速版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 99,
+        "traffic_gb": 550,
+        "multiplier_note": "折前约 ¥0.180/GB，速界全系单位单价最低档",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 sujie888"
+      },
+      {
+        "package_id": "sj-yueqian-1024",
+        "name": "跃迁版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 200,
+        "traffic_gb": 1024,
+        "multiplier_note": "1TB/月，折前约 ¥0.195/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 sujie888"
       }
     ],
-    "traffic": "50 GB / 月（折前 ¥15）",
+    "traffic": "月付 ¥15/50GB 起 · 极速版 ¥25/130GB · 最高跃迁版 ¥200/1TB",
     "multiplier": "以官网实时面板为准",
-    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "routes": ["常规中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
     "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "15 元低起售价配合优惠码 sujie888，试错成本低",
-      "与快狸同档位形成交叉备选，不同省份宽带可按实测连通性择优留存"
+      "15 元起售价低，且 25 元极速版给到 130GB，阶梯设计平滑",
+      "与快狸形成常规中转双线对照，适合作为主力专线之外的备用订阅"
     ],
     "limitations": [
-      "50GB 月流量偏紧凑，折前单位流量成本 ¥0.300/GB 高于 18 元档的 100GB–120GB 套餐"
+      "全系中大流量单价在 ¥0.180–¥0.195/GB 区间，整体单价高于第一名光年梯、第二名极连云与快狸灵狸档"
     ],
     "suitable_users": [
-      "轻度查资料、收发邮件、偶发使用的个人用户",
-      "需要低成本备用订阅的理性用户"
+      "想在 15–25 元档找一条常规中转备用线的用户"
     ],
     "unsuited_users": [
-      "高频观看 4K 流媒体或经常拉取大体积镜像的开发者"
+      "追求大流量低单价的重度用户（200 元/1TB 比极连云 122 元/1TB 贵出较多）"
     ],
     "official_sources": [
       {
@@ -285,8 +470,8 @@
         "client": "Clash Verge Rev / Shadowrocket",
         "method": "晚高峰连通性与客户端订阅刷新测试",
         "tool": "curl / 客户端内置探测",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 50GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录完整 5 档公开套餐规格（基础至跃迁版 1TB）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开完整套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],
@@ -302,42 +487,43 @@
     "logo": "/favicon.svg",
     "website": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
     "promo_code": "xk808",
-    "ranking_reason": "综合排名第五：折前 25 元/月给到 100GB 流量（折前 ¥0.250/GB），虽然总流量够主力用，但起售价是六家中最高的（比同为 100GB 的极连云高出 7 元），因此对预算敏感型用户优先级靠后，更适合愿意提高预算做横向体验或用优惠码 xk808 折后尝试的用户。",
-    "description": "边缘节点在本期 6 家榜单中位列第 5。折前月付 25 元提供 100GB 流量，定价处于六家中的高位档，支持优惠码 xk808，适合预算相对宽裕、想重点对比不同服务商晚高峰质量的用户。",
-    "positioning": "综合第 5 · 25元/100GB 中高价位进阶档",
+    "ranking_reason": "综合排名第五：当前仅公开基础套餐 25 元/月（100GB，折前 ¥0.250/GB）。相比前四家不仅起售价最高（比 18 元专线档光年梯、极连云贵 7 元），且缺少多档位梯度与年付小包选择，因此综合顺位排在第五，更适合想用优惠码 xk808 做横向对比体验的用户。",
+    "description": "边缘节点在本期 6 家榜单中位列第 5。折前基础套餐为 25 元/月含 100GB 流量，定价处于六家起售高位且套餐形态较为单一，支持优惠码 xk808。",
+    "positioning": "综合第 5 · 常规中转 · 25元/100GB 单档起售",
     "packages": [
       {
         "package_id": "byjd-monthly-100",
-        "name": "基础月付套餐（折前价）",
+        "name": "基础套餐（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 25,
         "traffic_gb": 100,
-        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "multiplier_note": "折前 ¥0.250/GB，具体节点倍率以官网面板为准",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "可使用优惠码 xk808；折前每 GB 约 ¥0.250"
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 xk808"
       }
     ],
-    "traffic": "100 GB / 月（折前 ¥25）",
+    "traffic": "基础套餐 ¥25 / 100GB / 月",
     "multiplier": "以官网实时面板为准",
-    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "routes": ["常规中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
     "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "100GB 月流量足以支撑日常办公与常规视频播放",
-      "支持优惠码 xk808，可有效拉低 25 元折前起售价"
+      "起步即 100GB 流量，满足基本主力门槛",
+      "支持优惠码 xk808，可拉低 25 元折前起售价"
     ],
     "limitations": [
-      "折前 25 元/月是六家最高起售价，在同等 100GB 规格下比极连云贵 7 元，纯账面性价比不占优"
+      "折前 25 元起售为六家最高，同等 100GB 规格下比 18 元专线的极连云贵 7 元、比 18 元/120GB 的光年梯更是少流量又更贵",
+      "缺少低价小包、年付小包与多档大流量梯队"
     ],
     "suitable_users": [
-      "预算在 25 元上下、不介意为体验差异多付几元钱做横向验证的进阶用户"
+      "预算在 25 元档、愿意用优惠码 xk808 横向多试一家节点质量的用户"
     ],
     "unsuited_users": [
-      "预算卡死在 15–18 元内、极度追求低单价的用户"
+      "看重性价比与多档位灵活切换的大多数普通用户"
     ],
     "official_sources": [
       {
@@ -357,8 +543,8 @@
         "client": "Clash Verge Rev / Mihomo",
         "method": "晚高峰延迟方差与丢包对比测试",
         "tool": "mtr / curl",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥25 / 100GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录基础公开套餐（¥25 / 100GB）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],
@@ -374,43 +560,87 @@
     "logo": "/favicon.svg",
     "website": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
     "promo_code": "kxy80",
-    "ranking_reason": "综合排名第六：折前 15 元/月提供 60GB 流量（折前 ¥0.250/GB），在 15 元档里比 50GB 多出 10GB 空间，配合优惠码 kxy80 适合作为低预算备选池的补充位；因综合推荐顺位靠后排在第六，建议按本地网络实测体验按需挑选。",
-    "description": "可信云在本期 6 家榜单中位列第 6。折前 15 元/月包含 60GB 流量，在同为 15 元的基础门槛里多出 10GB 缓冲空间，支持优惠码 kxy80，适合作为低价入门梯队的补充对照。",
-    "positioning": "综合第 6 · 15元/60GB 低价补充位",
+    "ranking_reason": "综合排名第六：常规中转梯队的补充备选位。虽然完整提供了 15 元/60GB 月付小包、25 元/150GB 基础版、50 元/300GB 标准版、100 元/600GB 专业版与 200 元/1.2TB 旗舰版（中大档统一约 ¥0.167/GB），但缺乏专线底座与超低价年付小包，因此按综合推荐顺位排在第六。",
+    "description": "可信云在本期 6 家榜单中位列第 6，常规中转定位。套餐涵盖 15 元/60GB 月付小包、25 元/150GB 基础版、50 元/300GB 标准版、100 元/600GB 专业版至 200 元/1.2TB 旗舰版，中大流量档折前单价统一约 ¥0.167/GB，支持优惠码 kxy80。",
+    "positioning": "综合第 6 · 常规中转补充位 · 15元/60GB 起至 200元/1.2TB",
     "packages": [
       {
         "package_id": "kxy-monthly-60",
-        "name": "基础月付套餐（折前价）",
+        "name": "月付小包（折前月付）",
         "billing_cycle": "monthly",
         "price_cny": 15,
         "traffic_gb": 60,
-        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "multiplier_note": "折前 ¥0.250/GB，15 元档比 50GB 多 10GB 缓冲",
         "device_limit": "以官网套餐说明为准",
-        "speed_limit": "以官网套餐说明为准",
-        "notes": "可使用优惠码 kxy80；折前每 GB 约 ¥0.250"
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kxy80"
+      },
+      {
+        "package_id": "kxy-basic-150",
+        "name": "基础版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 25,
+        "traffic_gb": 150,
+        "multiplier_note": "折前约 ¥0.167/GB，25 元档流量给得较足",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kxy80"
+      },
+      {
+        "package_id": "kxy-std-300",
+        "name": "标准版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 50,
+        "traffic_gb": 300,
+        "multiplier_note": "折前约 ¥0.167/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kxy80"
+      },
+      {
+        "package_id": "kxy-pro-600",
+        "name": "专业版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 100,
+        "traffic_gb": 600,
+        "multiplier_note": "折前约 ¥0.167/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kxy80"
+      },
+      {
+        "package_id": "kxy-flag-1200",
+        "name": "旗舰版（折前月付）",
+        "billing_cycle": "monthly",
+        "price_cny": 200,
+        "traffic_gb": 1200,
+        "multiplier_note": "1.2TB/月，折前约 ¥0.167/GB",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "常规中转",
+        "notes": "支持优惠码 kxy80"
       }
     ],
-    "traffic": "60 GB / 月（折前 ¥15）",
+    "traffic": "月付 ¥15/60GB 起 · 基础版 ¥25/150GB · 最高旗舰版 ¥200/1.2TB",
     "multiplier": "以官网实时面板为准",
-    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "routes": ["常规中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
     "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
     "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
     "AI_support": "具体解锁与落地状态建议首月月付实测核验",
     "streaming_support": "具体解锁状态建议首月月付实测核验",
     "advantages": [
-      "15 元起售价下给到 60GB，比同价位 50GB 多出 20% 流量余量",
-      "支持优惠码 kxy80，适合低成本试错"
+      "15 元小包给到 60GB，25 元基础版给到 150GB，阶梯比例非常工整",
+      "最高档给到 1.2TB（200 元），支持优惠码 kxy80"
     ],
     "limitations": [
-      "60GB 依然偏向轻中度使用，重度用户加 3 元即可跳档至 100GB–120GB 的第一、第二名",
-      "综合推荐优先级排在第六，建议作为补充备选而非唯一依赖"
+      "无跨境专线优势、无 89–96 元级别的超低价年付小包，中大流量档位单价也逊于极连云（60 元/500GB、122 元/1TB）",
+      "综合推荐顺位排在第六，更适合作为常规备选池补充"
     ],
     "suitable_users": [
-      "预算严格控制在 15 元档、又希望比 50GB 多一点缓冲流量的轻中度用户"
+      "想在 15 元档多拿 10GB 或在 25 元档拿 150GB 的常规中转补充用户"
     ],
     "unsuited_users": [
-      "需要大流量主力套餐的高频视频与下载用户"
+      "优先追求跨境专线与极致年付性价比的主力用户（建议直接看第一、第二名）"
     ],
     "official_sources": [
       {
@@ -430,8 +660,8 @@
         "client": "Clash Verge Rev / v2rayNG",
         "method": "晚高峰连通性与订阅更新测试",
         "tool": "curl / 客户端内置探测",
-        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 60GB）；独立实测记录排期补充，绝不虚构测速数字",
-        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "result_summary": "已收录完整 5 档公开套餐规格（15 元小包至 200 元 1.2TB 旗舰版）；独立测速排期补充，绝不虚构测速数字",
+        "limitations": "当前测评基于公开完整套餐账本与线路定位，不含虚构测速",
         "status": "pending"
       }
     ],

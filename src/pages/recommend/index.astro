@@ -70,8 +70,9 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
           <label for="f-cycle">套餐周期</label>
           <select id="f-cycle">
             <option value="">全部周期</option>
-            <option value="monthly">月付</option>
-            <option value="one_time">按量不限时</option>
+            <option value="annual">限时年付小包</option>
+            <option value="monthly">月付套餐</option>
+            <option value="one_time">不限时按量包</option>
           </select>
         </div>
       </div>
@@ -79,18 +80,22 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
       <div class="rec-grid" id="rec-brand-grid">
         {brands.map((b) => {
           const cycles = b.packages.map((p) => p.billing_cycle).join(' ');
-          const pkg = b.packages[0];
-          const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : null;
+          const isDedicated = b.routes.some((r) => r.includes('专线'));
           return (
             <article
               class="panel panel--interactive rec-card"
-              data-text={`${b.brand_name} ${b.promo_code || ''} ${b.positioning} ${b.description} ${b.routes.join(' ')} ${b.protocols.join(' ')}`.toLowerCase()}
+              data-text={`${b.brand_name} ${b.promo_code || ''} ${b.positioning} ${b.description} ${b.routes.join(' ')} ${b.packages.map((p) => p.name).join(' ')}`.toLowerCase()}
               data-routes={b.routes.join(' ').toLowerCase()}
               data-protos={b.protocols.join(' ').toLowerCase()}
               data-cycles={cycles}
             >
               <div class="rec-top">
-                <span class="mono muted-sm">综合排名 #{b.recommendation_priority}</span>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="mono muted-sm">综合排名 #{b.recommendation_priority}</span>
+                  <span class:list={['badge', isDedicated ? 'badge--forest' : 'badge--jade']}>
+                    {isDedicated ? '跨境专线' : '常规中转'}
+                  </span>
+                </div>
                 {b.promo_code ? (
                   <span class="badge badge--copper mono">优惠码：{b.promo_code}</span>
                 ) : (
@@ -100,17 +105,40 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
               <h3><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h3>
               <p class="rec-pos">{b.positioning}</p>
               <p class="rec-desc">{b.ranking_reason || b.description}</p>
+
+              <div class="pkg-mini-box">
+                <div class="mono pkg-mini-title">完整套餐一览（折前公开价 · 共 {b.packages.length} 档）</div>
+                <ul class="pkg-mini-list">
+                  {b.packages.map((p) => {
+                    const cycleLabel = p.billing_cycle === 'annual' ? '年' : p.billing_cycle === 'one_time' ? '不限时' : '月';
+                    const gbLabel =
+                      p.billing_cycle === 'annual' && p.traffic_gb
+                        ? `每月${Math.round(p.traffic_gb / 12)}G`
+                        : p.traffic_gb
+                          ? p.traffic_gb >= 1024
+                            ? `${(p.traffic_gb / 1024).toFixed(p.traffic_gb % 1024 === 0 ? 0 : 1)}T`
+                            : `${p.traffic_gb}G`
+                          : '以官网为准';
+                    return (
+                      <li class:list={[{ 'is-featured-pkg': p.name.includes('首推') }]}>
+                        <span class="pkg-name">{p.name.replace('（折前月付）', '')}</span>
+                        <span class="mono pkg-val">¥{p.price_cny ?? '-'} / {cycleLabel} · {gbLabel}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
               <dl class="rec-specs">
-                <div><dt>折前套餐</dt><dd class="mono">{b.traffic}{unit ? `（约 ¥${unit}/GB）` : ''}</dd></div>
                 <div><dt>专属优惠码</dt><dd class="mono"><strong>{b.promo_code || '无'}</strong></dd></div>
                 <div><dt>设备兼容</dt><dd>{b.device_support.join(' / ')}</dd></div>
-                <div><dt>商业披露</dt><dd>合作推广（建议首月月付试水）</dd></div>
+                <div><dt>商业披露</dt><dd>合作推广（建议先按月验证本地晚高峰）</dd></div>
               </dl>
               <div class="rec-foot">
                 {b.website && (
                   <a href={b.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--copper">前往 {b.brand_name} 官网 ↗</a>
                 )}
-                <a href={`/brands/${b.brand_slug}/`} class="btn btn--primary">查看独立档案</a>
+                <a href={`/brands/${b.brand_slug}/`} class="btn btn--primary">机场详细测评</a>
               </div>
             </article>
           );
@@ -226,7 +254,19 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
   .rec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .rec-card h3 { font-size: 20px; margin: 0 0 6px; }
   .rec-pos { font-size: 13.5px; color: var(--copper-dark); font-weight: 600; margin: 0 0 8px; }
-  .rec-desc { font-size: 14px; color: var(--graphite); margin: 0 0 14px; }
+  .rec-desc { font-size: 14px; color: var(--graphite); margin: 0 0 12px; }
+  .pkg-mini-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .pkg-mini-title { font-size: 11px; color: var(--forest); font-weight: 700; margin-bottom: 6px; }
+  .pkg-mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+  .pkg-mini-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 3px; }
+  .pkg-mini-list li.is-featured-pkg { background: var(--copper-soft); font-weight: 700; color: #6B3E17; }
+  .pkg-val { color: var(--forest); white-space: nowrap; font-size: 12px; }
   .rec-specs {
     margin: 0 0 16px;
     padding: 12px 0;
