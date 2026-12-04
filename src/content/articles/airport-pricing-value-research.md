@@ -71,14 +71,16 @@ featured: true
 
 市面上很多评测喜欢拿“叠加限时优惠码后的首月价”做横评，这其实挺误导人的。优惠码能帮你首单省几块钱，但你每个月续费时面对的锚点是**折前原价**。下面我们把 2026 年入榜的 6 家核心机场全部按折前月付原价摊开，一分钱不藏：
 
-| 排名 | 品牌名称 | 折前月价 | 月流量 | 折前单价算式 | 专属优惠码 | 官网入口与站内档案 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 第 1 名 | **光年梯** | ¥18 / 月 | 120 GB | `18 ÷ 120 = ¥0.150 / GB` | `GNT80` | [光年梯官网](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · [档案页](/brands/guangnianti/) |
-| 第 2 名 | **极连云** | ¥18 / 月 | 100 GB | `18 ÷ 100 = ¥0.180 / GB` | `JLY888` | [极连云官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [档案页](/brands/jilianyun/) |
-| 第 3 名 | **快狸** | ¥15 / 月 | 50 GB | `15 ÷ 50 = ¥0.300 / GB` | `kl888` | [快狸官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [档案页](/brands/kuaili/) |
-| 第 4 名 | **速界** | ¥15 / 月 | 50 GB | `15 ÷ 50 = ¥0.300 / GB` | `sujie888` | [速界官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [档案页](/brands/sujie/) |
-| 第 5 名 | **边缘节点** | ¥25 / 月 | 100 GB | `25 ÷ 100 = ¥0.250 / GB` | `xk808` | [边缘节点官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · [档案页](/brands/bianyuanjiedian/) |
-| 第 6 名 | **可信云** | ¥15 / 月 | 60 GB | `15 ÷ 60 = ¥0.250 / GB` | `kxy80` | [可信云官网](https://everett7623.kosingaff.com/#/?code=4PQnpXx6) · [档案页](/brands/kexinyun/) |
+| 排名 | 品牌名称 | 线路档位 | 折前月价 | 月流量 | 折前单价算式 | 专属优惠码 | 官网入口与站内档案 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 第 1 名 | **光年梯** | **跨境专线** | ¥18 / 月 | 120 GB | `18 ÷ 120 = ¥0.150 / GB` | `GNT80` | [光年梯官网](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · [档案页](/brands/guangnianti/) |
+| 第 2 名 | **极连云** | **跨境专线** | ¥18 / 月 | 100 GB | `18 ÷ 100 = ¥0.180 / GB` | `JLY888` | [极连云官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [档案页](/brands/jilianyun/) |
+| 第 3 名 | **快狸** | 常规中转 | ¥15 / 月 | 50 GB | `15 ÷ 50 = ¥0.300 / GB` | `kl888` | [快狸官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [档案页](/brands/kuaili/) |
+| 第 4 名 | **速界** | 常规中转 | ¥15 / 月 | 50 GB | `15 ÷ 50 = ¥0.300 / GB` | `sujie888` | [速界官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [档案页](/brands/sujie/) |
+| 第 5 名 | **边缘节点** | 常规中转 | ¥25 / 月 | 100 GB | `25 ÷ 100 = ¥0.250 / GB` | `xk808` | [边缘节点官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · [档案页](/brands/bianyuanjiedian/) |
+| 第 6 名 | **可信云** | 常规中转 | ¥15 / 月 | 60 GB | `15 ÷ 60 = ¥0.250 / GB` | `kxy80` | [可信云官网](https://everett7623.kosingaff.com/#/?code=4PQnpXx6) · [档案页](/brands/kexinyun/) |
+
+注意这张表里最硬的梯度差异：**排在第一、第二的光年梯和极连云都是跨境专线线路**，同时单价还是六家里最低的（¥0.150/GB 和 ¥0.180/GB）；也就是说多掏 3 块钱，你换来的不只是流量翻倍，连底层线路规格也从常规中转升到了专线。
 
 把这六行数字放在一起看，价格结构其实一眼就透了：全场一共就三个月费台阶——**15 元档、18 元档、25 元档**；流量分布在 **50GB、60GB、100GB、120GB** 四个刻度；折前单价从最低的 **¥0.150/GB** 跨到最高的 **¥0.300/GB**，刚好差出一倍。
 

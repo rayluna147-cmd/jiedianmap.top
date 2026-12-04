@@ -50,6 +50,7 @@ const breadcrumbs = [{ label: '机场排行榜', href: '/ranking/' }];
             <tr>
               <th>综合排名</th>
               <th>机场品牌</th>
+              <th>线路定位</th>
               <th>折前月付</th>
               <th>月流量</th>
               <th>折前单价</th>
@@ -62,15 +63,21 @@ const breadcrumbs = [{ label: '机场排行榜', href: '/ranking/' }];
             {brands.map((b) => {
               const pkg = b.packages[0];
               const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : '-';
+              const isDedicated = b.routes.some((r) => r.includes('专线'));
               return (
                 <tr>
                   <td class="mono"><strong>TOP #{b.recommendation_priority}</strong></td>
                   <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
+                  <td>
+                    <span class:list={['badge', isDedicated ? 'badge--forest' : 'badge--jade']}>
+                      {isDedicated ? 'IEPL / IPLC 专线' : '常规中转'}
+                    </span>
+                  </td>
                   <td class="mono">{pkg?.price_cny ? `¥${pkg.price_cny}` : '-'}</td>
                   <td class="mono">{pkg?.traffic_gb ? `${pkg.traffic_gb} GB` : '-'}</td>
                   <td class="mono">{unit !== '-' ? `¥${unit}/GB` : '-'}</td>
                   <td><span class="badge badge--copper mono">{b.promo_code || '-'}</span></td>
-                  <td style="max-width:340px;font-size:13px;">{b.ranking_reason || b.positioning}</td>
+                  <td style="max-width:320px;font-size:13px;">{b.ranking_reason || b.positioning}</td>
                   <td style="white-space:nowrap;">
                     <a href={`/brands/${b.brand_slug}/`} class="card-link">档案</a>
                     {b.website && (
