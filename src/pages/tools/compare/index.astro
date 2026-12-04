@@ -37,11 +37,11 @@ const breadcrumbs = [
         {[1, 2, 3].map((n) => (
           <div class="panel cmp-col">
             <h3 class="mono">方案 0{n}</h3>
-            <label><span>名称</span><input type="text" data-k="name" data-idx={n} value={n === 1 ? '候选方案 A（中转月付）' : n === 2 ? '候选方案 B（专线月付）' : '候选方案 C（按量备用）'} /></label>
-            <label><span>价格（元）</span><input type="number" data-k="price" data-idx={n} value={n === 1 ? 20 : n === 2 ? 48 : 30} min="1" /></label>
-            <label><span>标称流量（GB）</span><input type="number" data-k="gb" data-idx={n} value={n === 1 ? 200 : n === 2 ? 150 : 100} min="1" /></label>
-            <label><span>平均倍率</span><input type="number" data-k="mult" data-idx={n} value={n === 1 ? 1 : n === 2 ? 1.5 : 1} min="0.1" step="0.1" /></label>
-            <label><span>线路备注</span><input type="text" data-k="route" data-idx={n} value={n === 1 ? 'BGP 中转' : n === 2 ? 'IEPL 专线' : '中转/直连混合'} /></label>
+            <label><span>名称</span><input type="text" data-k="name" data-idx={n} value={n === 1 ? '#1 光年梯 (GNT80)' : n === 2 ? '#2 极连云 (JLY888)' : '#3 快狸 (kl888)'} /></label>
+            <label><span>折前价格（元）</span><input type="number" data-k="price" data-idx={n} value={n === 1 ? 18 : n === 2 ? 18 : 15} min="1" /></label>
+            <label><span>月流量（GB）</span><input type="number" data-k="gb" data-idx={n} value={n === 1 ? 120 : n === 2 ? 100 : 50} min="1" /></label>
+            <label><span>平均倍率</span><input type="number" data-k="mult" data-idx={n} value="1" min="0.1" step="0.1" /></label>
+            <label><span>定位备注</span><input type="text" data-k="route" data-idx={n} value={n === 1 ? '18元高流量主力' : n === 2 ? '18元均衡主力' : '15元低门槛入门/备用'} /></label>
           </div>
         ))}
       </div>
@@ -76,25 +76,31 @@ const breadcrumbs = [
         <table class="data-table">
           <thead>
             <tr>
-              <th>品牌档案</th>
-              <th>定位</th>
-              <th>线路资料</th>
-              <th>协议支持</th>
-              <th>AI 支持</th>
-              <th>状态</th>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>折前月付</th>
+              <th>月流量</th>
+              <th>折前单价</th>
+              <th>优惠码</th>
+              <th>官网</th>
             </tr>
           </thead>
           <tbody>
-            {brands.map((b) => (
-              <tr>
-                <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
-                <td>{b.positioning}</td>
-                <td>{b.routes.join(' / ')}</td>
-                <td>{b.protocols.join(' / ')}</td>
-                <td>{b.AI_support}</td>
-                <td><span class="badge badge--warn">{b.review_status === 'pending_import' ? '待导入' : b.review_status}</span></td>
-              </tr>
-            ))}
+            {brands.map((b) => {
+              const pkg = b.packages[0];
+              const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : '-';
+              return (
+                <tr>
+                  <td class="mono"><strong>#{b.recommendation_priority}</strong></td>
+                  <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
+                  <td class="mono">{pkg?.price_cny ? `¥${pkg.price_cny}` : '-'}</td>
+                  <td class="mono">{pkg?.traffic_gb ? `${pkg.traffic_gb} GB` : '-'}</td>
+                  <td class="mono">{unit !== '-' ? `¥${unit}/GB` : '-'}</td>
+                  <td><span class="badge badge--copper mono">{b.promo_code || '-'}</span></td>
+                  <td>{b.website ? <a href={b.website} target="_blank" rel="noopener noreferrer nofollow sponsored">直达 ↗</a> : '-'}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

@@ -1,26 +1,8 @@
 [
-  {
-    "brand_id": "brand-slot-01",
-    "package_id": "slot-01-pkg-monthly",
-    "date": "2026-12-04",
-    "price_cny": null,
-    "traffic_gb": null,
-    "change_note": "初始化档案槽位，等待导入真实公开价格"
-  },
-  {
-    "brand_id": "brand-slot-02",
-    "package_id": "slot-02-pkg-monthly",
-    "date": "2026-12-04",
-    "price_cny": null,
-    "traffic_gb": null,
-    "change_note": "初始化档案槽位，等待导入真实公开价格"
-  },
-  {
-    "brand_id": "brand-slot-03",
-    "package_id": "slot-03-pkg-monthly",
-    "date": "2026-12-04",
-    "price_cny": null,
-    "traffic_gb": null,
-    "change_note": "初始化档案槽位，等待导入真实公开价格"
-  }
+  { "brand_id": "brand-guangnianti", "package_id": "gnt-monthly-120", "date": "2026-12-04", "price_cny": 18, "traffic_gb": 120, "change_note": "首批导入：折前 ¥18 / 120GB，优惠码 GNT80" },
+  { "brand_id": "brand-jilianyun", "package_id": "jly-monthly-100", "date": "2026-12-04", "price_cny": 18, "traffic_gb": 100, "change_note": "首批导入：折前 ¥18 / 100GB，优惠码 JLY888" },
+  { "brand_id": "brand-kuaili", "package_id": "kl-monthly-50", "date": "2026-12-04", "price_cny": 15, "traffic_gb": 50, "change_note": "首批导入：折前 ¥15 / 50GB，优惠码 kl888" },
+  { "brand_id": "brand-sujie", "package_id": "sj-monthly-50", "date": "2026-12-04", "price_cny": 15, "traffic_gb": 50, "change_note": "首批导入：折前 ¥15 / 50GB，优惠码 sujie888" },
+  { "brand_id": "brand-bianyuanjiedian", "package_id": "byjd-monthly-100", "date": "2026-12-04", "price_cny": 25, "traffic_gb": 100, "change_note": "首批导入：折前 ¥25 / 100GB，优惠码 xk808" },
+  { "brand_id": "brand-kexinyun", "package_id": "kxy-monthly-60", "date": "2026-12-04", "price_cny": 15, "traffic_gb": 60, "change_note": "首批导入：折前 ¥15 / 60GB，优惠码 kxy80" }
 ]

@@ -37,22 +37,31 @@ const breadcrumbs = [
       <Breadcrumb items={breadcrumbs} />
       <div class="brand-head">
         <div>
-          <div class="eyebrow">BRAND PROFILE // {brand.brand_id}</div>
+          <div class="eyebrow">BRAND PROFILE // TOP #{brand.recommendation_priority} · {brand.brand_id}</div>
           <h1>{brand.brand_name}</h1>
           <p class="pos">{brand.positioning}</p>
         </div>
         <div class="status-badges">
-          <span class="badge badge--warn">
-            评测状态：{brand.review_status === 'pending_import' ? '待导入真实资料' : brand.review_status}
-          </span>
-          <span class="badge">
-            商业披露：{brand.commercial_status === 'pending_verification' ? '待核验' : brand.commercial_status}
-          </span>
+          {brand.promo_code && (
+            <button type="button" class="badge badge--copper mono copy-code-btn" data-code={brand.promo_code} style="cursor:pointer;">
+              优惠码：{brand.promo_code}（点击复制）
+            </button>
+          )}
           <span class="badge badge--jade mono">最近核验：{brand.last_verified}</span>
+          {brand.website && (
+            <a href={brand.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--copper">
+              前往 {brand.brand_name} 官网 ↗
+            </a>
+          )}
         </div>
       </div>
 
       <p class="lead">{brand.description}</p>
+      {brand.ranking_reason && (
+        <div style="margin-top:16px;padding:14px 18px;background:var(--surface);border-left:4px solid var(--forest);border-radius:0 6px 6px 0;font-size:14.5px;">
+          <strong>为什么排在第 {brand.recommendation_priority} 名：</strong>{brand.ranking_reason}
+        </div>
+      )}
     </div>
   </section>
 
@@ -180,6 +189,23 @@ const breadcrumbs = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-code-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.code || '';
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const old = btn.textContent;
+        btn.textContent = `已复制优惠码：${code}`;
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      } catch {
+        window.prompt('请手动复制优惠码：', code);
+      }
+    });
+  });
+</script>
 
 <style>
   .brand-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }

@@ -39,6 +39,8 @@ export interface BrandProfile {
   brand_slug: string;
   logo: string;
   website: string;
+  promo_code?: string;
+  ranking_reason?: string;
   description: string;
   positioning: string;
   packages: BrandPackage[];

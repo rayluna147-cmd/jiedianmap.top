@@ -38,29 +38,39 @@ const breadcrumbs = [{ label: '机场品牌数据库', href: '/brands/' }];
   <section class="section section--alt">
     <div class="container">
       <div class="brands-grid" id="brands-list">
-        {brands.map((b) => (
-          <article
-            class="panel panel--interactive brand-item"
-            data-hay={`${b.brand_name} ${b.brand_id} ${b.positioning} ${b.routes.join(' ')} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
-          >
-            <div class="top-row">
-              <span class="mono muted-sm">{b.brand_id}</span>
-              <span class="badge badge--warn">{b.review_status === 'pending_import' ? '待导入真实资料' : b.review_status}</span>
-            </div>
-            <h2><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h2>
-            <p class="pos">{b.positioning}</p>
-            <p class="desc">{b.description}</p>
-            <div class="kv">
-              <span><strong>线路：</strong>{b.routes.join(' / ')}</span>
-              <span><strong>协议：</strong>{b.protocols.join(' / ')}</span>
-              <span><strong>最近核验：</strong><span class="mono">{b.last_verified}</span></span>
-            </div>
-            <div class="actions">
-              <a href={`/brands/${b.brand_slug}/`} class="card-link">查看完整品牌档案 →</a>
-              <a href="/tools/compare/" class="muted-link">套餐对比</a>
-            </div>
-          </article>
-        ))}
+        {brands.map((b) => {
+          const pkg = b.packages[0];
+          const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : null;
+          return (
+            <article
+              class="panel panel--interactive brand-item"
+              data-hay={`${b.brand_name} ${b.promo_code || ''} ${b.brand_id} ${b.positioning} ${b.routes.join(' ')} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
+            >
+              <div class="top-row">
+                <span class="mono muted-sm">TOP #{b.recommendation_priority} · {b.brand_slug}</span>
+                {b.promo_code ? (
+                  <span class="badge badge--copper mono">优惠码：{b.promo_code}</span>
+                ) : (
+                  <span class="badge badge--jade">已核验</span>
+                )}
+              </div>
+              <h2><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h2>
+              <p class="pos">{b.positioning}</p>
+              <p class="desc">{b.ranking_reason || b.description}</p>
+              <div class="kv">
+                <span><strong>折前套餐：</strong><span class="mono">{b.traffic}{unit ? `（约 ¥${unit}/GB）` : ''}</span></span>
+                <span><strong>优惠码：</strong><span class="mono">{b.promo_code || '暂无'}</span></span>
+                <span><strong>最近核验：</strong><span class="mono">{b.last_verified}</span></span>
+              </div>
+              <div class="actions">
+                <a href={`/brands/${b.brand_slug}/`} class="card-link">查看完整档案 →</a>
+                {b.website && (
+                  <a href={b.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="card-link" style="color:var(--copper-dark);">官网直达 ↗</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

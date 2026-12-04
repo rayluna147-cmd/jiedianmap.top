@@ -48,29 +48,41 @@ const breadcrumbs = [{ label: '机场排行榜', href: '/ranking/' }];
         <table class="data-table">
           <thead>
             <tr>
-              <th>推荐顺位</th>
-              <th>品牌档案</th>
-              <th>定位方向</th>
-              <th>线路资料</th>
-              <th>协议支持</th>
-              <th>商业状态</th>
-              <th>评测状态</th>
+              <th>综合排名</th>
+              <th>机场品牌</th>
+              <th>折前月付</th>
+              <th>月流量</th>
+              <th>折前单价</th>
+              <th>专属优惠码</th>
+              <th>排名核心原因</th>
               <th>操作</th>
             </tr>
           </thead>
           <tbody>
-            {brands.map((b) => (
-              <tr>
-                <td class="mono"><strong>#{String(b.recommendation_priority).padStart(2, '0')}</strong></td>
-                <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
-                <td>{b.positioning}</td>
-                <td>{b.routes.join(' / ')}</td>
-                <td>{b.protocols.join(' / ')}</td>
-                <td><span class="badge">{b.commercial_status === 'pending_verification' ? '待确认' : b.commercial_status}</span></td>
-                <td><span class="badge badge--warn">{b.review_status === 'pending_import' ? '待导入资料' : b.review_status}</span></td>
-                <td><a href={`/brands/${b.brand_slug}/`} class="card-link">档案详情 →</a></td>
-              </tr>
-            ))}
+            {brands.map((b) => {
+              const pkg = b.packages[0];
+              const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : '-';
+              return (
+                <tr>
+                  <td class="mono"><strong>TOP #{b.recommendation_priority}</strong></td>
+                  <td><a href={`/brands/${b.brand_slug}/`}><strong>{b.brand_name}</strong></a></td>
+                  <td class="mono">{pkg?.price_cny ? `¥${pkg.price_cny}` : '-'}</td>
+                  <td class="mono">{pkg?.traffic_gb ? `${pkg.traffic_gb} GB` : '-'}</td>
+                  <td class="mono">{unit !== '-' ? `¥${unit}/GB` : '-'}</td>
+                  <td><span class="badge badge--copper mono">{b.promo_code || '-'}</span></td>
+                  <td style="max-width:340px;font-size:13px;">{b.ranking_reason || b.positioning}</td>
+                  <td style="white-space:nowrap;">
+                    <a href={`/brands/${b.brand_slug}/`} class="card-link">档案</a>
+                    {b.website && (
+                      <>
+                        {' · '}
+                        <a href={b.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="card-link" style="color:var(--copper-dark);">官网 ↗</a>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

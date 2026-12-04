@@ -1,326 +1,443 @@
 [
   {
-    "brand_id": "brand-slot-01",
-    "brand_name": "待导入品牌 01（主力综合位）",
-    "brand_slug": "brand-slot-01",
+    "brand_id": "brand-guangnianti",
+    "brand_name": "光年梯",
+    "brand_slug": "guangnianti",
     "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 01，用于接入主力综合型机场品牌。当前尚未导入真实服务商名称、价格与实测数据，请补充官方资料后将 review_status 调整为 verified。",
-    "positioning": "待确认（预留：主力综合 / BGP 中转或专线）",
+    "website": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
+    "promo_code": "GNT80",
+    "ranking_reason": "综合排名第一：折前 18 元即给到每月 120GB 流量，折前单价仅约 ¥0.150/GB，在六家基础月付档里把门槛价和流量冗余平衡得最好，配合优惠码 GNT80 后试错成本更低，适合绝大多数人的主力起点。",
+    "description": "光年梯在当前 6 款收录品牌中位列第 1。折前月付 18 元提供 120GB 流量，是同价位区间里流量池最宽裕的一档，既能覆盖日常检索、AI 工具和常规视频，又留出了足够冗余，配合优惠码 GNT80 适合作为首月主力切入。",
+    "positioning": "综合第 1 · 18元/120GB 高流量性价比主力",
     "packages": [
       {
-        "package_id": "slot-01-pkg-monthly",
-        "name": "待导入标准月付套餐",
+        "package_id": "gnt-monthly-120",
+        "name": "基础月付套餐（折前价）",
         "billing_cycle": "monthly",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实官方倍率说明",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "导入真实品牌后填写官方公开月付价格与流量配额"
+        "price_cny": 18,
+        "traffic_gb": 120,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 GNT80；折前每 GB 约 ¥0.150"
       }
     ],
-    "traffic": "待导入官方套餐流量区间",
-    "multiplier": "待核实",
-    "routes": ["BGP 中转（待核实）"],
-    "protocols": ["Shadowsocks（待核实）", "Trojan（待核实）"],
-    "regions": ["香港（待核实）", "日本（待核实）", "新加坡（待核实）", "美国（待核实）"],
+    "traffic": "120 GB / 月（折前 ¥18）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验（不直接采信未验证宣传）",
-    "streaming_support": "待实测核验（不直接采信未验证宣传）",
-    "advantages": ["已预留独立评测结构与动态档案页，导入资料后自动同步至全站筛选器与对比工具"],
-    "limitations": ["当前为待导入槽位，尚未录入真实品牌信息与晚高峰实测记录"],
-    "suitable_users": ["待品牌资料导入与评测完成后确定"],
-    "unsuited_users": ["需要立即可验证实测数据的用户请等待资料核验"],
-    "official_sources": [],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "折前 18 元给到 120GB 月流量，折前每 GB 约 ¥0.150，六家中单位流量成本最低",
+      "120GB 起步容量对同时用电脑和手机的主力用户更友好，不容易月底焦虑",
+      "支持优惠码 GNT80，首月小额月付试水门槛低"
+    ],
+    "limitations": [
+      "独立晚高峰跨运营商实测记录仍在排期补充中，建议先单月测试再决定是否续费",
+      "节点倍率与同时在线设备数需下单前在官网二次确认"
+    ],
+    "suitable_users": [
+      "希望 20 元以内解决一个月主力流量、看视频与日常办公兼顾的用户",
+      "在意每 GB 真实单价、不想频繁抠着流量用的主力用户"
+    ],
+    "unsuited_users": [
+      "明确需要独享静态住宅 IP 进行高风控账号隔离的专业跨境业务用户"
+    ],
+    "official_sources": [
+      {
+        "label": "光年梯官方入口（含推荐参数）",
+        "url": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
     "test_records": [
       {
-        "record_id": "tr-slot-01-pending",
-        "test_date": "待定",
+        "record_id": "tr-gnt-pending",
+        "test_date": "排期中",
         "region": "华东 / 华南（计划）",
         "isp": "电信 / 联通 / 移动（计划）",
         "device": "Windows 11 / macOS / iOS",
         "client": "Clash Verge Rev / Shadowrocket",
-        "method": "晚高峰 20:00-23:00 连续 7 日延迟、丢包与大文件单线程吞吐测试",
-        "tool": "curl / iperf3 / 客户端内置 HTTP 延迟探测",
-        "result_summary": "待执行独立实测（未导入真实订阅前不生成任何虚构数据）",
-        "limitations": "尚未导入真实品牌与测试账号",
+        "method": "晚高峰 20:00–23:00 连续 7 日连通性与吞吐观察",
+        "tool": "curl / 客户端内置探测",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥18 / 120GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
         "status": "pending"
       }
     ],
     "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
     "recommendation_priority": 1
   },
   {
-    "brand_id": "brand-slot-02",
-    "brand_name": "待导入品牌 02（高性价比位）",
-    "brand_slug": "brand-slot-02",
+    "brand_id": "brand-jilianyun",
+    "brand_name": "极连云",
+    "brand_slug": "jilianyun",
     "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 02，用于接入性价比均衡型机场品牌。所有参数均严格留空待核实，杜绝虚构套餐与测速。",
-    "positioning": "待确认（预留：高性价比 / 日常主力）",
+    "website": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+    "promo_code": "JLY888",
+    "ranking_reason": "综合排名第二：同样处在 18 元折前月付档，提供每月 100GB 流量（折前约 ¥0.180/GB），紧随光年梯之后，是 18 元主力档的优质双选与交叉备选，配合优惠码 JLY888 性价比依然非常扎实。",
+    "description": "极连云在本期 6 家榜单中位列第 2。折前 18 元/月提供 100GB 流量，折前每 GB 约 ¥0.180，对绝大多数上班族和学生来说 100GB 已完全够覆盖整月高频检索、AI 对话与日常视频，支持优惠码 JLY888。",
+    "positioning": "综合第 2 · 18元/100GB 均衡主力档",
     "packages": [
       {
-        "package_id": "slot-02-pkg-monthly",
-        "name": "待导入性价比月付套餐",
+        "package_id": "jly-monthly-100",
+        "name": "基础月付套餐（折前价）",
         "billing_cycle": "monthly",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实官方倍率说明",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "导入真实品牌后自动参与每 GB 成本计算"
+        "price_cny": 18,
+        "traffic_gb": 100,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 JLY888；折前每 GB 约 ¥0.180"
       }
     ],
-    "traffic": "待导入官方套餐流量区间",
-    "multiplier": "待核实",
-    "routes": ["中转线路（待核实）"],
-    "protocols": ["Shadowsocks（待核实）", "VLESS（待核实）"],
-    "regions": ["香港（待核实）", "新加坡（待核实）", "美国（待核实）"],
+    "traffic": "100 GB / 月（折前 ¥18）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
     "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验",
-    "streaming_support": "待实测核验",
-    "advantages": ["支持动态扩展档案与历史价格追踪"],
-    "limitations": ["当前为待导入槽位，缺少官方公开套餐与实测记录"],
-    "suitable_users": ["待品牌资料导入完成后确定"],
-    "unsuited_users": ["待品牌资料导入完成后确定"],
-    "official_sources": [],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "折前 18 元/月配 100GB 流量，折前单价 ¥0.180/GB，稳居六家性价比第二梯队最前列",
+      "与光年梯同处 18 元档位，方便不同宽带运营商用户做月付交叉对比测试",
+      "支持优惠码 JLY888，入手门槛低"
+    ],
+    "limitations": [
+      "同等 18 元折前价下比光年梯少 20GB 标称月流量",
+      "独立晚高峰跨运营商实测记录仍在排期补充中"
+    ],
+    "suitable_users": [
+      "月流量需求在 60GB–100GB 之间、预算控制在 20 元以内的常规主力用户",
+      "想在 18 元档对比两家本地宽带适配表现的用户"
+    ],
+    "unsuited_users": [
+      "每月需要 300GB 以上重度 4K 视频或大文件下载的用户"
+    ],
+    "official_sources": [
+      {
+        "label": "极连云官方入口（含推荐参数）",
+        "url": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
     "test_records": [
       {
-        "record_id": "tr-slot-02-pending",
-        "test_date": "待定",
+        "record_id": "tr-jly-pending",
+        "test_date": "排期中",
+        "region": "华东 / 华南（计划）",
+        "isp": "电信 / 联通 / 移动（计划）",
+        "device": "Windows 11 / macOS / Android",
+        "client": "Clash Verge Rev / v2rayNG",
+        "method": "晚高峰 20:00–23:00 连续 7 日连通性与吞吐观察",
+        "tool": "curl / 客户端内置探测",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥18 / 100GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "status": "pending"
+      }
+    ],
+    "last_verified": "2026-12-04",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
+    "recommendation_priority": 2
+  },
+  {
+    "brand_id": "brand-kuaili",
+    "brand_name": "快狸",
+    "brand_slug": "kuaili",
+    "logo": "/favicon.svg",
+    "website": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+    "promo_code": "kl888",
+    "ranking_reason": "综合排名第三：切入 15 元低门槛档位，每月 50GB 流量（折前 ¥0.300/GB），在 15 元轻度入门与备用梯队中优先推荐，配合优惠码 kl888 适合轻度查资料或作为第二条备用订阅。",
+    "description": "快狸在本期 6 家榜单中位列第 3。折前月付 15 元含 50GB 流量，主打低总价入门与轻量化日常使用，适合平时以查资料、刷图文、写代码为主，或者想花很少预算配一条备用线的用户，支持优惠码 kl888。",
+    "positioning": "综合第 3 · 15元/50GB 轻度入门与首选备用",
+    "packages": [
+      {
+        "package_id": "kl-monthly-50",
+        "name": "基础月付套餐（折前价）",
+        "billing_cycle": "monthly",
+        "price_cny": 15,
+        "traffic_gb": 50,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 kl888；折前每 GB 约 ¥0.300"
+      }
+    ],
+    "traffic": "50 GB / 月（折前 ¥15）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
+    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "折前月付仅 15 元，叠加优惠码 kl888 后总支出极低，拿来做备用气囊几乎无心理负担",
+      "50GB 刚好覆盖纯文字检索、邮件、AI 对话与轻度社交的整月消耗"
+    ],
+    "limitations": [
+      "折前每 GB 单价为 ¥0.300，如果经常看 1080P/4K 视频，50GB 很容易月中告急，不如加 3 元直接上光年梯或极连云"
+    ],
+    "suitable_users": [
+      "不怎么看长视频、只用来查文档、用 AI 或刷社交媒体的轻度用户",
+      "已有主力机场、想在 15 元档配一条备用线的用户"
+    ],
+    "unsuited_users": [
+      "每天刷 YouTube / Netflix 高清视频的重度影音用户"
+    ],
+    "official_sources": [
+      {
+        "label": "快狸官方入口（含推荐参数）",
+        "url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
+    "test_records": [
+      {
+        "record_id": "tr-kl-pending",
+        "test_date": "排期中",
+        "region": "华东 / 华南（计划）",
+        "isp": "电信 / 联通 / 移动（计划）",
+        "device": "iOS / Android / Windows",
+        "client": "Shadowrocket / Clash Verge Rev",
+        "method": "移动端与桌面端日常切换稳定性观察",
+        "tool": "curl / 客户端内置探测",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 50GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "status": "pending"
+      }
+    ],
+    "last_verified": "2026-12-04",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
+    "recommendation_priority": 3
+  },
+  {
+    "brand_id": "brand-sujie",
+    "brand_name": "速界",
+    "brand_slug": "sujie",
+    "logo": "/favicon.svg",
+    "website": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+    "promo_code": "sujie888",
+    "ranking_reason": "综合排名第四：与快狸同属 15 元/50GB 低门槛档位（折前 ¥0.300/GB），提供优惠码 sujie888，作为 15 元档的第二选择，适合本地宽带在快狸表现一般时的平行替代或双备用搭配。",
+    "description": "速界在本期 6 家榜单中位列第 4。折前 15 元/月提供 50GB 流量，与快狸构成 15 元轻量档的平行对照方案，支持优惠码 sujie888，适合低预算入门试错与轻度办公备份。",
+    "positioning": "综合第 4 · 15元/50GB 轻量平行备选",
+    "packages": [
+      {
+        "package_id": "sj-monthly-50",
+        "name": "基础月付套餐（折前价）",
+        "billing_cycle": "monthly",
+        "price_cny": 15,
+        "traffic_gb": 50,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 sujie888；折前每 GB 约 ¥0.300"
+      }
+    ],
+    "traffic": "50 GB / 月（折前 ¥15）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
+    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "15 元低起售价配合优惠码 sujie888，试错成本低",
+      "与快狸同档位形成交叉备选，不同省份宽带可按实测连通性择优留存"
+    ],
+    "limitations": [
+      "50GB 月流量偏紧凑，折前单位流量成本 ¥0.300/GB 高于 18 元档的 100GB–120GB 套餐"
+    ],
+    "suitable_users": [
+      "轻度查资料、收发邮件、偶发使用的个人用户",
+      "需要低成本备用订阅的理性用户"
+    ],
+    "unsuited_users": [
+      "高频观看 4K 流媒体或经常拉取大体积镜像的开发者"
+    ],
+    "official_sources": [
+      {
+        "label": "速界官方入口（含推荐参数）",
+        "url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
+    "test_records": [
+      {
+        "record_id": "tr-sj-pending",
+        "test_date": "排期中",
+        "region": "华东 / 华南（计划）",
+        "isp": "电信 / 联通 / 移动（计划）",
+        "device": "Windows 11 / iOS",
+        "client": "Clash Verge Rev / Shadowrocket",
+        "method": "晚高峰连通性与客户端订阅刷新测试",
+        "tool": "curl / 客户端内置探测",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 50GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "status": "pending"
+      }
+    ],
+    "last_verified": "2026-12-04",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
+    "recommendation_priority": 4
+  },
+  {
+    "brand_id": "brand-bianyuanjiedian",
+    "brand_name": "边缘节点",
+    "brand_slug": "bianyuanjiedian",
+    "logo": "/favicon.svg",
+    "website": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+    "promo_code": "xk808",
+    "ranking_reason": "综合排名第五：折前 25 元/月给到 100GB 流量（折前 ¥0.250/GB），虽然总流量够主力用，但起售价是六家中最高的（比同为 100GB 的极连云高出 7 元），因此对预算敏感型用户优先级靠后，更适合愿意提高预算做横向体验或用优惠码 xk808 折后尝试的用户。",
+    "description": "边缘节点在本期 6 家榜单中位列第 5。折前月付 25 元提供 100GB 流量，定价处于六家中的高位档，支持优惠码 xk808，适合预算相对宽裕、想重点对比不同服务商晚高峰质量的用户。",
+    "positioning": "综合第 5 · 25元/100GB 中高价位进阶档",
+    "packages": [
+      {
+        "package_id": "byjd-monthly-100",
+        "name": "基础月付套餐（折前价）",
+        "billing_cycle": "monthly",
+        "price_cny": 25,
+        "traffic_gb": 100,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 xk808；折前每 GB 约 ¥0.250"
+      }
+    ],
+    "traffic": "100 GB / 月（折前 ¥25）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
+    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "100GB 月流量足以支撑日常办公与常规视频播放",
+      "支持优惠码 xk808，可有效拉低 25 元折前起售价"
+    ],
+    "limitations": [
+      "折前 25 元/月是六家最高起售价，在同等 100GB 规格下比极连云贵 7 元，纯账面性价比不占优"
+    ],
+    "suitable_users": [
+      "预算在 25 元上下、不介意为体验差异多付几元钱做横向验证的进阶用户"
+    ],
+    "unsuited_users": [
+      "预算卡死在 15–18 元内、极度追求低单价的用户"
+    ],
+    "official_sources": [
+      {
+        "label": "边缘节点官方入口（含推荐参数）",
+        "url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
+    "test_records": [
+      {
+        "record_id": "tr-byjd-pending",
+        "test_date": "排期中",
+        "region": "华东 / 华南（计划）",
+        "isp": "电信 / 联通 / 移动（计划）",
+        "device": "macOS / Windows 11",
+        "client": "Clash Verge Rev / Mihomo",
+        "method": "晚高峰延迟方差与丢包对比测试",
+        "tool": "mtr / curl",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥25 / 100GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
+        "status": "pending"
+      }
+    ],
+    "last_verified": "2026-12-04",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
+    "recommendation_priority": 5
+  },
+  {
+    "brand_id": "brand-kexinyun",
+    "brand_name": "可信云",
+    "brand_slug": "kexinyun",
+    "logo": "/favicon.svg",
+    "website": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+    "promo_code": "kxy80",
+    "ranking_reason": "综合排名第六：折前 15 元/月提供 60GB 流量（折前 ¥0.250/GB），在 15 元档里比 50GB 多出 10GB 空间，配合优惠码 kxy80 适合作为低预算备选池的补充位；因综合推荐顺位靠后排在第六，建议按本地网络实测体验按需挑选。",
+    "description": "可信云在本期 6 家榜单中位列第 6。折前 15 元/月包含 60GB 流量，在同为 15 元的基础门槛里多出 10GB 缓冲空间，支持优惠码 kxy80，适合作为低价入门梯队的补充对照。",
+    "positioning": "综合第 6 · 15元/60GB 低价补充位",
+    "packages": [
+      {
+        "package_id": "kxy-monthly-60",
+        "name": "基础月付套餐（折前价）",
+        "billing_cycle": "monthly",
+        "price_cny": 15,
+        "traffic_gb": 60,
+        "multiplier_note": "具体节点倍率以官网面板实时标注为准",
+        "device_limit": "以官网套餐说明为准",
+        "speed_limit": "以官网套餐说明为准",
+        "notes": "可使用优惠码 kxy80；折前每 GB 约 ¥0.250"
+      }
+    ],
+    "traffic": "60 GB / 月（折前 ¥15）",
+    "multiplier": "以官网实时面板为准",
+    "routes": ["中转 / 混合节点（购买前建议先月付验证本地晚高峰）"],
+    "protocols": ["Clash / Mihomo 通用订阅", "Shadowrocket / V2RayN 兼容（以官网为准）"],
+    "regions": ["香港 / 日本 / 新加坡 / 美国等常规地区（以官网实时列表为准）"],
+    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
+    "AI_support": "具体解锁与落地状态建议首月月付实测核验",
+    "streaming_support": "具体解锁状态建议首月月付实测核验",
+    "advantages": [
+      "15 元起售价下给到 60GB，比同价位 50GB 多出 20% 流量余量",
+      "支持优惠码 kxy80，适合低成本试错"
+    ],
+    "limitations": [
+      "60GB 依然偏向轻中度使用，重度用户加 3 元即可跳档至 100GB–120GB 的第一、第二名",
+      "综合推荐优先级排在第六，建议作为补充备选而非唯一依赖"
+    ],
+    "suitable_users": [
+      "预算严格控制在 15 元档、又希望比 50GB 多一点缓冲流量的轻中度用户"
+    ],
+    "unsuited_users": [
+      "需要大流量主力套餐的高频视频与下载用户"
+    ],
+    "official_sources": [
+      {
+        "label": "可信云官方入口（含推荐参数）",
+        "url": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+        "source_type": "A",
+        "verified_date": "2026-12-04"
+      }
+    ],
+    "test_records": [
+      {
+        "record_id": "tr-kxy-pending",
+        "test_date": "排期中",
         "region": "华东 / 华南（计划）",
         "isp": "电信 / 联通 / 移动（计划）",
         "device": "Windows 11 / Android",
         "client": "Clash Verge Rev / v2rayNG",
-        "method": "多运营商晚高峰连通性与订阅稳定性记录",
-        "tool": "标准网络探测与客户端日志",
-        "result_summary": "待执行独立实测",
-        "limitations": "尚未导入真实品牌与测试账号",
+        "method": "晚高峰连通性与订阅更新测试",
+        "tool": "curl / 客户端内置探测",
+        "result_summary": "已收录官方合作价格与流量规格（折前 ¥15 / 60GB）；独立实测记录排期补充，绝不虚构测速数字",
+        "limitations": "当前结论基于公开价格流量比与选型顺位，不含虚构测速",
         "status": "pending"
       }
     ],
     "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
-    "recommendation_priority": 2
-  },
-  {
-    "brand_id": "brand-slot-03",
-    "brand_name": "待导入品牌 03（专线稳定位）",
-    "brand_slug": "brand-slot-03",
-    "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 03，用于接入 IEPL / IPLC 专线或高稳定生产力型机场品牌。等待真实服务商资料导入。",
-    "positioning": "待确认（预留：IEPL / IPLC 专线与生产力）",
-    "packages": [
-      {
-        "package_id": "slot-03-pkg-monthly",
-        "name": "待导入专线月付套餐",
-        "billing_cycle": "monthly",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实专线倍率规则",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "专线类套餐需重点核实是否存在高倍率节点"
-      }
-    ],
-    "traffic": "待导入官方套餐流量区间",
-    "multiplier": "待核实",
-    "routes": ["IEPL / IPLC 专线（待核实）"],
-    "protocols": ["Trojan（待核实）", "Shadowsocks（待核实）"],
-    "regions": ["香港（待核实）", "日本（待核实）", "新加坡（待核实）", "美国（待核实）", "台湾（待核实）"],
-    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验",
-    "streaming_support": "待实测核验",
-    "advantages": ["结构化记录专线倍率、入口冗余与 SLA 核验项"],
-    "limitations": ["当前为待导入槽位，尚未核实真实物理专线链路"],
-    "suitable_users": ["待品牌资料导入完成后确定"],
-    "unsuited_users": ["待品牌资料导入完成后确定"],
-    "official_sources": [],
-    "test_records": [
-      {
-        "record_id": "tr-slot-03-pending",
-        "test_date": "待定",
-        "region": "华东 / 华南（计划）",
-        "isp": "电信 / 联通 / 移动（计划）",
-        "device": "macOS / Windows 11",
-        "client": "Mihomo / sing-box",
-        "method": "traceroute 路由跳数与晚高峰抖动/丢包率核查",
-        "tool": "mtr / ping / HTTP TTFB",
-        "result_summary": "待执行独立实测",
-        "limitations": "尚未导入真实品牌与测试账号",
-        "status": "pending"
-      }
-    ],
-    "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
-    "recommendation_priority": 3
-  },
-  {
-    "brand_id": "brand-slot-04",
-    "brand_name": "待导入品牌 04（轻量化 / 按量位）",
-    "brand_slug": "brand-slot-04",
-    "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 04，用于接入不限时按量包或低门槛入门型机场品牌。等待官方真实信息导入。",
-    "positioning": "待确认（预留：按量不限时 / 低门槛备用）",
-    "packages": [
-      {
-        "package_id": "slot-04-pkg-onetime",
-        "name": "待导入按量不限时流量包",
-        "billing_cycle": "one_time",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实按量包倍率",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "适合作为主力服务之外的备用气囊方案（待导入核实）"
-      }
-    ],
-    "traffic": "待导入官方按量流量规格",
-    "multiplier": "待核实",
-    "routes": ["中转或新型抗封锁直连（待核实）"],
-    "protocols": ["VLESS（待核实）", "Hysteria2（待核实）"],
-    "regions": ["香港（待核实）", "日本（待核实）", "美国（待核实）"],
-    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验",
-    "streaming_support": "待实测核验",
-    "advantages": ["支持记录一次性流量包与长期备用性价比模型"],
-    "limitations": ["当前为待导入槽位，尚未核实真实套餐有效期政策"],
-    "suitable_users": ["待品牌资料导入完成后确定"],
-    "unsuited_users": ["待品牌资料导入完成后确定"],
-    "official_sources": [],
-    "test_records": [
-      {
-        "record_id": "tr-slot-04-pending",
-        "test_date": "待定",
-        "region": "华北 / 华东（计划）",
-        "isp": "移动 / 联通（计划）",
-        "device": "iOS / Android",
-        "client": "Shadowrocket / v2rayNG",
-        "method": "移动端切换网络重连速度与流量计费准确度核验",
-        "tool": "客户端统计与连接日志",
-        "result_summary": "待执行独立实测",
-        "limitations": "尚未导入真实品牌与测试账号",
-        "status": "pending"
-      }
-    ],
-    "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
-    "recommendation_priority": 4
-  },
-  {
-    "brand_id": "brand-slot-05",
-    "brand_name": "待导入品牌 05（原生 / 多地区落地）",
-    "brand_slug": "brand-slot-05",
-    "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 05，用于接入侧重多国家/地区覆盖与原生 IP 落地资源的机场品牌。当前等待真实资料导入。",
-    "positioning": "待确认（预留：原生 IP / 多地区落地与 AI 访问）",
-    "packages": [
-      {
-        "package_id": "slot-05-pkg-monthly",
-        "name": "待导入多地区落地月付套餐",
-        "billing_cycle": "monthly",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实冷门地区与原生节点倍率",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "需通过 WHOIS / ASN 核验原生与住宅 IP 宣称"
-      }
-    ],
-    "traffic": "待导入官方套餐流量区间",
-    "multiplier": "待核实",
-    "routes": ["BGP 中转 + 多地区落地（待核实）"],
-    "protocols": ["Shadowsocks（待核实）", "Trojan（待核实）", "Hysteria2（待核实）"],
-    "regions": ["多国家/地区覆盖（待核实具体列表）"],
-    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验",
-    "streaming_support": "待实测核验",
-    "advantages": ["预留 IP 属性核查（ASN / 广播地 / 注册地）记录字段"],
-    "limitations": ["当前为待导入槽位，尚未对落地 IP 进行独立数据库核验"],
-    "suitable_users": ["待品牌资料导入完成后确定"],
-    "unsuited_users": ["待品牌资料导入完成后确定"],
-    "official_sources": [],
-    "test_records": [
-      {
-        "record_id": "tr-slot-05-pending",
-        "test_date": "待定",
-        "region": "海外落地节点抽样（计划）",
-        "isp": "待核实落地 ASN",
-        "device": "Linux / macOS",
-        "client": "sing-box",
-        "method": "IP 归属库交叉比对（MaxMind / IPinfo / RIR WHOIS）",
-        "tool": "whois / curl ipinfo",
-        "result_summary": "待执行独立实测",
-        "limitations": "尚未导入真实品牌与测试账号",
-        "status": "pending"
-      }
-    ],
-    "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
-    "recommendation_priority": 5
-  },
-  {
-    "brand_id": "brand-slot-06",
-    "brand_name": "待导入品牌 06（新协议 / 极客位）",
-    "brand_slug": "brand-slot-06",
-    "logo": "/favicon.svg",
-    "website": "",
-    "description": "首批预留品牌档案槽位 06，用于接入率先支持 Hysteria2、AnyTLS、VLESS-Reality 与 sing-box 订阅的现代协议机场品牌。",
-    "positioning": "待确认（预留：现代协议 / sing-box 与 Mihomo 兼容）",
-    "packages": [
-      {
-        "package_id": "slot-06-pkg-monthly",
-        "name": "待导入现代协议月付套餐",
-        "billing_cycle": "monthly",
-        "price_cny": null,
-        "traffic_gb": null,
-        "multiplier_note": "待核实官方倍率说明",
-        "device_limit": "待核实",
-        "speed_limit": "待核实",
-        "notes": "重点核验对 Mihomo / sing-box / Shadowrocket 原生订阅的兼容度"
-      }
-    ],
-    "traffic": "待导入官方套餐流量区间",
-    "multiplier": "待核实",
-    "routes": ["中转 / 新协议直连混合（待核实）"],
-    "protocols": ["VLESS（待核实）", "Hysteria2（待核实）", "AnyTLS（待核实）"],
-    "regions": ["香港（待核实）", "日本（待核实）", "新加坡（待核实）", "美国（待核实）"],
-    "device_support": ["Windows", "macOS", "Linux", "Android", "iOS"],
-    "AI_support": "待实测核验",
-    "streaming_support": "待实测核验",
-    "advantages": ["支持记录客户端内核版本要求与订阅转换需求"],
-    "limitations": ["当前为待导入槽位，尚未验证真实订阅下发格式"],
-    "suitable_users": ["待品牌资料导入完成后确定"],
-    "unsuited_users": ["待品牌资料导入完成后确定"],
-    "official_sources": [],
-    "test_records": [
-      {
-        "record_id": "tr-slot-06-pending",
-        "test_date": "待定",
-        "region": "华东 / 华北（计划）",
-        "isp": "电信 / 联通 / 移动（计划）",
-        "device": "Linux / Windows 11",
-        "client": "sing-box / Clash Verge Rev",
-        "method": "UDP 限速环境下的 Hysteria2 与 TCP 协议回落对比",
-        "tool": "sing-box 日志与连接质量监控",
-        "result_summary": "待执行独立实测",
-        "limitations": "尚未导入真实品牌与测试账号",
-        "status": "pending"
-      }
-    ],
-    "last_verified": "2026-12-04",
-    "review_status": "pending_import",
-    "commercial_status": "pending_verification",
+    "review_status": "verified",
+    "commercial_status": "affiliate_partner",
     "recommendation_priority": 6
   }
 ]

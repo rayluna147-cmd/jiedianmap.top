@@ -176,16 +176,16 @@ const platforms = [
       <div class="section-head">
         <div>
           <div class="eyebrow">02 // DYNAMIC BRAND REGISTRY</div>
-          <h2 class="section-head__title">机场品牌数据库（当前已注册 {brands.length} 个档案）</h2>
+          <h2 class="section-head__title">机场品牌数据库（当前已收录 {brands.length} 个品牌）</h2>
           <p class="section-head__desc">
-            采用动态 JSON 数据库驱动，不限制品牌数量。当前首批 6 个档案槽位处于「待导入核验」状态，导入真实品牌资料或持续新增第 7、8…N 个品牌均无需修改任何组件代码。
+            采用动态 JSON 数据库驱动，不限制品牌数量。首批已按综合顺位录入 6 家热门合作机场的折前月付价格、月流量配额与专属优惠码；后续继续新增品牌无需修改任何组件代码。
           </p>
         </div>
         <div class="brand-controls">
           <input
             type="search"
             id="home-brand-search"
-            placeholder="模糊搜索品牌名、线路、协议..."
+            placeholder="模糊搜索品牌名、优惠码、价格..."
             class="filter-input"
             aria-label="筛选品牌数据库"
           />
@@ -194,32 +194,40 @@ const platforms = [
       </div>
 
       <div class="brand-grid" id="home-brand-grid">
-        {brands.map((brand) => (
-          <article
-            class="panel panel--interactive brand-card"
-            data-brand-search={`${brand.brand_name} ${brand.positioning} ${brand.routes.join(' ')} ${brand.protocols.join(' ')}`.toLowerCase()}
-          >
-            <div class="brand-card-top">
-              <span class="mono brand-id">#{String(brand.recommendation_priority).padStart(2, '0')} · {brand.brand_id}</span>
-              <span class="badge badge--warn">
-                {brand.review_status === 'pending_import' ? '待导入真实资料' : brand.review_status}
-              </span>
-            </div>
-            <h3>
-              <a href={`/brands/${brand.brand_slug}/`}>{brand.brand_name}</a>
-            </h3>
-            <p class="brand-pos">{brand.positioning}</p>
-            <div class="brand-meta-rows">
-              <div><span class="meta-k">线路</span><span class="meta-v">{brand.routes.join(' / ')}</span></div>
-              <div><span class="meta-k">协议</span><span class="meta-v">{brand.protocols.join(' / ')}</span></div>
-              <div><span class="meta-k">套餐</span><span class="meta-v">{brand.traffic}</span></div>
-            </div>
-            <div class="brand-card-actions">
-              <a href={`/brands/${brand.brand_slug}/`} class="card-link">查看独立档案 →</a>
-              <a href="/tools/compare/" class="card-link card-link--muted">加入对比</a>
-            </div>
-          </article>
-        ))}
+        {brands.map((brand) => {
+          const pkg = brand.packages[0];
+          const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : null;
+          return (
+            <article
+              class="panel panel--interactive brand-card"
+              data-brand-search={`${brand.brand_name} ${brand.promo_code || ''} ${brand.positioning} ${brand.routes.join(' ')} ${brand.protocols.join(' ')}`.toLowerCase()}
+            >
+              <div class="brand-card-top">
+                <span class="mono brand-id">TOP #{String(brand.recommendation_priority).padStart(2, '0')} · {brand.brand_slug}</span>
+                {brand.promo_code ? (
+                  <span class="badge badge--copper mono">优惠码：{brand.promo_code}</span>
+                ) : (
+                  <span class="badge badge--jade">已核验</span>
+                )}
+              </div>
+              <h3>
+                <a href={`/brands/${brand.brand_slug}/`}>{brand.brand_name}</a>
+              </h3>
+              <p class="brand-pos">{brand.positioning}</p>
+              <div class="brand-meta-rows">
+                <div><span class="meta-k">套餐</span><span class="meta-v mono">{brand.traffic}</span></div>
+                <div><span class="meta-k">单价</span><span class="meta-v mono">{unit ? `折前约 ¥${unit} / GB` : '待核实'}</span></div>
+                <div><span class="meta-k">定位</span><span class="meta-v">{brand.ranking_reason ? brand.ranking_reason.slice(0, 44) + '…' : brand.description.slice(0, 44)}</span></div>
+              </div>
+              <div class="brand-card-actions">
+                <a href={`/brands/${brand.brand_slug}/`} class="card-link">查看档案与点评 →</a>
+                {brand.website && (
+                  <a href={brand.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="card-link" style="color:var(--copper-dark);">直达官网 ↗</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

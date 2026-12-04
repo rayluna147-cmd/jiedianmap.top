@@ -23,8 +23,8 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
       </p>
 
       <div class="disclosure-box">
-        <strong>透明原则与数据状态说明：</strong>
-        当前全站已建立动态品牌数据库与 6 个初始品牌档案槽位（可无限扩展）。因工作区尚未导入真实商业品牌资料与实测账号，下方档案严格标注为「待导入真实资料」，绝不伪造品牌名称、套餐价格或测速截图。
+        <strong>透明披露与选型提示：</strong>
+        下方 6 家品牌按<strong>光年梯（#1）→ 极连云（#2）→ 快狸（#3）→ 速界（#4）→ 边缘节点（#5）→ 可信云（#6）</strong>顺位展示，均已标注折前月付价格、月流量与专属优惠码。链接含合作推广参数，建议所有新手先按月小额试用并验证本地晚高峰表现。
       </div>
     </div>
   </section>
@@ -79,30 +79,38 @@ const breadcrumbs = [{ label: '机场推荐', href: '/recommend/' }];
       <div class="rec-grid" id="rec-brand-grid">
         {brands.map((b) => {
           const cycles = b.packages.map((p) => p.billing_cycle).join(' ');
+          const pkg = b.packages[0];
+          const unit = pkg && pkg.price_cny && pkg.traffic_gb ? (pkg.price_cny / pkg.traffic_gb).toFixed(3) : null;
           return (
             <article
               class="panel panel--interactive rec-card"
-              data-text={`${b.brand_name} ${b.positioning} ${b.description} ${b.routes.join(' ')} ${b.protocols.join(' ')}`.toLowerCase()}
+              data-text={`${b.brand_name} ${b.promo_code || ''} ${b.positioning} ${b.description} ${b.routes.join(' ')} ${b.protocols.join(' ')}`.toLowerCase()}
               data-routes={b.routes.join(' ').toLowerCase()}
               data-protos={b.protocols.join(' ').toLowerCase()}
               data-cycles={cycles}
             >
               <div class="rec-top">
-                <span class="mono muted-sm">优先级 #{b.recommendation_priority} · {b.brand_id}</span>
-                <span class="badge badge--warn">待导入核验</span>
+                <span class="mono muted-sm">综合排名 #{b.recommendation_priority}</span>
+                {b.promo_code ? (
+                  <span class="badge badge--copper mono">优惠码：{b.promo_code}</span>
+                ) : (
+                  <span class="badge badge--jade">已核验</span>
+                )}
               </div>
               <h3><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></h3>
               <p class="rec-pos">{b.positioning}</p>
-              <p class="rec-desc">{b.description}</p>
+              <p class="rec-desc">{b.ranking_reason || b.description}</p>
               <dl class="rec-specs">
-                <div><dt>线路资料</dt><dd>{b.routes.join(' / ')}</dd></div>
-                <div><dt>协议支持</dt><dd>{b.protocols.join(' / ')}</dd></div>
+                <div><dt>折前套餐</dt><dd class="mono">{b.traffic}{unit ? `（约 ¥${unit}/GB）` : ''}</dd></div>
+                <div><dt>专属优惠码</dt><dd class="mono"><strong>{b.promo_code || '无'}</strong></dd></div>
                 <div><dt>设备兼容</dt><dd>{b.device_support.join(' / ')}</dd></div>
-                <div><dt>AI / 流媒体</dt><dd>{b.AI_support}</dd></div>
+                <div><dt>商业披露</dt><dd>合作推广（建议首月月付试水）</dd></div>
               </dl>
               <div class="rec-foot">
-                <a href={`/brands/${b.brand_slug}/`} class="btn btn--primary">查看档案与测试计划</a>
-                <a href="/tools/cost-calculator/" class="btn btn--outline">测算每 GB 成本</a>
+                {b.website && (
+                  <a href={b.website} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn--copper">前往 {b.brand_name} 官网 ↗</a>
+                )}
+                <a href={`/brands/${b.brand_slug}/`} class="btn btn--primary">查看独立档案</a>
               </div>
             </article>
           );
