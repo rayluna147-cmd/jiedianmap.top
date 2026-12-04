@@ -47,4 +47,15 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+const brandReviews = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/brand-reviews' }),
+  schema: z.object({
+    brand_slug: z.string(),
+    title: z.string(),
+    summary: z.string(),
+    updatedDate: z.string(),
+    author: z.string().default('节点地图编辑部'),
+  }),
+});
+
+export const collections = { articles, brandReviews };
